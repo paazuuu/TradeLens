@@ -1,56 +1,29 @@
-"""商品データの取り込み（STEP 8 / MVP-02 + 価格正規化 STEP 10）。
+"""商品データの取り込み。ProductImport を products / market_prices / price_history へ反映する。
 
-ProductImport を DB（categories / products / market_prices）へ upsert する。
-中国価格（CNY）は DB の為替レートで円へ正規化し、原価・通貨・取得日時・取得元を保存する
-（原則: セクション 94「取得値と AI 生成値を区別」）。
+価格は原通貨のまま保存し、円換算は読み取り時に行う（repository）。price_history だけは
+「その時点で何円だったか」の記録なので、取り込み時のレートで換算した円を残す。
 """
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from .catalog import DEMO_SOURCE
 from .models import Category, ExchangeRate, MarketPrice, PriceHistory, Product
-from .schemas import ExchangeRateInput, IngestResponse, MarketPriceInput, ProductImport
+from .repository import current_exchange_rate
+from .schemas import IngestResponse, MarketPriceInput, ProductImport
 
-_DEFAULT_RATE = 21.0
 
-
-def set_exchange_rate(session: Session, inp: ExchangeRateInput) -> float:
-    """為替レートを 1 点追記する（最新が正規化に使われる）。実レート更新の受け口。"""
-    session.add(
-        ExchangeRate(
-            base_currency=inp.base_currency,
-            quote_currency=inp.quote_currency,
-            rate=inp.rate,
-            kind=inp.kind,
-            checked_at=datetime.now(timezone.utc),
-        )
-    )
+def record_exchange_rate(session: Session, rate: float) -> None:
+    """CNY→JPY レートを追記する。最新の行が現在のレートになる。"""
+    session.add(ExchangeRate(base_currency="CNY", quote_currency="JPY", rate=rate, kind="current"))
     session.commit()
-    return inp.rate
 
 
-def _current_rate(session: Session) -> float:
-    """最新の CNY→JPY レート。無ければ既定値。"""
-    rate = session.scalar(
-        select(ExchangeRate)
-        .where(ExchangeRate.base_currency == "CNY", ExchangeRate.quote_currency == "JPY")
-        .order_by(ExchangeRate.checked_at.desc())
-    )
-    return rate.rate if rate else _DEFAULT_RATE
-
-
-def _normalized_jpy(price: float, currency: str, rate: float) -> int:
-    """原通貨価格を円建てへ正規化する。"""
-    if currency.upper() == "CNY":
-        return round(price * rate)
-    return round(price)
-
-
-def _get_or_create_category(session: Session, name: str) -> Category:
+def _category(session: Session, name: str) -> Category:
     category = session.scalar(select(Category).where(Category.name == name))
     if category is None:
         category = Category(name=name)
@@ -59,99 +32,82 @@ def _get_or_create_category(session: Session, name: str) -> Category:
     return category
 
 
-def _upsert_market_price(
-    session: Session, product_id: str, market: str, snap: MarketPriceInput, rate: float, now: datetime
+def _month_start(moment: datetime) -> datetime:
+    return moment.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+
+
+def _store_price(
+    session: Session, product_id: str, price: MarketPriceInput, source: str, exchange_rate: float, now: datetime
 ) -> None:
-    normalized = _normalized_jpy(snap.price, snap.currency, rate)
-    session.execute(
-        delete(MarketPrice).where(MarketPrice.product_id == product_id, MarketPrice.market == market)
-    )
+    yen = round(price.price * exchange_rate) if price.currency == "CNY" else round(price.price)
+    this_market = (MarketPrice.product_id == product_id, MarketPrice.market == price.market)
+    session.execute(delete(MarketPrice).where(*this_market))
     session.add(
         MarketPrice(
             product_id=product_id,
-            market=market,
-            normalized_price=normalized,
-            original_price=snap.price,
-            currency=snap.currency,
-            competitors=snap.competitors,
-            demand_index=snap.demand_index,
-            review_count=snap.review_count,
-            source=snap.source,
-            source_url=snap.source_url,
+            market=price.market,
+            normalized_price=yen,
+            original_price=price.price,
+            currency=price.currency,
+            competitors=price.competitors,
+            demand_index=price.demand_index,
+            review_count=price.review_count,
+            source=price.source or source,
+            source_url=price.source_url,
             checked_at=now,
         )
     )
-    _record_price_history(session, product_id, market, normalized, snap.demand_index, snap.source, now)
 
-
-def _record_price_history(
-    session: Session,
-    product_id: str,
-    market: str,
-    price: int,
-    demand_index: int | None,
-    source: str | None,
-    now: datetime,
-) -> None:
-    """当月の価格履歴を 1 点に保つ（同月は上書き、月をまたぐと蓄積）。
-
-    取得のたびに呼ばれ、price_history に月次の実データを積み上げる。これにより
-    Phase 2 の価格・需要予測（`forecast.py`）が実データで動く。
-    """
-    existing = session.scalars(
-        select(PriceHistory).where(PriceHistory.product_id == product_id, PriceHistory.market == market)
-    ).all()
-    for row in existing:
-        if row.recorded_at.year == now.year and row.recorded_at.month == now.month:
-            session.delete(row)
+    # 履歴は月に 1 点。同じ月の再取り込みは上書きし、月が変われば積み上がる。
+    month = _month_start(now)
+    history = (PriceHistory.product_id == product_id, PriceHistory.market == price.market)
+    session.execute(delete(PriceHistory).where(*history, PriceHistory.recorded_at >= month))
+    if source != DEMO_SOURCE:
+        # 実データに切り替わった商品からは合成履歴を取り除く。混ざると予測が架空の値に引きずられる。
+        session.execute(delete(PriceHistory).where(*history, PriceHistory.source == DEMO_SOURCE))
     session.add(
         PriceHistory(
             product_id=product_id,
-            market=market,
-            price=price,
-            demand_index=demand_index,
+            market=price.market,
+            price=yen,
+            demand_index=price.demand_index,
             source=source,
-            recorded_at=now,
+            recorded_at=month,
         )
     )
 
 
-def import_products(session: Session, items: list[ProductImport], source: str = "import") -> IngestResponse:
-    """商品レコードを DB へ upsert し、件数を返す。"""
-    now = datetime.now(timezone.utc)
-    rate = _current_rate(session)
-    products = 0
-    market_prices = 0
+def import_products(
+    session: Session, items: list[ProductImport], source: str, now: datetime | None = None
+) -> IngestResponse:
+    """商品を追加または更新する。途中で失敗した場合は 1 件も反映しない。"""
+    now = now or datetime.now(UTC)
+    exchange_rate = current_exchange_rate(session)
 
     for item in items:
-        category = _get_or_create_category(session, item.category)
-
+        category = _category(session, item.category)
         product = session.get(Product, item.id)
         if product is None:
             product = Product(id=item.id)
             session.add(product)
-
         product.name = item.name
         product.brand = item.brand
         product.category_id = category.id
         product.sub_category = item.sub_category
         product.model = item.model
         product.size_tier = item.size_tier.value
-        # best_direction は生シグナルの初期値。実際の方向はエンジンが計算する。
-        product.best_direction = product.best_direction or "CN_TO_JP"
         product.seasonality = item.seasonality.value
         product.risk = item.risk.value
         product.match_type = item.match_type.value
-        product.match_confidence = item.match_confidence if item.match_confidence is not None else 70
-        product.score = product.score or 0
+        product.match_confidence = item.match_confidence
         product.image_url = item.image_url
         product.source = source
         product.retrieved_at = now
-        products += 1
+        session.flush()
 
-        _upsert_market_price(session, item.id, "JP", item.japan, rate, now)
-        _upsert_market_price(session, item.id, "CN", item.china, rate, now)
-        market_prices += 2
+        # 入れ違いで届いても、japan / china のどちらの欄に入っていたかを正とする。
+        for market, price in (("JP", item.japan), ("CN", item.china)):
+            _store_price(session, item.id, price.model_copy(update={"market": market}), source, exchange_rate, now)
 
     session.commit()
-    return IngestResponse(imported=len(items), products=products, market_prices=market_prices)
+    return IngestResponse(imported=len(items), products=len(items), market_prices=len(items) * 2)

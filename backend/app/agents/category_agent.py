@@ -1,10 +1,14 @@
 """Category Agent（STEP 7）。カテゴリーをサブカテゴリー・商品タイプへ分解する。
 
-LLM が使えれば LLM で分解し、使えなければルールベースの静的マップへフォールバックする。
+use_ai=True なら Claude で分解し、使えなければ固定の分解表へ切り替える。
 既知カテゴリー（キャンプ用品）は docs/development_plan.md セクション 5 の階層に対応。
 """
 
 from __future__ import annotations
+
+from functools import lru_cache
+
+from pydantic import BaseModel, Field
 
 from ..catalog import PRODUCT_CATALOG
 from . import llm
@@ -21,13 +25,20 @@ _RULE_TREES: dict[str, list[SubCategory]] = {
     ],
 }
 
-_SYSTEM_PROMPT = (
-    "あなたは越境ECの商品カテゴリー分解アシスタントです。"
-    "与えられた大カテゴリーを、日本・中国市場で流通する具体的なサブカテゴリーと商品タイプへ分解します。"
-    "必ず次の JSON のみを返してください（前後に説明文やコードフェンスを付けない）:\n"
-    '{"subCategories":[{"name":"サブカテゴリー名","productTypes":["商品タイプ1","商品タイプ2"]}]}\n'
-    "サブカテゴリーは 4〜8 個、各サブカテゴリーの商品タイプは 3〜6 個とし、合計 15〜40 個程度にしてください。"
-)
+_SYSTEM_PROMPT = """日本と中国の間で商品を売買する事業者のために、大カテゴリーを調査単位へ分解してください。
+
+サブカテゴリーは 4〜8 個、それぞれの商品タイプは 3〜6 個を目安にします。商品タイプは、日本と中国の
+通販サイトで検索して同種の商品が並ぶ粒度（例:「LEDランタン」）にし、ブランド名や型番は含めません。
+名称は日本語で書いてください。"""
+
+
+class _SubCategory(BaseModel):
+    name: str
+    product_types: list[str] = Field(description="検索語として使える商品タイプ名")
+
+
+class _Decomposition(BaseModel):
+    sub_categories: list[_SubCategory]
 
 
 def _rule_based(category: str) -> CategoryTree:
@@ -42,36 +53,25 @@ def _rule_based(category: str) -> CategoryTree:
     return CategoryTree(category=category, sub_categories=sub_categories, source="rule")
 
 
-def _llm_based(category: str) -> CategoryTree:
-    data = llm.complete_json(
-        system=_SYSTEM_PROMPT,
-        user=f"大カテゴリー: {category}",
+@lru_cache(maxsize=256)
+def _decompose_with_ai(category: str) -> tuple[SubCategory, ...]:
+    """同じカテゴリーの再実行で料金と待ち時間がかからないよう、成功した結果を保持する。"""
+    output = llm.generate(_Decomposition, system=_SYSTEM_PROMPT, prompt=f"大カテゴリー: {category}")
+    subs = tuple(
+        SubCategory(name=sub.name, product_types=sub.product_types)
+        for sub in output.sub_categories
+        if sub.product_types
     )
-    raw_subs = data.get("subCategories") or data.get("sub_categories") or []
-    sub_categories = [
-        SubCategory(
-            name=str(sub.get("name", "")).strip() or category,
-            product_types=[str(pt).strip() for pt in (sub.get("productTypes") or sub.get("product_types") or []) if str(pt).strip()],
-        )
-        for sub in raw_subs
-        if isinstance(sub, dict)
-    ]
-    sub_categories = [s for s in sub_categories if s.product_types]
-    if not sub_categories:
-        raise ValueError("LLM returned no usable subcategories")
-    return CategoryTree(category=category, sub_categories=sub_categories, source="ai")
+    if not subs:
+        raise llm.LlmUnavailable("empty decomposition")
+    return subs
 
 
-def decompose_category(category: str) -> CategoryTree:
-    """カテゴリーを分解する。LLM 優先・失敗時はルールベース。"""
+def decompose_category(category: str, *, use_ai: bool) -> CategoryTree:
     category = category.strip()
-    if not category:
-        return CategoryTree(category=category, sub_categories=[], source="rule")
-
-    if llm.is_llm_available():
+    if use_ai:
         try:
-            return _llm_based(category)
-        except Exception:
-            # 認証・ネットワーク・パース失敗などはルールベースへフォールバック。
+            return CategoryTree(category=category, sub_categories=list(_decompose_with_ai(category)), source="ai")
+        except llm.LlmUnavailable:
             pass
     return _rule_based(category)

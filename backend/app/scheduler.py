@@ -8,13 +8,13 @@
 from __future__ import annotations
 
 import logging
-import os
 import threading
 
+from .config import config
 from .db import SessionLocal
 from .monitoring import run_monitoring
 
-logger = logging.getLogger("crossborder.scheduler")
+logger = logging.getLogger("tradelens.scheduler")
 
 _timer: threading.Timer | None = None
 
@@ -24,7 +24,7 @@ def _tick(interval: int) -> None:
         with SessionLocal() as session:
             result = run_monitoring(session)
         logger.info("monitoring tick: %s", result)
-    except Exception:  # noqa: BLE001  スケジューラは失敗しても継続する。
+    except Exception:
         logger.exception("monitoring tick failed")
     finally:
         _schedule(interval)
@@ -39,7 +39,7 @@ def _schedule(interval: int) -> None:
 
 def start_scheduler() -> bool:
     """MONITOR_INTERVAL_SECONDS>0 ならスケジューラを開始する。開始したら True。"""
-    interval = int(os.getenv("MONITOR_INTERVAL_SECONDS", "0"))
+    interval = config.monitor_interval_seconds
     if interval <= 0:
         return False
     _schedule(interval)

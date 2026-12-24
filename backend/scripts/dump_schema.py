@@ -16,15 +16,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.schema import CreateTable, MetaData
 
-from app.db import Base
 from app import models  # noqa: F401  モデル登録のため
+from app.db import Base
 
 
 def main() -> None:
     metadata: MetaData = Base.metadata
     dialect = postgresql.dialect()
 
-    lines = ["-- 自動生成: python scripts/dump_schema.py（編集しない）", "-- docs/development_plan.md セクション 73", ""]
+    lines = ["-- 自動生成: python scripts/dump_schema.py（編集しない）", ""]
     for table in metadata.sorted_tables:
         ddl = str(CreateTable(table).compile(dialect=dialect)).strip()
         lines.append(f"{ddl};")

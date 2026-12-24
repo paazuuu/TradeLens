@@ -1,18 +1,4 @@
 -- 自動生成: python scripts/dump_schema.py（編集しない）
--- docs/development_plan.md セクション 73
-
-CREATE TABLE app_settings (
-	id INTEGER NOT NULL, 
-	exchange_rate FLOAT NOT NULL, 
-	intl_shipping INTEGER NOT NULL, 
-	domestic_shipping INTEGER NOT NULL, 
-	import_tax_rate FLOAT NOT NULL, 
-	platform_fee_rate FLOAT NOT NULL, 
-	min_margin FLOAT NOT NULL, 
-	min_score INTEGER NOT NULL, 
-	updated_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (id)
-);
 
 CREATE TABLE categories (
 	id SERIAL NOT NULL, 
@@ -97,6 +83,20 @@ CREATE TABLE research_jobs (
 	FOREIGN KEY(user_id) REFERENCES users (id)
 );
 
+CREATE TABLE user_settings (
+	user_id VARCHAR(64) NOT NULL, 
+	exchange_rate FLOAT, 
+	intl_shipping INTEGER, 
+	domestic_shipping INTEGER, 
+	import_tax_rate FLOAT, 
+	platform_fee_rate FLOAT, 
+	min_margin FLOAT NOT NULL, 
+	min_score INTEGER NOT NULL, 
+	updated_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (user_id), 
+	FOREIGN KEY(user_id) REFERENCES users (id)
+);
+
 CREATE TABLE watchlists (
 	id SERIAL NOT NULL, 
 	user_id VARCHAR(64), 
@@ -139,22 +139,6 @@ CREATE TABLE market_prices (
 	FOREIGN KEY(product_id) REFERENCES products (id)
 );
 
-CREATE TABLE opportunities (
-	id SERIAL NOT NULL, 
-	product_id VARCHAR(64) NOT NULL, 
-	direction VARCHAR(16) NOT NULL, 
-	score INTEGER NOT NULL, 
-	estimated_profit INTEGER NOT NULL, 
-	margin_rate FLOAT NOT NULL, 
-	price_gap_rate FLOAT NOT NULL, 
-	seasonality VARCHAR(16) NOT NULL, 
-	risk VARCHAR(16) NOT NULL, 
-	reasons JSON, 
-	computed_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (id), 
-	FOREIGN KEY(product_id) REFERENCES products (id)
-);
-
 CREATE TABLE price_history (
 	id SERIAL NOT NULL, 
 	product_id VARCHAR(64) NOT NULL, 
@@ -163,46 +147,6 @@ CREATE TABLE price_history (
 	demand_index INTEGER, 
 	source VARCHAR(200), 
 	recorded_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (id), 
-	FOREIGN KEY(product_id) REFERENCES products (id)
-);
-
-CREATE TABLE product_matches (
-	id SERIAL NOT NULL, 
-	product_id VARCHAR(64) NOT NULL, 
-	matched_ref VARCHAR(400) NOT NULL, 
-	match_type VARCHAR(24) NOT NULL, 
-	match_confidence INTEGER NOT NULL, 
-	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (id), 
-	FOREIGN KEY(product_id) REFERENCES products (id)
-);
-
-CREATE TABLE profit_calculations (
-	id SERIAL NOT NULL, 
-	product_id VARCHAR(64) NOT NULL, 
-	direction VARCHAR(16) NOT NULL, 
-	sell_price INTEGER NOT NULL, 
-	purchase_price INTEGER NOT NULL, 
-	total_cost INTEGER NOT NULL, 
-	estimated_profit INTEGER NOT NULL, 
-	margin_rate FLOAT NOT NULL, 
-	roi FLOAT NOT NULL, 
-	break_even_sell_price INTEGER NOT NULL, 
-	cost_breakdown JSON, 
-	calculated_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (id), 
-	FOREIGN KEY(product_id) REFERENCES products (id)
-);
-
-CREATE TABLE seasonal_profiles (
-	id SERIAL NOT NULL, 
-	product_id VARCHAR(64) NOT NULL, 
-	country VARCHAR(2) NOT NULL, 
-	season VARCHAR(16) NOT NULL, 
-	peak_month INTEGER NOT NULL, 
-	recommended_buy_month INTEGER NOT NULL, 
-	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
 	PRIMARY KEY (id), 
 	FOREIGN KEY(product_id) REFERENCES products (id)
 );
