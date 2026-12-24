@@ -1,8 +1,14 @@
-"""AI エージェントの入出力スキーマ（STEP 7-8）。"""
+"""AI エージェントの入出力（STEP 7-8）。source は生成元で、"ai" = Claude、"rule" = 固定ルール。"""
 
 from __future__ import annotations
 
+from typing import Literal
+
+from pydantic import Field
+
 from ..schemas import CamelModel
+
+Source = Literal["ai", "rule"]
 
 
 class SubCategory(CamelModel):
@@ -13,29 +19,28 @@ class SubCategory(CamelModel):
 class CategoryTree(CamelModel):
     category: str
     sub_categories: list[SubCategory]
-    # 生成元を明示する（"ai" = LLM 生成 / "rule" = ルールベース）。原則: セクション 94。
-    source: str
+    source: Source
 
 
 class DecomposeRequest(CamelModel):
-    category: str
+    category: str = Field(min_length=1, max_length=100)
 
 
 class ProductCandidate(CamelModel):
     name: str
     brand: str
-    # "brand"（ブランド品）/ "oem"（ノーブランド・OEM）を区別する（セクション 6）。
-    brand_type: str
+    # ブランド品か、ノーブランド・OEM か（セクション 6）。
+    brand_type: Literal["brand", "oem"]
     model: str | None = None
     note: str | None = None
 
 
 class DiscoveryRequest(CamelModel):
-    query: str
-    limit: int = 8
+    query: str = Field(min_length=1, max_length=100)
+    limit: int = Field(default=8, ge=1, le=30)
 
 
 class DiscoveryResponse(CamelModel):
     query: str
     candidates: list[ProductCandidate]
-    source: str
+    source: Source

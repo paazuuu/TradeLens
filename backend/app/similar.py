@@ -1,15 +1,15 @@
 """類似商品探索エンジン（Phase 2, docs/development_plan.md セクション 41）。
 
 ある商品に対し、カタログ横断で類似・代替候補を決定論的に探索する。名前の類似は
-文字バイグラムの Jaccard 係数を用い、difflib のような言語依存の実装を避けて
-フロント（similar.ts）と一致させる（整合性の原則: セクション 93）。
+文字バイグラムの Jaccard 係数を用いる（原則: セクション 93）。
 """
 
 from __future__ import annotations
 
 from . import opportunity_engine
 from .catalog import CatalogEntry
-from .oem import _is_oem_brand
+from .economics import CostParams
+from .oem import is_oem_brand
 from .schemas import SimilarProduct
 
 # シグナル重み（合計 1.0）。
@@ -46,7 +46,7 @@ def _price_proximity(a: int, b: int) -> float:
 
 
 def _brand_relation(a: CatalogEntry, b: CatalogEntry) -> float:
-    if _is_oem_brand(a.brand) and _is_oem_brand(b.brand):
+    if is_oem_brand(a.brand) and is_oem_brand(b.brand):
         return 1.0
     return 1.0 if a.brand.strip().lower() == b.brand.strip().lower() else 0.0
 
@@ -64,7 +64,7 @@ def _similarity(target: CatalogEntry, candidate: CatalogEntry) -> float:
 
 
 def find_similar(
-    target: CatalogEntry, entries: list[CatalogEntry], limit: int = 5
+    target: CatalogEntry, entries: list[CatalogEntry], params: CostParams, limit: int = 5
 ) -> list[SimilarProduct]:
     """target に類似する商品を類似度降順で返す（自身を除く）。"""
     scored: list[tuple[float, CatalogEntry]] = []
@@ -76,7 +76,7 @@ def find_similar(
 
     results: list[SimilarProduct] = []
     for similarity, candidate in scored[:limit]:
-        best = opportunity_engine.evaluate(candidate).best
+        best = opportunity_engine.evaluate(candidate, params).best
         results.append(
             SimilarProduct(
                 id=candidate.id,

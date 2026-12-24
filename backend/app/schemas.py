@@ -1,14 +1,15 @@
-"""API スキーマ（Pydantic）。フロント（TypeScript）の src/lib/research/types.ts に対応する。
+"""API スキーマ（Pydantic）。フロントの型はここから OpenAPI 経由で生成する（scripts/export_frontend.py）。
 
-レスポンスは camelCase エイリアスで返し、将来のフロント統合時にそのまま消費できるようにする。
+レスポンスは camelCase。定義を変えたら再生成し、生成物もコミットする。
 """
 
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 
@@ -18,12 +19,17 @@ class CamelModel(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
 
-class TradeDirection(str, Enum):
+Market = Literal["JP", "CN"]
+Percent = Annotated[int, Field(ge=0, le=100)]
+NonNegativeYen = Annotated[int, Field(ge=0, le=100_000_000)]
+
+
+class TradeDirection(StrEnum):
     JP_TO_CN = "JP_TO_CN"
     CN_TO_JP = "CN_TO_JP"
 
 
-class Season(str, Enum):
+class Season(StrEnum):
     SPRING = "Spring"
     SUMMER = "Summer"
     AUTUMN = "Autumn"
@@ -31,13 +37,13 @@ class Season(str, Enum):
     ALL_YEAR = "AllYear"
 
 
-class RiskLevel(str, Enum):
+class RiskLevel(StrEnum):
     LOW = "Low"
     MEDIUM = "Medium"
     HIGH = "High"
 
 
-class MatchType(str, Enum):
+class MatchType(StrEnum):
     EXACT = "EXACT"
     BRAND_MATCH = "BRAND_MATCH"
     MODEL_MATCH = "MODEL_MATCH"
@@ -46,27 +52,29 @@ class MatchType(str, Enum):
     UNMATCHED = "UNMATCHED"
 
 
-class SizeTier(str, Enum):
+class SizeTier(StrEnum):
     S = "S"
     M = "M"
     L = "L"
 
 
-class ReasonCode(str, Enum):
+class ReasonCode(StrEnum):
     HIGH_MARGIN = "highMargin"
     PRICE_GAP = "priceGap"
     LOW_COMPETITION = "lowCompetition"
-    DEMAND_RISING = "demandRising"
+    HIGH_DEMAND = "highDemand"
     SEASONAL_PEAK = "seasonalPeak"
     STABLE_SUPPLY = "stableSupply"
     HIGH_RISK = "highRisk"
 
 
 class MarketSnapshot(CamelModel):
+    """片方の市場の現在値。取得元が返さない指標は None（0 とは区別する）。"""
+
     price: int
-    competitors: int
-    demand_index: int
-    review_count: int
+    competitors: int | None
+    demand_index: int | None
+    review_count: int | None
 
 
 class CostBreakdown(CamelModel):
@@ -86,7 +94,12 @@ class Economics(CamelModel):
     estimated_profit: int
     margin_rate: float
     roi: float
-    break_even_sell_price: int
+    # 売価に比例する手数料だけで 100% を超える設定では、いくらで売っても黒字にならないため null。
+    break_even_sell_price: int | None
+    # 売価・仕入価格を変えて計算し直すための料率。
+    import_tax_rate: float
+    platform_fee_rate: float
+    other_rate: float
 
 
 class Opportunity(CamelModel):
@@ -107,12 +120,7 @@ class Opportunity(CamelModel):
     score: int
     match_type: MatchType
     match_confidence: int
-
-
-class ConfidenceBreakdown(CamelModel):
-    match: int
-    price: int
-    profit: int
+    is_demo: bool
 
 
 class ProductDetail(CamelModel):
@@ -134,26 +142,29 @@ class ProductDetail(CamelModel):
     price_gap_rate: float
     economics: Economics
     reasons: list[ReasonCode]
-    confidence: ConfidenceBreakdown
+    is_demo: bool
+    source: str
+    retrieved_at: datetime | None
 
 
-class ResearchDirection(str, Enum):
+class ResearchDirection(StrEnum):
     JP_TO_CN = "JP_TO_CN"
     CN_TO_JP = "CN_TO_JP"
     BOTH = "BOTH"
 
 
 class ResearchOptions(CamelModel):
-    category: str
+    category: str = Field(min_length=1, max_length=100)
     direction: ResearchDirection = ResearchDirection.BOTH
     include_seasonal: bool = True
     include_oem: bool = True
     include_similar: bool = True
-    min_margin: float = 20
-    min_score: int = 70
+    min_margin: float = Field(default=10, ge=0, le=100)
+    min_score: Percent = 50
 
 
 class ResearchResult(CamelModel):
+    # カテゴリーに該当した登録商品数。0 なら、そのカテゴリーのデータ自体が無い。
     products_analyzed: int
     opportunities_found: int
     jp_to_cn: int
@@ -167,30 +178,17 @@ class ResearchJob(CamelModel):
     result: ResearchResult
 
 
-class ProfitSimulateRequest(CamelModel):
-    sell_price: int
-    purchase_price: int
-    intl_shipping: int = 0
-    domestic_shipping: int = 0
-    import_tax: int = 0
-    platform_fee: int = 0
-    packaging: int = 0
-    other: int = 0
+class ResearchRun(ResearchJob):
+    """実行直後の応答。条件に合った商品そのものを含む。"""
 
-
-class ProfitSimulateResponse(CamelModel):
-    total_cost: int
-    estimated_profit: int
-    margin_rate: float
-    roi: float
-    break_even_sell_price: int
+    matches: list[Opportunity]
 
 
 class MarketAggregate(CamelModel):
     avg_price: int
     median_price: int
-    avg_competitors: int
-    avg_demand: int
+    avg_competitors: int | None
+    avg_demand: int | None
 
 
 class MarketComparisonRow(CamelModel):
@@ -205,10 +203,10 @@ class MarketComparisonRow(CamelModel):
 class MarketOverview(CamelModel):
     japan_avg_price: int
     china_avg_price: int
-    japan_avg_competitors: int
-    china_avg_competitors: int
-    japan_avg_demand: int
-    china_avg_demand: int
+    japan_avg_competitors: int | None
+    china_avg_competitors: int | None
+    japan_avg_demand: int | None
+    china_avg_demand: int | None
 
 
 class MarketsResponse(CamelModel):
@@ -249,7 +247,7 @@ class DashboardResponse(CamelModel):
     top_price_gap: list[TopListItem]
     top_margin: list[TopListItem]
     top_demand: list[TopListItem]
-    top_seasonal: list["SeasonalOpportunity"]
+    top_seasonal: list[SeasonalOpportunity]
 
 
 class DirectionSplit(CamelModel):
@@ -265,7 +263,7 @@ class SubCategoryScore(CamelModel):
 
 
 class MarginBucket(CamelModel):
-    id: str
+    id: Literal["lt10", "10to20", "20to30", "gte30"]
     label: str
     count: int
 
@@ -285,12 +283,12 @@ class AnalyticsResponse(CamelModel):
 
 
 class MatchRequest(CamelModel):
-    japan_name: str
-    china_name: str
-    japan_brand: str | None = None
-    china_brand: str | None = None
-    japan_model: str | None = None
-    china_model: str | None = None
+    japan_name: str = Field(max_length=400)
+    china_name: str = Field(max_length=400)
+    japan_brand: str | None = Field(default=None, max_length=200)
+    china_brand: str | None = Field(default=None, max_length=200)
+    japan_model: str | None = Field(default=None, max_length=200)
+    china_model: str | None = Field(default=None, max_length=200)
 
 
 class MatchSignals(CamelModel):
@@ -306,29 +304,29 @@ class MatchResult(CamelModel):
 
 
 class MarketPriceInput(CamelModel):
-    market: str  # JP / CN
-    price: float  # 原通貨での価格
-    currency: str = "JPY"
-    competitors: int | None = None
-    demand_index: int | None = None
-    review_count: int | None = None
-    source: str | None = None
-    source_url: str | None = None
+    market: Market
+    price: float = Field(gt=0)  # 原通貨での価格
+    currency: Literal["JPY", "CNY"] = "JPY"
+    competitors: int | None = Field(default=None, ge=0)
+    demand_index: Percent | None = None
+    review_count: int | None = Field(default=None, ge=0)
+    source: str | None = Field(default=None, max_length=200)
+    source_url: str | None = Field(default=None, max_length=1000)
 
 
 class ProductImport(CamelModel):
-    id: str
-    name: str
-    brand: str
-    category: str
-    sub_category: str
-    model: str = ""
+    id: str = Field(min_length=1, max_length=64)
+    name: str = Field(min_length=1, max_length=400)
+    brand: str = Field(max_length=200)
+    category: str = Field(min_length=1, max_length=200)
+    sub_category: str = Field(max_length=200)
+    model: str = Field(default="", max_length=200)
     size_tier: SizeTier = SizeTier.M
     seasonality: Season = Season.ALL_YEAR
     risk: RiskLevel = RiskLevel.MEDIUM
     match_type: MatchType = MatchType.SIMILAR
-    match_confidence: int | None = None
-    image_url: str | None = None
+    match_confidence: Percent = 70
+    image_url: str | None = Field(default=None, max_length=1000)
     japan: MarketPriceInput
     china: MarketPriceInput
 
@@ -340,40 +338,61 @@ class IngestResponse(CamelModel):
 
 
 class FetchRequest(CamelModel):
-    """データ源からの取得取り込み要求（実データ接続）。"""
+    """登録済みデータ源からの取り込み要求。"""
 
-    source_name: str = "mock"
-    query: str = ""
-    limit: int = 20
+    source_name: str
+    query: str = Field(default="", max_length=200)
+    limit: int = Field(default=20, ge=1, le=200)
 
 
 class ExchangeRateInput(CamelModel):
-    """為替レートの登録（CNY→JPY 正規化に使用）。"""
+    """CNY→JPY レートの登録。最新のものが価格の円換算に使われる。"""
 
-    base_currency: str = "CNY"
-    quote_currency: str = "JPY"
-    rate: float
-    kind: str = "current"
+    rate: float = Field(gt=0, le=1000)
+
+
+class UserSettingsIn(CamelModel):
+    """ユーザーごとの計算条件。None は「標準値に従う」を表す（送料はサイズ帯別の標準額になる）。"""
+
+    exchange_rate: float | None = Field(default=None, gt=0, le=1000)
+    intl_shipping: NonNegativeYen | None = None
+    domestic_shipping: NonNegativeYen | None = None
+    import_tax_rate: float | None = Field(default=None, ge=0, le=100)
+    platform_fee_rate: float | None = Field(default=None, ge=0, le=100)
+    min_margin: float = Field(default=10, ge=0, le=100)
+    min_score: Percent = 50
+
+
+class SettingsDefaults(CamelModel):
+    """未入力の項目に適用される標準値。"""
+
+    exchange_rate: float
+    intl_shipping: dict[SizeTier, int]
+    domestic_shipping: dict[SizeTier, int]
+    import_tax_rate: float
+    platform_fee_rate: float
 
 
 class SettingsOut(CamelModel):
-    exchange_rate: float
-    intl_shipping: int
-    domestic_shipping: int
-    import_tax_rate: float
-    platform_fee_rate: float
-    min_margin: float
-    min_score: int
+    settings: UserSettingsIn
+    defaults: SettingsDefaults
 
 
 class AlertOut(CamelModel):
     id: int
-    kind: str  # opportunity / season
-    product_id: str | None = None
-    message: str | None = None
-    payload: dict | None = None
+    kind: Literal["opportunity", "season"]
+    product_id: str
+    product_name: str
     created_at: datetime
-    read_at: datetime | None = None
+    read_at: datetime | None
+    # opportunity: score と前回通知時の score（初回は None）
+    direction: TradeDirection | None = None
+    score: int | None = None
+    previous_score: int | None = None
+    estimated_profit: int | None = None
+    # season
+    days_to_peak: int | None = None
+    recommended_buy_month: int | None = None
 
 
 class MonitoringResult(CamelModel):
@@ -382,27 +401,27 @@ class MonitoringResult(CamelModel):
 
 
 class WatchlistCreate(CamelModel):
-    kind: str  # category / product
-    value: str
-    monitor_frequency: str = "weekly"
+    kind: Literal["category", "product"]
+    value: str = Field(min_length=1, max_length=400)
 
 
 class WatchlistItemOut(CamelModel):
     id: int
-    kind: str
+    kind: Literal["category", "product"]
     value: str
-    monitor_frequency: str
+    # 商品なら商品名、カテゴリーなら value と同じ。
+    label: str
 
 
 class RegisterRequest(CamelModel):
-    email: str
-    password: str
-    display_name: str | None = None
+    email: str = Field(max_length=320, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str = Field(min_length=8, max_length=200)
+    display_name: str | None = Field(default=None, max_length=200)
 
 
 class LoginRequest(CamelModel):
-    email: str
-    password: str
+    email: str = Field(max_length=320)
+    password: str = Field(max_length=200)
 
 
 class UserOut(CamelModel):
@@ -414,6 +433,7 @@ class UserOut(CamelModel):
 class TokenResponse(CamelModel):
     access_token: str
     token_type: str = "bearer"
+    expires_in: int  # 秒
     user: UserOut
 
 
@@ -426,9 +446,8 @@ class SeasonalOpportunity(CamelModel):
     peak_month: int
     days_to_peak: int
     recommended_buy_month: int
-    urgency: str
+    urgency: Literal["hot", "soon", "watch", "later"]
     current_score: int
-    predicted_score: int
     estimated_profit: int
 
 
@@ -440,7 +459,7 @@ class TimeSeriesPoint(CamelModel):
 
     date: str
     price: int
-    demand: int
+    demand: int | None
 
 
 class ForecastPoint(CamelModel):
@@ -451,35 +470,42 @@ class ForecastPoint(CamelModel):
 
 
 class PriceHistoryResponse(CamelModel):
-    """商品 1 件の日中価格・需要履歴。"""
+    """商品 1 件の日中価格・需要履歴。synthetic=True は実績ではなく生成したデモ系列。"""
 
     product_id: str
+    synthetic: bool
     japan: list[TimeSeriesPoint]
     china: list[TimeSeriesPoint]
 
 
 class ForecastSeries(CamelModel):
-    """1 系列の予測結果（トレンド傾き・信頼度付き）。"""
+    """1 系列の外挿結果。"""
 
     points: list[ForecastPoint]
+    # 季節変動を除いたトレンドの傾き（1 か月あたり）。
     slope_per_month: float
-    confidence: int
+    # 過去データへの当てはまり（決定係数 x100）。将来の的中率ではない。
+    fit: Percent
 
 
 class ProductForecastResponse(CamelModel):
-    """価格予測・需要予測（有望方向の販売市場基準）。"""
+    """販売市場の価格・需要の外挿。履歴が足りない系列は None。"""
 
     product_id: str
-    market: str  # 予測対象の販売市場（JP / CN）
+    market: Market
     best_direction: TradeDirection
-    price_forecast: ForecastSeries
-    demand_forecast: ForecastSeries
+    synthetic: bool
+    # 外挿に必要な月数と、実際にある月数。
+    required_months: int
+    available_months: int
+    price_forecast: ForecastSeries | None
+    demand_forecast: ForecastSeries | None
 
 
 # ---- OEM 分析（Phase 2, セクション 41・88 の 15）----
 
 
-class OemSignal(str, Enum):
+class OemSignal(StrEnum):
     NO_BRAND = "noBrand"
     OEM_MATCH_TYPE = "oemMatchType"
     LARGE_PRICE_GAP = "largePriceGap"
@@ -492,7 +518,7 @@ class OemAnalysis(CamelModel):
 
     product_id: str
     score: int  # 0-100（OEM 可能性）
-    verdict: str  # likely / possible / unlikely
+    verdict: Literal["likely", "possible", "unlikely"]
     supply_stability: float  # 0-1
     signals: list[OemSignal]
 
@@ -518,8 +544,8 @@ class BrandStat(CamelModel):
     avg_score: int
     avg_margin_rate: float
     total_estimated_profit: int
-    avg_competitors: int
-    competition_level: str  # low / medium / high
+    avg_competitors: int | None
+    competition_level: Literal["low", "medium", "high"] | None
     oem_share: float  # 0-1
     dominant_direction: TradeDirection | None
 
@@ -527,13 +553,13 @@ class BrandStat(CamelModel):
 class ReviewAspect(CamelModel):
     """観点別のレビュー評価（Phase 2）。"""
 
-    aspect: str  # quality / price / delivery / durability / design / usability
+    aspect: Literal["quality", "price", "delivery", "durability", "design", "usability"]
     sentiment: int  # 0-100
     mentions: int
 
 
 class ReviewAnalysis(CamelModel):
-    """商品のレビュー分析（Phase 2、合成センチメント）。"""
+    """デモ商品向けのレビュー分析の見本。実レビュー本文は未接続のため、実商品では返さない。"""
 
     product_id: str
     overall: int  # 0-100
@@ -544,26 +570,15 @@ class ReviewAnalysis(CamelModel):
     aspects: list[ReviewAspect]
 
 
-class ImageComparison(CamelModel):
-    """日中出品の画像比較（Phase 2）。MVP は画像未取得のためメタデータ由来の推定。"""
-
-    product_id: str
-    images_available: bool
-    jp_image_url: str | None
-    cn_image_url: str | None
-    similarity: int  # 0-100（推定画像一致度）
-    verdict: str  # sameProduct / likelySame / different
-
-
 class KeywordGap(CamelModel):
     """中日市場のキーワード強度差 1 件（Phase 2）。"""
 
     keyword: str
     product_count: int
-    jp_strength: int  # 0-100
-    cn_strength: int  # 0-100
+    jp_strength: Percent
+    cn_strength: Percent
     gap: int  # jp_strength - cn_strength
-    bias: str  # jp / cn / balanced
+    bias: Literal["jp", "cn", "balanced"]
 
 
 # 前方参照（SeasonalOpportunity）の解決。

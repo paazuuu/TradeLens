@@ -9,17 +9,20 @@ import { APP_CONFIG } from "@/config/app-config";
 import { fontVars } from "@/lib/fonts/registry";
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { ThemeBootScript } from "@/scripts/theme-boot";
+import { getPreference } from "@/server/server-actions";
 import { PreferencesStoreProvider } from "@/stores/preferences/preferences-provider";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: APP_CONFIG.meta.title,
+  title: { default: APP_CONFIG.meta.title, template: `%s | ${APP_CONFIG.name}` },
   description: APP_CONFIG.meta.description,
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const { locale, theme_mode, theme_preset, content_layout, navbar_style, sidebar_variant, sidebar_collapsible, font } =
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  // 文言はサーバーで描画するため、言語だけは初回から Cookie の値を使う（別の言語が一瞬見えるのを防ぐ）。
+  const locale = await getPreference("locale");
+  const { theme_mode, theme_preset, content_layout, navbar_style, sidebar_variant, sidebar_collapsible, font } =
     PREFERENCE_DEFAULTS;
   return (
     <html
@@ -40,13 +43,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       </head>
       <body className={`${fontVars} min-h-screen antialiased`}>
         <TooltipProvider>
-          <PreferencesStoreProvider initialValues={PREFERENCE_DEFAULTS}>
+          <PreferencesStoreProvider initialValues={{ ...PREFERENCE_DEFAULTS, locale }}>
             {children}
             <Toaster />
           </PreferencesStoreProvider>
         </TooltipProvider>
-        {/* Used for this project's hosted demo. Feel free to remove it; it is not required for template functionality. */}
-        <Analytics />
+        {/* 計測スクリプトは Vercel 上にしか存在しない。 */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

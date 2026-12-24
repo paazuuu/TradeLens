@@ -2,12 +2,12 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { KeywordGap } from "@/lib/api/types";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import type { KeywordBias, KeywordGap } from "@/lib/research/types";
 
-function biasClass(bias: KeywordBias): string {
+function biasClass(bias: KeywordGap["bias"]): string {
   if (bias === "jp") return "border-blue-700/25 text-blue-700 dark:border-blue-300/25 dark:text-blue-300";
-  if (bias === "cn") return "border-red-700/25 text-red-700 dark:border-red-300/25 dark:text-red-300";
+  if (bias === "cn") return "border-rose-700/25 text-rose-700 dark:border-rose-300/25 dark:text-rose-300";
   return "text-muted-foreground";
 }
 
@@ -55,7 +55,7 @@ export function KeywordGaps({ gaps }: { gaps: KeywordGap[] }) {
                     <StrengthBar color="bg-blue-600 dark:bg-blue-500" value={gap.jpStrength} />
                   </TableCell>
                   <TableCell>
-                    <StrengthBar color="bg-red-600 dark:bg-red-500" value={gap.cnStrength} />
+                    <StrengthBar color="bg-rose-600 dark:bg-rose-500" value={gap.cnStrength} />
                   </TableCell>
                   <TableCell className="text-right">
                     <span className={`rounded-full border px-2 py-0.5 text-xs tabular-nums ${biasClass(gap.bias)}`}>

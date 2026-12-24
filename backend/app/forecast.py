@@ -1,104 +1,94 @@
-"""価格予測・需要予測エンジン（Phase 2、docs/development_plan.md セクション 41・88）。
+"""価格・需要の外挿（Phase 2, docs/development_plan.md セクション 41・88）。
 
-過去の時系列（price_history）から最小二乗法でトレンドを推定し、季節成分を重ねて
-先 N か月を予測する。AI ではなく決定論的な統計手法で確定させる（原則: セクション 93）。
-予測は参考値であり、信頼度（trend の当てはまり）を併記する。
+月次の履歴に「切片 + 傾き * 経過月 + 振幅 * 季節成分」を最小二乗で同時に当てはめ、先の月へ延ばす。
+トレンドと季節変動を一度に推定するので、季節の上下をトレンドと取り違えたり二重に足したりしない。
+履歴が REQUIRED_MONTHS に満たないときは予測しない。
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .history import _seasonal_component, _shift_month
+from . import seasonality
+from .schemas import ForecastPoint, ForecastSeries, Season
 
-# 予測する先の月数。
-FORECAST_MONTHS = 6
-
-
-@dataclass(frozen=True)
-class ForecastPoint:
-    year: int
-    month: int
-    value: int
+HORIZON_MONTHS = 6
+REQUIRED_MONTHS = 8
 
 
 @dataclass(frozen=True)
-class ForecastResult:
-    points: list[ForecastPoint]
-    slope_per_month: float  # 1 か月あたりの変化量（円 or 指数）。
-    confidence: int  # 0-100。トレンドの当てはまり（決定係数 R^2 ベース）。
+class Observation:
+    """month_index は「年 * 12 + 月 - 1」。欠けた月があっても間隔を正しく扱える。"""
+
+    month_index: int
+    value: float
 
 
-def _linear_fit(values: list[float]) -> tuple[float, float, float]:
-    """x=0..n-1 に対する最小二乗直線 (slope, intercept, r_squared) を返す。"""
-    n = len(values)
-    if n < 2:
-        return 0.0, (values[0] if values else 0.0), 0.0
-    xs = list(range(n))
-    mean_x = sum(xs) / n
-    mean_y = sum(values) / n
-    sxx = sum((x - mean_x) ** 2 for x in xs)
-    sxy = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, values))
-    slope = sxy / sxx if sxx else 0.0
-    intercept = mean_y - slope * mean_x
-    ss_tot = sum((y - mean_y) ** 2 for y in values)
-    ss_res = sum((y - (slope * x + intercept)) ** 2 for x, y in zip(xs, values))
-    r_squared = 1 - ss_res / ss_tot if ss_tot else 0.0
-    return slope, intercept, max(0.0, r_squared)
+def month_index(year: int, month: int) -> int:
+    return year * 12 + month - 1
 
 
-def _forecast(
-    values: list[float],
-    months: list[int],
-    seasonality: str,
-    last_year: int,
-    last_month: int,
-    seasonal_amplitude: float,
-    horizon: int,
-    lower: int,
-    upper: int | None,
-) -> ForecastResult:
-    """時系列から先 horizon か月を予測する共通ロジック。"""
-    slope, intercept, r_squared = _linear_fit(values)
-    n = len(values)
-    # 直近の季節成分を差し引いた基準線からトレンドを延長し、将来月の季節成分を再付与する。
-    points: list[ForecastPoint] = []
-    for step in range(1, horizon + 1):
-        year, month = _shift_month(last_year, last_month, step)
-        trend = slope * (n - 1 + step) + intercept
-        seasonal = _seasonal_component(month, seasonality) * seasonal_amplitude
-        value = round(trend + seasonal)
-        value = max(lower, value)
-        if upper is not None:
-            value = min(upper, value)
-        points.append(ForecastPoint(year=year, month=month, value=value))
-    return ForecastResult(points=points, slope_per_month=round(slope, 2), confidence=round(r_squared * 100))
+def month_label(index: int) -> str:
+    return f"{index // 12:04d}-{index % 12 + 1:02d}"
 
 
-def forecast_price(
-    prices: list[int],
-    months_of_year: list[int],
-    seasonality: str,
-    last_year: int,
-    last_month: int,
-    horizon: int = FORECAST_MONTHS,
-) -> ForecastResult:
-    """価格の先読み。季節振幅は直近価格の 8%。"""
-    amplitude = (prices[-1] * 0.08) if prices else 0.0
-    return _forecast(
-        [float(p) for p in prices], months_of_year, seasonality, last_year, last_month, amplitude, horizon, 1, None
-    )
+def _solve(matrix: list[list[float]], vector: list[float]) -> list[float] | None:
+    """部分ピボット付きガウス消去。解が一意に定まらなければ None。"""
+    size = len(vector)
+    rows = [[*row, value] for row, value in zip(matrix, vector, strict=True)]
+    for col in range(size):
+        pivot = max(range(col, size), key=lambda r: abs(rows[r][col]))
+        if abs(rows[pivot][col]) < 1e-9:
+            return None
+        rows[col], rows[pivot] = rows[pivot], rows[col]
+        for r in range(size):
+            if r != col:
+                factor = rows[r][col] / rows[col][col]
+                rows[r] = [a - factor * b for a, b in zip(rows[r], rows[col], strict=True)]
+    return [rows[i][size] / rows[i][i] for i in range(size)]
 
 
-def forecast_demand(
-    demand: list[int],
-    months_of_year: list[int],
-    seasonality: str,
-    last_year: int,
-    last_month: int,
-    horizon: int = FORECAST_MONTHS,
-) -> ForecastResult:
-    """需要指数の先読み。0-100 にクランプ、季節振幅は 12 ポイント。"""
-    return _forecast(
-        [float(d) for d in demand], months_of_year, seasonality, last_year, last_month, 12.0, horizon, 0, 100
+def extrapolate(
+    history: list[Observation], season: Season, lower: int, upper: int | None = None
+) -> ForecastSeries | None:
+    """履歴を HORIZON_MONTHS か月先まで外挿する。履歴不足や推定不能なら None。"""
+    if len({obs.month_index for obs in history}) < REQUIRED_MONTHS:
+        return None
+
+    origin = history[0].month_index
+
+    def features(index: int) -> list[float]:
+        row = [1.0, float(index - origin)]
+        if season in seasonality.PEAK_MONTH:
+            row.append(seasonality.component(index % 12 + 1, season))
+        return row
+
+    design = [features(obs.month_index) for obs in history]
+    values = [obs.value for obs in history]
+    width = len(design[0])
+    normal = [[sum(row[i] * row[j] for row in design) for j in range(width)] for i in range(width)]
+    moment = [sum(row[i] * value for row, value in zip(design, values, strict=True)) for i in range(width)]
+    coefficients = _solve(normal, moment)
+    if coefficients is None:
+        return None
+
+    def predict(index: int) -> float:
+        return sum(c * f for c, f in zip(coefficients, features(index), strict=True))
+
+    mean = sum(values) / len(values)
+    total = sum((value - mean) ** 2 for value in values)
+    residual = sum((obs.value - predict(obs.month_index)) ** 2 for obs in history)
+    # 値が一定の系列は直線で完全に説明できる。
+    r_squared = 1 - residual / total if total > 1e-9 else 1.0
+
+    points = []
+    last = history[-1].month_index
+    for index in range(last + 1, last + HORIZON_MONTHS + 1):
+        value = max(lower, round(predict(index)))
+        points.append(ForecastPoint(date=month_label(index), value=value if upper is None else min(upper, value)))
+
+    return ForecastSeries(
+        points=points,
+        slope_per_month=round(coefficients[1], 2),
+        fit=max(0, min(100, round(r_squared * 100))),
     )

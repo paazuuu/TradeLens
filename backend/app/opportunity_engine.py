@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .catalog import CatalogEntry
-from .economics import CostParams, DEFAULT_COST_PARAMS, derive_economics_for, price_gap_rate
+from .economics import CostParams, derive_economics_for, price_gap_rate, sell_market
 from .schemas import Economics, MatchType, RiskLevel, Season, TradeDirection
 
 # セクション 11 の初期スコア重み（合計 1.0）。
@@ -27,7 +27,7 @@ WEIGHTS = {
     "fx_stability": 0.05,
 }
 
-_SUPPLY_STABILITY = {
+SUPPLY_STABILITY = {
     MatchType.EXACT: 1.0,
     MatchType.MODEL_MATCH: 0.9,
     MatchType.BRAND_MATCH: 0.8,
@@ -38,8 +38,11 @@ _SUPPLY_STABILITY = {
 
 _RISK_SCORE = {RiskLevel.LOW: 1.0, RiskLevel.MEDIUM: 0.6, RiskLevel.HIGH: 0.3}
 
+# 取得元が値を返さない指標は中立に扱う（0 と見なすと「競合ゼロ」等の過大評価になる）。
+_UNKNOWN = 0.5
 
-def _clamp01(value: float) -> float:
+
+def clamp01(value: float) -> float:
     return max(0.0, min(1.0, value))
 
 
@@ -59,19 +62,19 @@ class Evaluation:
 
 def _score_direction(entry: CatalogEntry, direction: TradeDirection, params: CostParams) -> DirectionScore:
     economics = derive_economics_for(entry, direction, params)
-    sell_market = entry.japan if direction == TradeDirection.CN_TO_JP else entry.china
+    market = sell_market(entry, direction)
 
     factors = {
         # 利益率 40% で満点。
-        "profit_rate": _clamp01(economics.margin_rate / 0.4),
+        "profit_rate": clamp01(economics.margin_rate / 0.4),
         # 利益額 5,000 円で満点。
-        "profit_amount": _clamp01(economics.estimated_profit / 5000),
-        "demand": _clamp01(sell_market.demand_index / 100),
+        "profit_amount": clamp01(economics.estimated_profit / 5000),
+        "demand": _UNKNOWN if market.demand_index is None else clamp01(market.demand_index / 100),
         # 価格差 200% で満点。
-        "price_gap": _clamp01(price_gap_rate(entry) / 2),
+        "price_gap": clamp01(price_gap_rate(entry) / 2),
         # 競合 0 で満点、200 で 0。
-        "low_competition": _clamp01(1 - sell_market.competitors / 200),
-        "supply_stability": _SUPPLY_STABILITY.get(entry.match_type, 0.5),
+        "low_competition": _UNKNOWN if market.competitors is None else clamp01(1 - market.competitors / 200),
+        "supply_stability": SUPPLY_STABILITY.get(entry.match_type, 0.5),
         # 季節商品は季節需要の上振れ余地を加点。
         "seasonality": 1.0 if entry.seasonality != Season.ALL_YEAR else 0.6,
         "risk": _RISK_SCORE.get(entry.risk, 0.6),
@@ -80,11 +83,11 @@ def _score_direction(entry: CatalogEntry, direction: TradeDirection, params: Cos
     }
 
     weighted = sum(WEIGHTS[key] * value for key, value in factors.items())
-    score = round(_clamp01(weighted) * 100)
+    score = round(clamp01(weighted) * 100)
     return DirectionScore(direction=direction, score=score, economics=economics)
 
 
-def evaluate(entry: CatalogEntry, params: CostParams = DEFAULT_COST_PARAMS) -> Evaluation:
+def evaluate(entry: CatalogEntry, params: CostParams) -> Evaluation:
     """両方向を評価し、最良方向を決定する。"""
     jp = _score_direction(entry, TradeDirection.JP_TO_CN, params)
     cn = _score_direction(entry, TradeDirection.CN_TO_JP, params)

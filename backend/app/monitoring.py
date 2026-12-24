@@ -1,105 +1,96 @@
-"""自動監視 + アラート生成（STEP 17-18）。
+"""Watchlist の再評価とアラート生成（STEP 17-18）。
 
-Watchlist（監視カテゴリー/商品）を再評価し、閾値を超えた商機や季節需要接近を
-alerts テーブルへ記録する。同一ユーザー・商品・種別の未読アラートは重複作成しない。
+ユーザー本人の計算条件で評価し、同じ内容を繰り返し通知しない:
+  - 商機: 未読があれば出さない。既読後は、前回通知したスコアを上回ったときだけ出す。
+  - 季節: 1 つのピークにつき 1 回だけ出す。
 """
 
 from __future__ import annotations
 
-import os
-from datetime import datetime, timezone
+from collections import defaultdict
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import opportunity_engine, repository, services
-from .models import Alert, Watchlist
-from .schemas import Season
+from . import repository, seasonality
+from .catalog import CatalogEntry
+from .config import config
+from .models import Alert, User, Watchlist
+from .research import Evaluated, evaluate_all
+from .schemas import MonitoringResult
 
-ALERT_SCORE = int(os.getenv("ALERT_SCORE", "60"))
-SEASON_ALERT_DAYS = int(os.getenv("SEASON_ALERT_DAYS", "60"))
-
-
-def _has_unread_alert(session: Session, user_id: str | None, product_id: str, kind: str) -> bool:
-    existing = session.scalar(
-        select(Alert).where(
-            Alert.user_id == user_id,
-            Alert.product_id == product_id,
-            Alert.kind == kind,
-            Alert.read_at.is_(None),
-        )
-    )
-    return existing is not None
+# ピークは年 1 回なので、これより新しい季節アラートは同じピークへのもの。
+_SAME_PEAK_WINDOW = timedelta(days=180)
 
 
-def run_monitoring(session: Session, now: datetime | None = None) -> dict[str, int]:
-    """全ユーザーの Watchlist を再評価し、新規アラートを作成して件数を返す。"""
-    now = now or datetime.now(timezone.utc)
-    entries = repository.load_catalog(session)
-    entries_by_id = {e.id: e for e in entries}
-    params = repository.load_cost_params(session)
+def _aware(moment: datetime) -> datetime:
+    """SQLite は UTC をタイムゾーンなしで返すため補う。"""
+    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
 
-    watchlists = session.scalars(select(Watchlist)).all()
 
-    # ユーザー別に監視対象の商品 ID を集約する。
-    watched: dict[str | None, set[str]] = {}
-    watched_categories: dict[str | None, set[str]] = {}
-    for w in watchlists:
-        if w.kind == "product":
-            watched.setdefault(w.user_id, set()).add(w.value)
-        elif w.kind == "category":
-            watched_categories.setdefault(w.user_id, set()).add(w.value)
+def _opportunity_alert(item: Evaluated, last: Alert | None) -> dict | None:
+    previous = (last.payload or {}).get("score") if last else None
+    if last is not None and (last.read_at is None or (previous is not None and item.best.score <= previous)):
+        return None
+    return {
+        "score": item.best.score,
+        "previousScore": previous,
+        "direction": item.best.direction.value,
+        "estimatedProfit": item.best.economics.estimated_profit,
+    }
 
-    # カテゴリー監視を商品 ID へ展開する。
-    for user_id, categories in watched_categories.items():
-        for entry in entries:
-            if entry.category in categories:
-                watched.setdefault(user_id, set()).add(entry.id)
+
+def _season_alert(entry: CatalogEntry, last: Alert | None, now: datetime) -> dict | None:
+    days = seasonality.days_until_peak(now, entry.seasonality)
+    if days is None or days > config.season_alert_days:
+        return None
+    if last is not None and now - _aware(last.created_at) < _SAME_PEAK_WINDOW:
+        return None
+    return {"daysToPeak": days, "recommendedBuyMonth": seasonality.recommended_buy_month(entry.seasonality)}
+
+
+def run_monitoring(session: Session, now: datetime | None = None) -> MonitoringResult:
+    now = now or datetime.now(UTC)
+    watched: dict[str, list[Watchlist]] = defaultdict(list)
+    for row in session.scalars(select(Watchlist).where(Watchlist.user_id.is_not(None))):
+        watched[row.user_id].append(row)
 
     created = 0
-    for user_id, product_ids in watched.items():
-        for product_id in product_ids:
-            entry = entries_by_id.get(product_id)
-            if entry is None:
-                continue
-            best = opportunity_engine.evaluate(entry, params).best
+    for user_id, rows in watched.items():
+        assumptions = repository.load_assumptions(session, session.get(User, user_id))
+        product_ids = {row.value for row in rows if row.kind == "product"}
+        categories = {row.value.casefold() for row in rows if row.kind == "category"}
+        items = [
+            item
+            for item in evaluate_all(repository.load_catalog(session, assumptions.exchange_rate), assumptions.costs)
+            if item.entry.id in product_ids or item.entry.category.casefold() in categories
+        ]
 
-            # 商機アラート（Score 閾値）。
-            if best.score >= ALERT_SCORE and not _has_unread_alert(session, user_id, product_id, "opportunity"):
-                session.add(
-                    Alert(
-                        user_id=user_id,
-                        product_id=product_id,
-                        kind="opportunity",
-                        payload={
-                            "score": best.score,
-                            "direction": best.direction.value,
-                            "estimatedProfit": best.economics.estimated_profit,
-                        },
-                        message=f"{entry.name}: Score {best.score}",
-                        created_at=now,
-                    )
-                )
-                created += 1
+        latest: dict[tuple[str | None, str], Alert] = {}
+        for alert in session.scalars(
+            select(Alert).where(Alert.user_id == user_id).order_by(Alert.created_at, Alert.id)
+        ):
+            latest[(alert.product_id, alert.kind)] = alert
 
-            # 季節需要接近アラート。
-            if entry.seasonality != Season.ALL_YEAR:
-                peak_month = services.SEASON_PEAK_MONTH[entry.seasonality]
-                days_to_peak = services._days_until_peak(now, peak_month)
-                if days_to_peak <= SEASON_ALERT_DAYS and not _has_unread_alert(
-                    session, user_id, product_id, "season"
-                ):
+        for item in items:
+            product_id = item.entry.id
+            worthwhile = (
+                item.best.score >= assumptions.min_score
+                and item.best.economics.margin_rate * 100 >= assumptions.min_margin
+            )
+            payloads = {
+                "opportunity": _opportunity_alert(item, latest.get((product_id, "opportunity")))
+                if worthwhile
+                else None,
+                "season": _season_alert(item.entry, latest.get((product_id, "season")), now),
+            }
+            for kind, payload in payloads.items():
+                if payload is not None:
                     session.add(
-                        Alert(
-                            user_id=user_id,
-                            product_id=product_id,
-                            kind="season",
-                            payload={"daysToPeak": days_to_peak, "peakMonth": peak_month},
-                            message=f"{entry.name}: ピークまで {days_to_peak}日",
-                            created_at=now,
-                        )
+                        Alert(user_id=user_id, product_id=product_id, kind=kind, payload=payload, created_at=now)
                     )
                     created += 1
 
     session.commit()
-    return {"watched_users": len(watched), "alerts_created": created}
+    return MonitoringResult(watched_users=len(watched), alerts_created=created)

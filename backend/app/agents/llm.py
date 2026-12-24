@@ -1,68 +1,66 @@
-"""Anthropic LLM の薄いラッパー。認証情報が無ければ「利用不可」を返し、呼び出し側が
-ルールベースへフォールバックできるようにする。
+"""Claude 呼び出しの共通処理。出力は Pydantic モデルで受け取る（structured outputs）。
 
-モデルは既定 claude-opus-5（環境変数 ANTHROPIC_MODEL で上書き可）。カテゴリー分解や
-商品候補生成は比較的単純なため effort=low で実行する。出力は JSON テキストで受け取り
-json.loads で厳密にパースする（生成 JSON のエスケープ差異に備えて生文字列一致はしない）。
+使えない・失敗したときは LlmUnavailable を送出し、呼び出し側がルールベースへ切り替える。
 """
 
 from __future__ import annotations
 
-import json
+import logging
 import os
-from typing import Any
+from functools import lru_cache
 
-try:  # SDK 未インストールでもアプリは起動できるようにする。
-    import anthropic
+import anthropic
+from pydantic import BaseModel, ValidationError
 
-    _HAS_SDK = True
-except ImportError:  # pragma: no cover
-    _HAS_SDK = False
+from ..config import config
 
-MODEL = os.getenv("ANTHROPIC_MODEL", "claude-opus-5")
+logger = logging.getLogger("tradelens.llm")
 
-_client: Any = None
+_TIMEOUT_SECONDS = 60.0
+_MAX_TOKENS = 16_000
 
 
-def is_llm_available() -> bool:
-    """SDK が入っており、認証情報（環境変数）が存在するか。"""
-    if not _HAS_SDK:
-        return False
+class LlmUnavailable(RuntimeError):
+    """LLM の結果を使えない。理由は送出時にログへ残している。"""
+
+
+def is_configured() -> bool:
     return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"))
 
 
-def _get_client() -> Any:
-    global _client
-    if _client is None:
-        _client = anthropic.Anthropic()
-    return _client
+@lru_cache(maxsize=1)
+def _client() -> anthropic.Anthropic:
+    return anthropic.Anthropic(timeout=_TIMEOUT_SECONDS, max_retries=1)
 
 
-def _extract_json(text: str) -> str:
-    """マークダウンのコードフェンスを剥がして JSON 本文を取り出す。"""
-    stripped = text.strip()
-    if stripped.startswith("```"):
-        # ```json ... ``` / ``` ... ``` の中身を取り出す。
-        body = stripped.split("```", 2)
-        if len(body) >= 2:
-            inner = body[1]
-            if inner.startswith("json"):
-                inner = inner[4:]
-            return inner.strip()
-    return stripped
+def generate[Output: BaseModel](output_type: type[Output], *, system: str, prompt: str) -> Output:
+    """1 往復で output_type のデータを生成する。"""
+    if not is_configured():
+        raise LlmUnavailable("no credentials")
+    try:
+        response = _client().beta.messages.parse(
+            model=config.llm_model,
+            max_tokens=_MAX_TOKENS,
+            # 短い列挙タスクなので思考は最小限でよい。
+            output_config={"effort": "low"},
+            system=system,
+            messages=[{"role": "user", "content": prompt}],
+            output_format=output_type,
+            # 安全分類器の誤検知で断られた場合、サーバー側で代替モデルが引き継ぐ。
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        )
+    except anthropic.APIStatusError as error:
+        logger.warning("Claude returned HTTP %s (request %s)", error.status_code, error.request_id)
+        raise LlmUnavailable("api error") from error
+    except anthropic.APIConnectionError as error:
+        logger.warning("could not reach Claude: %s", type(error).__name__)
+        raise LlmUnavailable("connection error") from error
+    except ValidationError as error:
+        logger.warning("Claude's output did not match %s", output_type.__name__)
+        raise LlmUnavailable("invalid output") from error
 
-
-def complete_json(system: str, user: str, max_tokens: int = 4000) -> Any:
-    """JSON を返す 1 ショット補完。失敗時は例外を送出（呼び出し側でフォールバック）。"""
-    client = _get_client()
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=max_tokens,
-        output_config={"effort": "low"},
-        system=system,
-        messages=[{"role": "user", "content": user}],
-    )
-    if response.stop_reason == "refusal":
-        raise RuntimeError("LLM refused the request")
-    text = "".join(block.text for block in response.content if block.type == "text")
-    return json.loads(_extract_json(text))
+    if response.stop_reason != "end_turn" or response.parsed_output is None:
+        logger.warning("Claude stopped without usable output: %s", response.stop_reason)
+        raise LlmUnavailable(f"stopped: {response.stop_reason}")
+    return response.parsed_output

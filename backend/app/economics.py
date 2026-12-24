@@ -7,17 +7,17 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from .catalog import CatalogEntry
 from .schemas import (
-    ConfidenceBreakdown,
     CostBreakdown,
     Economics,
+    MarketSnapshot,
     MatchType,
     ReasonCode,
     RiskLevel,
-    Season,
     SizeTier,
     TradeDirection,
 )
@@ -28,6 +28,9 @@ PACKAGING: dict[SizeTier, int] = {SizeTier.S: 150, SizeTier.M: 250, SizeTier.L: 
 IMPORT_TAX_RATE = 0.05
 PLATFORM_FEE_RATE = 0.10
 OTHER_RATE = 0.02
+
+# 需要ピークが「近い」とみなす日数。
+SEASON_SOON_DAYS = 60
 
 
 @dataclass(frozen=True)
@@ -80,6 +83,10 @@ def derive_economics_for(
         + cost.other
     )
     estimated_profit = sell_price - total_cost
+    # 手数料などは売価に比例するため、売価によらないコストから逆算する。
+    proportional_rate = params.platform_fee_rate + params.other_rate
+    fixed_cost = total_cost - cost.platform_fee - cost.other
+    break_even = math.ceil(fixed_cost / (1 - proportional_rate)) if proportional_rate < 1 else None
     margin_rate = estimated_profit / sell_price if sell_price > 0 else 0.0
     roi = estimated_profit / total_cost if total_cost > 0 else 0.0
 
@@ -90,13 +97,11 @@ def derive_economics_for(
         estimated_profit=estimated_profit,
         margin_rate=margin_rate,
         roi=roi,
-        break_even_sell_price=total_cost,
+        break_even_sell_price=break_even,
+        import_tax_rate=params.import_tax_rate,
+        platform_fee_rate=params.platform_fee_rate,
+        other_rate=params.other_rate,
     )
-
-
-def derive_economics(entry: CatalogEntry, params: CostParams = DEFAULT_COST_PARAMS) -> Economics:
-    """エントリ既定方向の利益（後方互換ラッパー）。"""
-    return derive_economics_for(entry, entry.best_direction, params)
 
 
 def price_gap_rate(entry: CatalogEntry) -> float:
@@ -105,23 +110,27 @@ def price_gap_rate(entry: CatalogEntry) -> float:
     return (high - low) / low if low > 0 else 0.0
 
 
-def _sell_market(entry: CatalogEntry, direction: TradeDirection):
+def sell_market(entry: CatalogEntry, direction: TradeDirection) -> MarketSnapshot:
+    """その方向で商品を売る側の市場。"""
     return entry.japan if direction == TradeDirection.CN_TO_JP else entry.china
 
 
-def derive_reasons(entry: CatalogEntry, direction: TradeDirection, economics: Economics) -> list[ReasonCode]:
+def derive_reasons(
+    entry: CatalogEntry, direction: TradeDirection, economics: Economics, days_to_peak: int | None
+) -> list[ReasonCode]:
+    """有望理由（およびリスク）。days_to_peak は通年商品なら None。"""
     reasons: list[ReasonCode] = []
-    sell_market = _sell_market(entry, direction)
+    market = sell_market(entry, direction)
 
     if economics.margin_rate >= 0.25:
         reasons.append(ReasonCode.HIGH_MARGIN)
     if price_gap_rate(entry) >= 1:
         reasons.append(ReasonCode.PRICE_GAP)
-    if sell_market.competitors <= 40:
+    if market.competitors is not None and market.competitors <= 40:
         reasons.append(ReasonCode.LOW_COMPETITION)
-    if sell_market.demand_index >= 70:
-        reasons.append(ReasonCode.DEMAND_RISING)
-    if entry.seasonality != Season.ALL_YEAR:
+    if market.demand_index is not None and market.demand_index >= 70:
+        reasons.append(ReasonCode.HIGH_DEMAND)
+    if days_to_peak is not None and days_to_peak <= SEASON_SOON_DAYS:
         reasons.append(ReasonCode.SEASONAL_PEAK)
     if entry.match_type in (MatchType.EXACT, MatchType.MODEL_MATCH):
         reasons.append(ReasonCode.STABLE_SUPPLY)
@@ -129,10 +138,3 @@ def derive_reasons(entry: CatalogEntry, direction: TradeDirection, economics: Ec
         reasons.append(ReasonCode.HIGH_RISK)
 
     return reasons
-
-
-def derive_confidence(entry: CatalogEntry, direction: TradeDirection, economics: Economics) -> ConfidenceBreakdown:
-    sell_market = _sell_market(entry, direction)
-    price = max(40, min(98, 100 - sell_market.competitors))
-    profit = max(40, min(98, round(60 + economics.margin_rate * 120)))
-    return ConfidenceBreakdown(match=entry.match_confidence, price=price, profit=profit)

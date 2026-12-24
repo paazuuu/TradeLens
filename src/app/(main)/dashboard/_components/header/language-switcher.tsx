@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { Languages } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -19,7 +21,15 @@ const localeOptions: Locale[] = ["ja", "zh"];
 
 export function LanguageSwitcher() {
   const { locale, m } = useI18n();
+  const router = useRouter();
   const setPreference = usePreferencesStore((state) => state.setPreference);
+
+  function changeLocale(next: Locale) {
+    setPreference("locale", next);
+    document.documentElement.lang = next;
+    // ページのタイトルなど、サーバーで描画する文言も切り替える。
+    router.refresh();
+  }
 
   return (
     <DropdownMenu>
@@ -35,7 +45,7 @@ export function LanguageSwitcher() {
           <DropdownMenuCheckboxItem
             checked={locale === option}
             key={option}
-            onCheckedChange={() => setPreference("locale", option)}
+            onCheckedChange={() => changeLocale(option)}
           >
             {m.language[option]}
           </DropdownMenuCheckboxItem>

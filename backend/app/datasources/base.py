@@ -1,18 +1,20 @@
-"""データソースの抽象。実装を差し替え可能にする（Protocol）。"""
+"""データ源の共通インターフェース。"""
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from typing import Protocol
 
 from ..schemas import ProductImport
 
 
-@runtime_checkable
-class DataSource(Protocol):
-    """クエリから正規化済みの商品レコードを返すデータソース。"""
+class DataSourceError(RuntimeError):
+    """取得できなかったことを表す。「0 件だった」とは区別する。"""
 
+
+class DataSource(Protocol):
+    # 商品の source 列に残る取得元の名前。
     name: str
 
-    def fetch(self, query: str, limit: int = 20) -> list[ProductImport]:
-        """クエリ（カテゴリー / 商品タイプ等）に対する商品レコードを返す。"""
+    def fetch(self, query: str, limit: int) -> list[ProductImport]:
+        """条件に合う商品を返す。通信や応答の異常は DataSourceError を送出する。"""
         ...

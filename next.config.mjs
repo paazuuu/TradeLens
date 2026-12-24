@@ -2,7 +2,8 @@
 const nextConfig = {
   reactCompiler: true,
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    // サーバー側の障害を追えるよう、本番でも console.error は残す。
+    removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
   },
   async redirects() {
     return [

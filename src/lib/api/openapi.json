@@ -1,0 +1,4047 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TradeLens API",
+    "description": "日中越境商品リサーチのバックエンド。",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Register",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/watchlists": {
+      "get": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "List Watchlists",
+        "operationId": "list_watchlists",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WatchlistItemOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Watchlists"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Add Watchlist",
+        "operationId": "add_watchlist",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatchlistCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WatchlistItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/watchlists/{item_id}": {
+      "delete": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Delete Watchlist",
+        "operationId": "delete_watchlist",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/alerts": {
+      "get": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "List Alerts",
+        "operationId": "list_alerts",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AlertOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Alerts"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/alerts/{alert_id}/read": {
+      "post": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Mark Alert Read",
+        "operationId": "mark_alert_read",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings": {
+      "get": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Get Settings",
+        "operationId": "get_settings",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Update Settings",
+        "operationId": "update_settings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSettingsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/opportunities": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Opportunities",
+        "operationId": "get_opportunities",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/TradeDirection"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Direction"
+            }
+          },
+          {
+            "name": "min_score",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "default": 0,
+              "title": "Min Score"
+            }
+          },
+          {
+            "name": "min_margin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Margin"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Opportunity"
+                  },
+                  "title": "Response Get Opportunities"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "Get Product",
+        "operationId": "get_product",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/price-history": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "Get Price History",
+        "operationId": "get_price_history",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceHistoryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/forecast": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "Get Forecast",
+        "operationId": "get_forecast",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductForecastResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/oem-analysis": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "Get Oem Analysis",
+        "operationId": "get_oem_analysis",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OemAnalysis"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/similar": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "Get Similar",
+        "operationId": "get_similar",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 5,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SimilarProduct"
+                  },
+                  "title": "Response Get Similar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{product_id}/reviews": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "Get Reviews",
+        "description": "レビュー分析。実レビュー本文は未接続のため、デモ商品の見本以外は null を返す。",
+        "operationId": "get_reviews",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ReviewAnalysis"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Get Reviews"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/markets": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Markets",
+        "operationId": "get_markets",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/markets/keywords": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Keyword Gaps",
+        "operationId": "get_keyword_gaps",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/KeywordGap"
+                  },
+                  "type": "array",
+                  "title": "Response Get Keyword Gaps"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/seasonal": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Seasonal",
+        "operationId": "get_seasonal",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SeasonalOpportunity"
+                  },
+                  "type": "array",
+                  "title": "Response Get Seasonal"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Dashboard",
+        "operationId": "get_dashboard",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/analytics": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Analytics",
+        "operationId": "get_analytics",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/analytics/brands": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Get Brand Analysis",
+        "operationId": "get_brand_analysis",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BrandStat"
+                  },
+                  "type": "array",
+                  "title": "Response Get Brand Analysis"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/research": {
+      "post": {
+        "tags": [
+          "research"
+        ],
+        "summary": "Create Research",
+        "operationId": "create_research",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchOptions"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearchRun"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/research/{job_id}": {
+      "get": {
+        "tags": [
+          "research"
+        ],
+        "summary": "Get Research",
+        "operationId": "get_research",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearchJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matching": {
+      "post": {
+        "tags": [
+          "tools"
+        ],
+        "summary": "Post Matching",
+        "operationId": "post_matching",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/decompose": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Post Decompose",
+        "operationId": "post_decompose",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecomposeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryTree"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/discovery": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Post Discovery",
+        "operationId": "post_discovery",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscoveryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/ingest/products": {
+      "post": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Ingest Products",
+        "operationId": "ingest_products",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "import",
+              "title": "Source"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProductImport"
+                },
+                "maxItems": 1000,
+                "title": "Items"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ingest/sources": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "List Sources",
+        "operationId": "list_sources",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response List Sources"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/ingest/fetch": {
+      "post": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Ingest Fetch",
+        "operationId": "ingest_fetch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FetchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/exchange-rates": {
+      "post": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Post Exchange Rate",
+        "operationId": "post_exchange_rate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExchangeRateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/monitoring/run": {
+      "post": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Run Monitoring",
+        "operationId": "run_monitoring",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonitoringResult"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Health",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlertOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "opportunity",
+              "season"
+            ],
+            "title": "Kind"
+          },
+          "productId": {
+            "type": "string",
+            "title": "Productid"
+          },
+          "productName": {
+            "type": "string",
+            "title": "Productname"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "readAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readat"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TradeDirection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "previousScore": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previousscore"
+          },
+          "estimatedProfit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimatedprofit"
+          },
+          "daysToPeak": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daystopeak"
+          },
+          "recommendedBuyMonth": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendedbuymonth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "productId",
+          "productName",
+          "createdAt",
+          "readAt"
+        ],
+        "title": "AlertOut"
+      },
+      "AnalyticsResponse": {
+        "properties": {
+          "directionSplit": {
+            "items": {
+              "$ref": "#/components/schemas/DirectionSplit"
+            },
+            "type": "array",
+            "title": "Directionsplit"
+          },
+          "subCategoryScores": {
+            "items": {
+              "$ref": "#/components/schemas/SubCategoryScore"
+            },
+            "type": "array",
+            "title": "Subcategoryscores"
+          },
+          "marginDistribution": {
+            "items": {
+              "$ref": "#/components/schemas/MarginBucket"
+            },
+            "type": "array",
+            "title": "Margindistribution"
+          },
+          "profitByProduct": {
+            "items": {
+              "$ref": "#/components/schemas/ProfitByProduct"
+            },
+            "type": "array",
+            "title": "Profitbyproduct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "directionSplit",
+          "subCategoryScores",
+          "marginDistribution",
+          "profitByProduct"
+        ],
+        "title": "AnalyticsResponse"
+      },
+      "BrandStat": {
+        "properties": {
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "productCount": {
+            "type": "integer",
+            "title": "Productcount"
+          },
+          "avgScore": {
+            "type": "integer",
+            "title": "Avgscore"
+          },
+          "avgMarginRate": {
+            "type": "number",
+            "title": "Avgmarginrate"
+          },
+          "totalEstimatedProfit": {
+            "type": "integer",
+            "title": "Totalestimatedprofit"
+          },
+          "avgCompetitors": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgcompetitors"
+          },
+          "competitionLevel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Competitionlevel"
+          },
+          "oemShare": {
+            "type": "number",
+            "title": "Oemshare"
+          },
+          "dominantDirection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TradeDirection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "brand",
+          "productCount",
+          "avgScore",
+          "avgMarginRate",
+          "totalEstimatedProfit",
+          "avgCompetitors",
+          "competitionLevel",
+          "oemShare",
+          "dominantDirection"
+        ],
+        "title": "BrandStat",
+        "description": "ブランド別の集計（Phase 2）。"
+      },
+      "CategoryTree": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "subCategories": {
+            "items": {
+              "$ref": "#/components/schemas/SubCategory"
+            },
+            "type": "array",
+            "title": "Subcategories"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "rule"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "subCategories",
+          "source"
+        ],
+        "title": "CategoryTree"
+      },
+      "CostBreakdown": {
+        "properties": {
+          "purchasePrice": {
+            "type": "integer",
+            "title": "Purchaseprice"
+          },
+          "intlShipping": {
+            "type": "integer",
+            "title": "Intlshipping"
+          },
+          "domesticShipping": {
+            "type": "integer",
+            "title": "Domesticshipping"
+          },
+          "importTax": {
+            "type": "integer",
+            "title": "Importtax"
+          },
+          "platformFee": {
+            "type": "integer",
+            "title": "Platformfee"
+          },
+          "packaging": {
+            "type": "integer",
+            "title": "Packaging"
+          },
+          "other": {
+            "type": "integer",
+            "title": "Other"
+          }
+        },
+        "type": "object",
+        "required": [
+          "purchasePrice",
+          "intlShipping",
+          "domesticShipping",
+          "importTax",
+          "platformFee",
+          "packaging",
+          "other"
+        ],
+        "title": "CostBreakdown"
+      },
+      "DashboardKpis": {
+        "properties": {
+          "totalProducts": {
+            "type": "integer",
+            "title": "Totalproducts"
+          },
+          "promising": {
+            "type": "integer",
+            "title": "Promising"
+          },
+          "jpToCn": {
+            "type": "integer",
+            "title": "Jptocn"
+          },
+          "cnToJp": {
+            "type": "integer",
+            "title": "Cntojp"
+          },
+          "seasonal": {
+            "type": "integer",
+            "title": "Seasonal"
+          },
+          "avgMargin": {
+            "type": "number",
+            "title": "Avgmargin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "totalProducts",
+          "promising",
+          "jpToCn",
+          "cnToJp",
+          "seasonal",
+          "avgMargin"
+        ],
+        "title": "DashboardKpis"
+      },
+      "DashboardResponse": {
+        "properties": {
+          "kpis": {
+            "$ref": "#/components/schemas/DashboardKpis"
+          },
+          "topOpportunities": {
+            "items": {
+              "$ref": "#/components/schemas/TopOpportunity"
+            },
+            "type": "array",
+            "title": "Topopportunities"
+          },
+          "topPriceGap": {
+            "items": {
+              "$ref": "#/components/schemas/TopListItem"
+            },
+            "type": "array",
+            "title": "Toppricegap"
+          },
+          "topMargin": {
+            "items": {
+              "$ref": "#/components/schemas/TopListItem"
+            },
+            "type": "array",
+            "title": "Topmargin"
+          },
+          "topDemand": {
+            "items": {
+              "$ref": "#/components/schemas/TopListItem"
+            },
+            "type": "array",
+            "title": "Topdemand"
+          },
+          "topSeasonal": {
+            "items": {
+              "$ref": "#/components/schemas/SeasonalOpportunity"
+            },
+            "type": "array",
+            "title": "Topseasonal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kpis",
+          "topOpportunities",
+          "topPriceGap",
+          "topMargin",
+          "topDemand",
+          "topSeasonal"
+        ],
+        "title": "DashboardResponse"
+      },
+      "DecomposeRequest": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category"
+        ],
+        "title": "DecomposeRequest"
+      },
+      "DirectionSplit": {
+        "properties": {
+          "direction": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "avgProfit": {
+            "type": "integer",
+            "title": "Avgprofit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "direction",
+          "count",
+          "avgProfit"
+        ],
+        "title": "DirectionSplit"
+      },
+      "DiscoveryRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Query"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 8
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "DiscoveryRequest"
+      },
+      "DiscoveryResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/ProductCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "rule"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "candidates",
+          "source"
+        ],
+        "title": "DiscoveryResponse"
+      },
+      "Economics": {
+        "properties": {
+          "sellPrice": {
+            "type": "integer",
+            "title": "Sellprice"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/CostBreakdown"
+          },
+          "totalCost": {
+            "type": "integer",
+            "title": "Totalcost"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          },
+          "marginRate": {
+            "type": "number",
+            "title": "Marginrate"
+          },
+          "roi": {
+            "type": "number",
+            "title": "Roi"
+          },
+          "breakEvenSellPrice": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breakevensellprice"
+          },
+          "importTaxRate": {
+            "type": "number",
+            "title": "Importtaxrate"
+          },
+          "platformFeeRate": {
+            "type": "number",
+            "title": "Platformfeerate"
+          },
+          "otherRate": {
+            "type": "number",
+            "title": "Otherrate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sellPrice",
+          "cost",
+          "totalCost",
+          "estimatedProfit",
+          "marginRate",
+          "roi",
+          "breakEvenSellPrice",
+          "importTaxRate",
+          "platformFeeRate",
+          "otherRate"
+        ],
+        "title": "Economics"
+      },
+      "ExchangeRateInput": {
+        "properties": {
+          "rate": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rate"
+        ],
+        "title": "ExchangeRateInput",
+        "description": "CNY→JPY レートの登録。最新のものが価格の円換算に使われる。"
+      },
+      "FetchRequest": {
+        "properties": {
+          "sourceName": {
+            "type": "string",
+            "title": "Sourcename"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Query",
+            "default": ""
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 20
+          }
+        },
+        "type": "object",
+        "required": [
+          "sourceName"
+        ],
+        "title": "FetchRequest",
+        "description": "登録済みデータ源からの取り込み要求。"
+      },
+      "ForecastPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "value": {
+            "type": "integer",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "value"
+        ],
+        "title": "ForecastPoint",
+        "description": "予測時系列の 1 点。date は \"YYYY-MM\"。"
+      },
+      "ForecastSeries": {
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "slopePerMonth": {
+            "type": "number",
+            "title": "Slopepermonth"
+          },
+          "fit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Fit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "points",
+          "slopePerMonth",
+          "fit"
+        ],
+        "title": "ForecastSeries",
+        "description": "1 系列の外挿結果。"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IngestResponse": {
+        "properties": {
+          "imported": {
+            "type": "integer",
+            "title": "Imported"
+          },
+          "products": {
+            "type": "integer",
+            "title": "Products"
+          },
+          "marketPrices": {
+            "type": "integer",
+            "title": "Marketprices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "imported",
+          "products",
+          "marketPrices"
+        ],
+        "title": "IngestResponse"
+      },
+      "KeywordGap": {
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "title": "Keyword"
+          },
+          "productCount": {
+            "type": "integer",
+            "title": "Productcount"
+          },
+          "jpStrength": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Jpstrength"
+          },
+          "cnStrength": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Cnstrength"
+          },
+          "gap": {
+            "type": "integer",
+            "title": "Gap"
+          },
+          "bias": {
+            "type": "string",
+            "enum": [
+              "jp",
+              "cn",
+              "balanced"
+            ],
+            "title": "Bias"
+          }
+        },
+        "type": "object",
+        "required": [
+          "keyword",
+          "productCount",
+          "jpStrength",
+          "cnStrength",
+          "gap",
+          "bias"
+        ],
+        "title": "KeywordGap",
+        "description": "中日市場のキーワード強度差 1 件（Phase 2）。"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "MarginBucket": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "lt10",
+              "10to20",
+              "20to30",
+              "gte30"
+            ],
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "count"
+        ],
+        "title": "MarginBucket"
+      },
+      "MarketAggregate": {
+        "properties": {
+          "avgPrice": {
+            "type": "integer",
+            "title": "Avgprice"
+          },
+          "medianPrice": {
+            "type": "integer",
+            "title": "Medianprice"
+          },
+          "avgCompetitors": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgcompetitors"
+          },
+          "avgDemand": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgdemand"
+          }
+        },
+        "type": "object",
+        "required": [
+          "avgPrice",
+          "medianPrice",
+          "avgCompetitors",
+          "avgDemand"
+        ],
+        "title": "MarketAggregate"
+      },
+      "MarketComparisonRow": {
+        "properties": {
+          "subCategory": {
+            "type": "string",
+            "title": "Subcategory"
+          },
+          "productCount": {
+            "type": "integer",
+            "title": "Productcount"
+          },
+          "japan": {
+            "$ref": "#/components/schemas/MarketAggregate"
+          },
+          "china": {
+            "$ref": "#/components/schemas/MarketAggregate"
+          },
+          "avgScore": {
+            "type": "integer",
+            "title": "Avgscore"
+          },
+          "dominantDirection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TradeDirection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "subCategory",
+          "productCount",
+          "japan",
+          "china",
+          "avgScore"
+        ],
+        "title": "MarketComparisonRow"
+      },
+      "MarketOverview": {
+        "properties": {
+          "japanAvgPrice": {
+            "type": "integer",
+            "title": "Japanavgprice"
+          },
+          "chinaAvgPrice": {
+            "type": "integer",
+            "title": "Chinaavgprice"
+          },
+          "japanAvgCompetitors": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Japanavgcompetitors"
+          },
+          "chinaAvgCompetitors": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinaavgcompetitors"
+          },
+          "japanAvgDemand": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Japanavgdemand"
+          },
+          "chinaAvgDemand": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinaavgdemand"
+          }
+        },
+        "type": "object",
+        "required": [
+          "japanAvgPrice",
+          "chinaAvgPrice",
+          "japanAvgCompetitors",
+          "chinaAvgCompetitors",
+          "japanAvgDemand",
+          "chinaAvgDemand"
+        ],
+        "title": "MarketOverview"
+      },
+      "MarketPriceInput": {
+        "properties": {
+          "market": {
+            "type": "string",
+            "enum": [
+              "JP",
+              "CN"
+            ],
+            "title": "Market"
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Price"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "JPY",
+              "CNY"
+            ],
+            "title": "Currency",
+            "default": "JPY"
+          },
+          "competitors": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Competitors"
+          },
+          "demandIndex": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demandindex"
+          },
+          "reviewCount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewcount"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "market",
+          "price"
+        ],
+        "title": "MarketPriceInput"
+      },
+      "MarketSnapshot": {
+        "properties": {
+          "price": {
+            "type": "integer",
+            "title": "Price"
+          },
+          "competitors": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Competitors"
+          },
+          "demandIndex": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demandindex"
+          },
+          "reviewCount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewcount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "price",
+          "competitors",
+          "demandIndex",
+          "reviewCount"
+        ],
+        "title": "MarketSnapshot",
+        "description": "片方の市場の現在値。取得元が返さない指標は None（0 とは区別する）。"
+      },
+      "MarketsResponse": {
+        "properties": {
+          "overview": {
+            "$ref": "#/components/schemas/MarketOverview"
+          },
+          "comparison": {
+            "items": {
+              "$ref": "#/components/schemas/MarketComparisonRow"
+            },
+            "type": "array",
+            "title": "Comparison"
+          }
+        },
+        "type": "object",
+        "required": [
+          "overview",
+          "comparison"
+        ],
+        "title": "MarketsResponse"
+      },
+      "MatchRequest": {
+        "properties": {
+          "japanName": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Japanname"
+          },
+          "chinaName": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Chinaname"
+          },
+          "japanBrand": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Japanbrand"
+          },
+          "chinaBrand": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinabrand"
+          },
+          "japanModel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Japanmodel"
+          },
+          "chinaModel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinamodel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "japanName",
+          "chinaName"
+        ],
+        "title": "MatchRequest"
+      },
+      "MatchResult": {
+        "properties": {
+          "matchType": {
+            "$ref": "#/components/schemas/MatchType"
+          },
+          "confidence": {
+            "type": "integer",
+            "title": "Confidence"
+          },
+          "signals": {
+            "$ref": "#/components/schemas/MatchSignals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matchType",
+          "confidence",
+          "signals"
+        ],
+        "title": "MatchResult"
+      },
+      "MatchSignals": {
+        "properties": {
+          "nameSimilarity": {
+            "type": "number",
+            "title": "Namesimilarity"
+          },
+          "modelMatch": {
+            "type": "boolean",
+            "title": "Modelmatch"
+          },
+          "brandMatch": {
+            "type": "boolean",
+            "title": "Brandmatch"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nameSimilarity",
+          "modelMatch",
+          "brandMatch"
+        ],
+        "title": "MatchSignals"
+      },
+      "MatchType": {
+        "type": "string",
+        "enum": [
+          "EXACT",
+          "BRAND_MATCH",
+          "MODEL_MATCH",
+          "SIMILAR",
+          "OEM_CANDIDATE",
+          "UNMATCHED"
+        ],
+        "title": "MatchType"
+      },
+      "MonitoringResult": {
+        "properties": {
+          "watchedUsers": {
+            "type": "integer",
+            "title": "Watchedusers"
+          },
+          "alertsCreated": {
+            "type": "integer",
+            "title": "Alertscreated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "watchedUsers",
+          "alertsCreated"
+        ],
+        "title": "MonitoringResult"
+      },
+      "OemAnalysis": {
+        "properties": {
+          "productId": {
+            "type": "string",
+            "title": "Productid"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "likely",
+              "possible",
+              "unlikely"
+            ],
+            "title": "Verdict"
+          },
+          "supplyStability": {
+            "type": "number",
+            "title": "Supplystability"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/OemSignal"
+            },
+            "type": "array",
+            "title": "Signals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "productId",
+          "score",
+          "verdict",
+          "supplyStability",
+          "signals"
+        ],
+        "title": "OemAnalysis",
+        "description": "1 商品の OEM 可能性分析。"
+      },
+      "OemSignal": {
+        "type": "string",
+        "enum": [
+          "noBrand",
+          "oemMatchType",
+          "largePriceGap",
+          "massProduction",
+          "weakBrandSignal"
+        ],
+        "title": "OemSignal"
+      },
+      "Opportunity": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "subCategory": {
+            "type": "string",
+            "title": "Subcategory"
+          },
+          "imageUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imageurl"
+          },
+          "bestDirection": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "japanPrice": {
+            "type": "integer",
+            "title": "Japanprice"
+          },
+          "chinaPrice": {
+            "type": "integer",
+            "title": "Chinaprice"
+          },
+          "priceGapRate": {
+            "type": "number",
+            "title": "Pricegaprate"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          },
+          "marginRate": {
+            "type": "number",
+            "title": "Marginrate"
+          },
+          "seasonality": {
+            "$ref": "#/components/schemas/Season"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/RiskLevel"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "matchType": {
+            "$ref": "#/components/schemas/MatchType"
+          },
+          "matchConfidence": {
+            "type": "integer",
+            "title": "Matchconfidence"
+          },
+          "isDemo": {
+            "type": "boolean",
+            "title": "Isdemo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "category",
+          "subCategory",
+          "bestDirection",
+          "japanPrice",
+          "chinaPrice",
+          "priceGapRate",
+          "estimatedProfit",
+          "marginRate",
+          "seasonality",
+          "risk",
+          "score",
+          "matchType",
+          "matchConfidence",
+          "isDemo"
+        ],
+        "title": "Opportunity"
+      },
+      "PriceHistoryResponse": {
+        "properties": {
+          "productId": {
+            "type": "string",
+            "title": "Productid"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "japan": {
+            "items": {
+              "$ref": "#/components/schemas/TimeSeriesPoint"
+            },
+            "type": "array",
+            "title": "Japan"
+          },
+          "china": {
+            "items": {
+              "$ref": "#/components/schemas/TimeSeriesPoint"
+            },
+            "type": "array",
+            "title": "China"
+          }
+        },
+        "type": "object",
+        "required": [
+          "productId",
+          "synthetic",
+          "japan",
+          "china"
+        ],
+        "title": "PriceHistoryResponse",
+        "description": "商品 1 件の日中価格・需要履歴。synthetic=True は実績ではなく生成したデモ系列。"
+      },
+      "ProductCandidate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "brandType": {
+            "type": "string",
+            "enum": [
+              "brand",
+              "oem"
+            ],
+            "title": "Brandtype"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "brand",
+          "brandType"
+        ],
+        "title": "ProductCandidate"
+      },
+      "ProductDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "subCategory": {
+            "type": "string",
+            "title": "Subcategory"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "imageUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imageurl"
+          },
+          "bestDirection": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "seasonality": {
+            "$ref": "#/components/schemas/Season"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/RiskLevel"
+          },
+          "matchType": {
+            "$ref": "#/components/schemas/MatchType"
+          },
+          "matchConfidence": {
+            "type": "integer",
+            "title": "Matchconfidence"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "japan": {
+            "$ref": "#/components/schemas/MarketSnapshot"
+          },
+          "china": {
+            "$ref": "#/components/schemas/MarketSnapshot"
+          },
+          "priceGapRate": {
+            "type": "number",
+            "title": "Pricegaprate"
+          },
+          "economics": {
+            "$ref": "#/components/schemas/Economics"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/ReasonCode"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "isDemo": {
+            "type": "boolean",
+            "title": "Isdemo"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "retrievedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrievedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "category",
+          "subCategory",
+          "model",
+          "bestDirection",
+          "seasonality",
+          "risk",
+          "matchType",
+          "matchConfidence",
+          "score",
+          "japan",
+          "china",
+          "priceGapRate",
+          "economics",
+          "reasons",
+          "isDemo",
+          "source",
+          "retrievedAt"
+        ],
+        "title": "ProductDetail"
+      },
+      "ProductForecastResponse": {
+        "properties": {
+          "productId": {
+            "type": "string",
+            "title": "Productid"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "JP",
+              "CN"
+            ],
+            "title": "Market"
+          },
+          "bestDirection": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "requiredMonths": {
+            "type": "integer",
+            "title": "Requiredmonths"
+          },
+          "availableMonths": {
+            "type": "integer",
+            "title": "Availablemonths"
+          },
+          "priceForecast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ForecastSeries"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "demandForecast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ForecastSeries"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "productId",
+          "market",
+          "bestDirection",
+          "synthetic",
+          "requiredMonths",
+          "availableMonths",
+          "priceForecast",
+          "demandForecast"
+        ],
+        "title": "ProductForecastResponse",
+        "description": "販売市場の価格・需要の外挿。履歴が足りない系列は None。"
+      },
+      "ProductImport": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "brand": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Brand"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Category"
+          },
+          "subCategory": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Subcategory"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Model",
+            "default": ""
+          },
+          "sizeTier": {
+            "$ref": "#/components/schemas/SizeTier",
+            "default": "M"
+          },
+          "seasonality": {
+            "$ref": "#/components/schemas/Season",
+            "default": "AllYear"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/RiskLevel",
+            "default": "Medium"
+          },
+          "matchType": {
+            "$ref": "#/components/schemas/MatchType",
+            "default": "SIMILAR"
+          },
+          "matchConfidence": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Matchconfidence",
+            "default": 70
+          },
+          "imageUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imageurl"
+          },
+          "japan": {
+            "$ref": "#/components/schemas/MarketPriceInput"
+          },
+          "china": {
+            "$ref": "#/components/schemas/MarketPriceInput"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "category",
+          "subCategory",
+          "japan",
+          "china"
+        ],
+        "title": "ProductImport"
+      },
+      "ProfitByProduct": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TradeDirection"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "estimatedProfit",
+          "direction"
+        ],
+        "title": "ProfitByProduct"
+      },
+      "ReasonCode": {
+        "type": "string",
+        "enum": [
+          "highMargin",
+          "priceGap",
+          "lowCompetition",
+          "highDemand",
+          "seasonalPeak",
+          "stableSupply",
+          "highRisk"
+        ],
+        "title": "ReasonCode"
+      },
+      "RegisterRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "displayName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayname"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "RegisterRequest"
+      },
+      "ResearchDirection": {
+        "type": "string",
+        "enum": [
+          "JP_TO_CN",
+          "CN_TO_JP",
+          "BOTH"
+        ],
+        "title": "ResearchDirection"
+      },
+      "ResearchJob": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "options": {
+            "$ref": "#/components/schemas/ResearchOptions"
+          },
+          "result": {
+            "$ref": "#/components/schemas/ResearchResult"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "options",
+          "result"
+        ],
+        "title": "ResearchJob"
+      },
+      "ResearchOptions": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Category"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/ResearchDirection",
+            "default": "BOTH"
+          },
+          "includeSeasonal": {
+            "type": "boolean",
+            "title": "Includeseasonal",
+            "default": true
+          },
+          "includeOem": {
+            "type": "boolean",
+            "title": "Includeoem",
+            "default": true
+          },
+          "includeSimilar": {
+            "type": "boolean",
+            "title": "Includesimilar",
+            "default": true
+          },
+          "minMargin": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Minmargin",
+            "default": 10
+          },
+          "minScore": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Minscore",
+            "default": 50
+          }
+        },
+        "type": "object",
+        "required": [
+          "category"
+        ],
+        "title": "ResearchOptions"
+      },
+      "ResearchResult": {
+        "properties": {
+          "productsAnalyzed": {
+            "type": "integer",
+            "title": "Productsanalyzed"
+          },
+          "opportunitiesFound": {
+            "type": "integer",
+            "title": "Opportunitiesfound"
+          },
+          "jpToCn": {
+            "type": "integer",
+            "title": "Jptocn"
+          },
+          "cnToJp": {
+            "type": "integer",
+            "title": "Cntojp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "productsAnalyzed",
+          "opportunitiesFound",
+          "jpToCn",
+          "cnToJp"
+        ],
+        "title": "ResearchResult"
+      },
+      "ResearchRun": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "options": {
+            "$ref": "#/components/schemas/ResearchOptions"
+          },
+          "result": {
+            "$ref": "#/components/schemas/ResearchResult"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/Opportunity"
+            },
+            "type": "array",
+            "title": "Matches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "options",
+          "result",
+          "matches"
+        ],
+        "title": "ResearchRun",
+        "description": "実行直後の応答。条件に合った商品そのものを含む。"
+      },
+      "ReviewAnalysis": {
+        "properties": {
+          "productId": {
+            "type": "string",
+            "title": "Productid"
+          },
+          "overall": {
+            "type": "integer",
+            "title": "Overall"
+          },
+          "positive": {
+            "type": "integer",
+            "title": "Positive"
+          },
+          "neutral": {
+            "type": "integer",
+            "title": "Neutral"
+          },
+          "negative": {
+            "type": "integer",
+            "title": "Negative"
+          },
+          "sampleSize": {
+            "type": "integer",
+            "title": "Samplesize"
+          },
+          "aspects": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewAspect"
+            },
+            "type": "array",
+            "title": "Aspects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "productId",
+          "overall",
+          "positive",
+          "neutral",
+          "negative",
+          "sampleSize",
+          "aspects"
+        ],
+        "title": "ReviewAnalysis",
+        "description": "デモ商品向けのレビュー分析の見本。実レビュー本文は未接続のため、実商品では返さない。"
+      },
+      "ReviewAspect": {
+        "properties": {
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "quality",
+              "price",
+              "delivery",
+              "durability",
+              "design",
+              "usability"
+            ],
+            "title": "Aspect"
+          },
+          "sentiment": {
+            "type": "integer",
+            "title": "Sentiment"
+          },
+          "mentions": {
+            "type": "integer",
+            "title": "Mentions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aspect",
+          "sentiment",
+          "mentions"
+        ],
+        "title": "ReviewAspect",
+        "description": "観点別のレビュー評価（Phase 2）。"
+      },
+      "RiskLevel": {
+        "type": "string",
+        "enum": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "title": "RiskLevel"
+      },
+      "Season": {
+        "type": "string",
+        "enum": [
+          "Spring",
+          "Summer",
+          "Autumn",
+          "Winter",
+          "AllYear"
+        ],
+        "title": "Season"
+      },
+      "SeasonalOpportunity": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "subCategory": {
+            "type": "string",
+            "title": "Subcategory"
+          },
+          "bestDirection": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "season": {
+            "$ref": "#/components/schemas/Season"
+          },
+          "peakMonth": {
+            "type": "integer",
+            "title": "Peakmonth"
+          },
+          "daysToPeak": {
+            "type": "integer",
+            "title": "Daystopeak"
+          },
+          "recommendedBuyMonth": {
+            "type": "integer",
+            "title": "Recommendedbuymonth"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "hot",
+              "soon",
+              "watch",
+              "later"
+            ],
+            "title": "Urgency"
+          },
+          "currentScore": {
+            "type": "integer",
+            "title": "Currentscore"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "subCategory",
+          "bestDirection",
+          "season",
+          "peakMonth",
+          "daysToPeak",
+          "recommendedBuyMonth",
+          "urgency",
+          "currentScore",
+          "estimatedProfit"
+        ],
+        "title": "SeasonalOpportunity"
+      },
+      "SettingsDefaults": {
+        "properties": {
+          "exchangeRate": {
+            "type": "number",
+            "title": "Exchangerate"
+          },
+          "intlShipping": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/SizeTier"
+            },
+            "type": "object",
+            "title": "Intlshipping"
+          },
+          "domesticShipping": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/SizeTier"
+            },
+            "type": "object",
+            "title": "Domesticshipping"
+          },
+          "importTaxRate": {
+            "type": "number",
+            "title": "Importtaxrate"
+          },
+          "platformFeeRate": {
+            "type": "number",
+            "title": "Platformfeerate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exchangeRate",
+          "intlShipping",
+          "domesticShipping",
+          "importTaxRate",
+          "platformFeeRate"
+        ],
+        "title": "SettingsDefaults",
+        "description": "未入力の項目に適用される標準値。"
+      },
+      "SettingsOut": {
+        "properties": {
+          "settings": {
+            "$ref": "#/components/schemas/UserSettingsIn"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/SettingsDefaults"
+          }
+        },
+        "type": "object",
+        "required": [
+          "settings",
+          "defaults"
+        ],
+        "title": "SettingsOut"
+      },
+      "SimilarProduct": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "subCategory": {
+            "type": "string",
+            "title": "Subcategory"
+          },
+          "similarity": {
+            "type": "integer",
+            "title": "Similarity"
+          },
+          "bestDirection": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "subCategory",
+          "similarity",
+          "bestDirection",
+          "score",
+          "estimatedProfit"
+        ],
+        "title": "SimilarProduct",
+        "description": "類似・代替候補 1 件（Phase 2）。"
+      },
+      "SizeTier": {
+        "type": "string",
+        "enum": [
+          "S",
+          "M",
+          "L"
+        ],
+        "title": "SizeTier"
+      },
+      "SubCategory": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "productTypes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Producttypes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "productTypes"
+        ],
+        "title": "SubCategory"
+      },
+      "SubCategoryScore": {
+        "properties": {
+          "subCategory": {
+            "type": "string",
+            "title": "Subcategory"
+          },
+          "avgScore": {
+            "type": "integer",
+            "title": "Avgscore"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "subCategory",
+          "avgScore",
+          "count"
+        ],
+        "title": "SubCategoryScore"
+      },
+      "TimeSeriesPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "price": {
+            "type": "integer",
+            "title": "Price"
+          },
+          "demand": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demand"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "price",
+          "demand"
+        ],
+        "title": "TimeSeriesPoint",
+        "description": "月次時系列の 1 点。date は \"YYYY-MM\"。"
+      },
+      "TokenResponse": {
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "title": "Accesstoken"
+          },
+          "tokenType": {
+            "type": "string",
+            "title": "Tokentype",
+            "default": "bearer"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "title": "Expiresin"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accessToken",
+          "expiresIn",
+          "user"
+        ],
+        "title": "TokenResponse"
+      },
+      "TopListItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "direction",
+          "value"
+        ],
+        "title": "TopListItem"
+      },
+      "TopOpportunity": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "subCategory": {
+            "type": "string",
+            "title": "Subcategory"
+          },
+          "bestDirection": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          },
+          "marginRate": {
+            "type": "number",
+            "title": "Marginrate"
+          },
+          "topReason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReasonCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "subCategory",
+          "bestDirection",
+          "score",
+          "estimatedProfit",
+          "marginRate"
+        ],
+        "title": "TopOpportunity"
+      },
+      "TradeDirection": {
+        "type": "string",
+        "enum": [
+          "JP_TO_CN",
+          "CN_TO_JP"
+        ],
+        "title": "TradeDirection"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "displayName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayname"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email"
+        ],
+        "title": "UserOut"
+      },
+      "UserSettingsIn": {
+        "properties": {
+          "exchangeRate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exchangerate"
+          },
+          "intlShipping": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intlshipping"
+          },
+          "domesticShipping": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domesticshipping"
+          },
+          "importTaxRate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importtaxrate"
+          },
+          "platformFeeRate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platformfeerate"
+          },
+          "minMargin": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Minmargin",
+            "default": 10
+          },
+          "minScore": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Minscore",
+            "default": 50
+          }
+        },
+        "type": "object",
+        "title": "UserSettingsIn",
+        "description": "ユーザーごとの計算条件。None は「標準値に従う」を表す（送料はサイズ帯別の標準額になる）。"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WatchlistCreate": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "category",
+              "product"
+            ],
+            "title": "Kind"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "value"
+        ],
+        "title": "WatchlistCreate"
+      },
+      "WatchlistItemOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "category",
+              "product"
+            ],
+            "title": "Kind"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "value",
+          "label"
+        ],
+        "title": "WatchlistItemOut"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

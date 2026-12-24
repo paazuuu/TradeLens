@@ -2,8 +2,8 @@
 
 商品名から再出現する文字 n-gram をキーワードとして抽出し、そのキーワードを含む商品群の
 日本市場・中国市場の「市場強度」（需要・レビュー・競合から算出）を比較する。差が大きい
-キーワードは、片側の市場で強く他方で手薄＝商機を示す。決定論的に確定し（原則: セクション 93）、
-生成式はフロント（keywords.ts）と一致させる。
+キーワードは、片側の市場で強く他方で手薄なことを示す。検索ボリュームではなく、登録商品の
+需要・レビュー・競合からの間接的な指標である点に注意（原則: セクション 93）。
 """
 
 from __future__ import annotations
@@ -59,9 +59,9 @@ def _extract_keywords(entries: list[CatalogEntry]) -> list[str]:
 
 def _side_strength(snap: MarketSnapshot) -> float:
     """1 市場の強度（0-100）。需要中心、レビューで加点、競合で減点。"""
-    review_score = min(100.0, snap.review_count / 20)
-    competition_penalty = min(30.0, snap.competitors * 0.15)
-    raw = snap.demand_index * 0.7 + review_score * 0.3 - competition_penalty
+    review_score = min(100.0, (snap.review_count or 0) / 20)
+    competition_penalty = min(30.0, (snap.competitors or 0) * 0.15)
+    raw = (50 if snap.demand_index is None else snap.demand_index) * 0.7 + review_score * 0.3 - competition_penalty
     return max(0.0, min(100.0, raw))
 
 

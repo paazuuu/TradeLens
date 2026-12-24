@@ -3,9 +3,9 @@
 import Link from "next/link";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { SimilarProduct } from "@/lib/api/types";
+import { formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy } from "@/lib/research/format";
-import type { SimilarProduct } from "@/lib/research/types";
 
 /** 類似・代替候補（Phase 2、UI-005 内）。 */
 export function SimilarProducts({ items }: { items: SimilarProduct[] }) {

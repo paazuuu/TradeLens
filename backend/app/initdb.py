@@ -1,7 +1,7 @@
-"""DB 初期化 CLI: テーブル作成 + モックデータ投入。
+"""DB 初期化 CLI。テーブルを作成し、空ならデモデータを投入する。
 
-    python -m app.initdb          # 作成 + シード
-    python -m app.initdb --schema-only   # 作成のみ（投入しない）
+python -m app.initdb                 # 作成 + デモデータ（既存データがあれば投入しない）
+python -m app.initdb --schema-only   # 作成のみ
 """
 
 from __future__ import annotations
@@ -9,21 +9,15 @@ from __future__ import annotations
 import sys
 
 from .db import SessionLocal, init_db
-from .seed import seed_database
+from .seed import seed_demo_data
 
 
 def main() -> None:
-    schema_only = "--schema-only" in sys.argv
-
     init_db()
     print("tables created.")
-
-    if schema_only:
-        return
-
-    with SessionLocal() as session:
-        counts = seed_database(session)
-    print("seeded:", ", ".join(f"{k}={v}" for k, v in counts.items()))
+    if "--schema-only" not in sys.argv:
+        with SessionLocal() as session:
+            print(f"demo products added: {seed_demo_data(session)}")
 
 
 if __name__ == "__main__":

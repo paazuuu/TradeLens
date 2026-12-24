@@ -1,52 +1,142 @@
-"""DB からドメインエンティティを読み出すリポジトリ（STEP 15: DB結線）。
-
-products + market_prices から CatalogEntry を再構成する。以降の集計・利益計算は
-決定論的な services / economics 層を再利用する（DB を単一の真実に、計算はコードで確定）。
-"""
+"""DB の読み書き。ORM の行と、エンジンが受け取る値（CatalogEntry / Assumptions）を相互に変換する。"""
 
 from __future__ import annotations
+
+from dataclasses import dataclass, replace
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from .catalog import CatalogEntry
+from .catalog import DEMO_SOURCE, CatalogEntry
 from .economics import DEFAULT_COST_PARAMS, CostParams
-from .models import AppSetting, CostRule, PriceHistory, Product
+from .models import (
+    CostRule,
+    ExchangeRate,
+    MarketPrice,
+    PriceHistory,
+    Product,
+    User,
+    UserSetting,
+)
 from .models import ResearchJob as ResearchJobRow
 from .schemas import (
+    Market,
     MarketSnapshot,
-    MatchType,
     ResearchJob,
     ResearchOptions,
     ResearchResult,
-    RiskLevel,
-    Season,
+    SettingsDefaults,
+    SettingsOut,
     SizeTier,
-    TradeDirection,
+    UserSettingsIn,
 )
 
+DEFAULT_EXCHANGE_RATE = 21.0
 
-def _snapshot(prices: dict[str, "MarketPriceRow"], market: str) -> MarketSnapshot:
-    row = prices.get(market)
-    if row is None:
-        return MarketSnapshot(price=0, competitors=0, demand_index=0, review_count=0)
-    return MarketSnapshot(
-        price=row.normalized_price,
-        competitors=row.competitors or 0,
-        demand_index=row.demand_index or 0,
-        review_count=row.review_count or 0,
+
+@dataclass(frozen=True)
+class Assumptions:
+    """計算の前提。標準値にユーザーの設定を重ねたもので、全画面がこれを共有する。"""
+
+    costs: CostParams
+    exchange_rate: float
+    min_margin: float
+    min_score: int
+
+
+# ---- 計算の前提 -------------------------------------------------------------
+
+
+def current_exchange_rate(session: Session) -> float:
+    rate = session.scalar(
+        select(ExchangeRate.rate)
+        .where(ExchangeRate.base_currency == "CNY", ExchangeRate.quote_currency == "JPY")
+        .order_by(ExchangeRate.checked_at.desc(), ExchangeRate.id.desc())
+        .limit(1)
+    )
+    return rate if rate is not None else DEFAULT_EXCHANGE_RATE
+
+
+def _standard_costs(session: Session) -> CostParams:
+    """標準コスト。cost_rules に全体共通の行があれば、そのサイズ帯の値で上書きする。"""
+    costs = DEFAULT_COST_PARAMS
+    rules = session.scalars(select(CostRule).where(CostRule.user_id.is_(None), CostRule.size_tier.is_not(None)))
+    for rule in rules:
+        tier = SizeTier(rule.size_tier)
+        costs = replace(
+            costs,
+            intl_shipping={**costs.intl_shipping, tier: rule.intl_shipping},
+            domestic_shipping={**costs.domestic_shipping, tier: rule.domestic_shipping},
+            packaging={**costs.packaging, tier: rule.packaging},
+            import_tax_rate=rule.import_tax_rate,
+            platform_fee_rate=rule.platform_fee_rate,
+            other_rate=rule.other_rate,
+        )
+    return costs
+
+
+def load_settings(session: Session, user: User | None) -> UserSettingsIn:
+    row = session.get(UserSetting, user.id) if user else None
+    return UserSettingsIn.model_validate(row, from_attributes=True) if row else UserSettingsIn()
+
+
+def save_settings(session: Session, user: User, settings: UserSettingsIn) -> None:
+    session.merge(UserSetting(user_id=user.id, **settings.model_dump()))
+    session.commit()
+
+
+def describe_settings(session: Session, user: User) -> SettingsOut:
+    costs = _standard_costs(session)
+    return SettingsOut(
+        settings=load_settings(session, user),
+        defaults=SettingsDefaults(
+            exchange_rate=current_exchange_rate(session),
+            intl_shipping=costs.intl_shipping,
+            domestic_shipping=costs.domestic_shipping,
+            import_tax_rate=round(costs.import_tax_rate * 100, 4),
+            platform_fee_rate=round(costs.platform_fee_rate * 100, 4),
+        ),
     )
 
 
-class MarketPriceRow:  # 型ヒント用の薄いプロトコル代替（実体は ORM の MarketPrice）
-    normalized_price: int
-    competitors: int | None
-    demand_index: int | None
-    review_count: int | None
+def load_assumptions(session: Session, user: User | None) -> Assumptions:
+    settings = load_settings(session, user)
+    costs = _standard_costs(session)
+    if settings.intl_shipping is not None:
+        costs = replace(costs, intl_shipping=dict.fromkeys(SizeTier, settings.intl_shipping))
+    if settings.domestic_shipping is not None:
+        costs = replace(costs, domestic_shipping=dict.fromkeys(SizeTier, settings.domestic_shipping))
+    if settings.import_tax_rate is not None:
+        costs = replace(costs, import_tax_rate=settings.import_tax_rate / 100)
+    if settings.platform_fee_rate is not None:
+        costs = replace(costs, platform_fee_rate=settings.platform_fee_rate / 100)
+    return Assumptions(
+        costs=costs,
+        exchange_rate=settings.exchange_rate or current_exchange_rate(session),
+        min_margin=settings.min_margin,
+        min_score=settings.min_score,
+    )
 
 
-def _to_catalog_entry(product: Product) -> CatalogEntry:
-    prices = {mp.market: mp for mp in product.market_prices}
+# ---- 商品 -------------------------------------------------------------------
+
+
+def _snapshot(row: MarketPrice, exchange_rate: float) -> MarketSnapshot:
+    # 円換算は読み取り時に行う。取り込み後にレートを変えても、全商品へすぐ反映される。
+    converted = row.currency == "CNY" and row.original_price is not None
+    return MarketSnapshot(
+        price=round(row.original_price * exchange_rate) if converted else row.normalized_price,
+        competitors=row.competitors,
+        demand_index=row.demand_index,
+        review_count=row.review_count,
+    )
+
+
+def _to_entry(product: Product, exchange_rate: float) -> CatalogEntry | None:
+    """両市場の価格がそろった商品だけを比較対象にする。"""
+    prices = {row.market: row for row in product.market_prices}
+    if not prices.keys() >= {"JP", "CN"}:
+        return None
     return CatalogEntry(
         id=product.id,
         name=product.name,
@@ -54,137 +144,82 @@ def _to_catalog_entry(product: Product) -> CatalogEntry:
         category=product.category.name if product.category else "",
         sub_category=product.sub_category,
         model=product.model,
-        size_tier=SizeTier(product.size_tier),
-        best_direction=TradeDirection(product.best_direction),
-        seasonality=Season(product.seasonality),
-        risk=RiskLevel(product.risk),
-        match_type=MatchType(product.match_type),
+        size_tier=product.size_tier,
+        seasonality=product.seasonality,
+        risk=product.risk,
+        match_type=product.match_type,
         match_confidence=product.match_confidence,
-        score=product.score,
         image_url=product.image_url,
-        japan=_snapshot(prices, "JP"),
-        china=_snapshot(prices, "CN"),
+        source=product.source or "unknown",
+        retrieved_at=product.retrieved_at,
+        japan=_snapshot(prices["JP"], exchange_rate),
+        china=_snapshot(prices["CN"], exchange_rate),
     )
 
 
-def load_catalog(session: Session) -> list[CatalogEntry]:
-    """DB の全商品を CatalogEntry のリストとして読み出す。"""
-    stmt = (
-        select(Product)
-        .options(selectinload(Product.market_prices), selectinload(Product.category))
-        .order_by(Product.id)
-    )
-    products = session.scalars(stmt).all()
-    return [_to_catalog_entry(product) for product in products]
+_WITH_PRICES = (selectinload(Product.market_prices), selectinload(Product.category))
+
+
+def load_catalog(session: Session, exchange_rate: float) -> list[CatalogEntry]:
+    products = session.scalars(select(Product).options(*_WITH_PRICES).order_by(Product.id))
+    return [entry for product in products if (entry := _to_entry(product, exchange_rate))]
+
+
+def load_entry(session: Session, product_id: str, exchange_rate: float) -> CatalogEntry | None:
+    product = session.get(Product, product_id, options=_WITH_PRICES)
+    return _to_entry(product, exchange_rate) if product else None
 
 
 def catalog_is_empty(session: Session) -> bool:
     return session.scalar(select(Product.id).limit(1)) is None
 
 
-def load_cost_params(session: Session) -> CostParams:
-    """DB の cost_rules から Profit Engine のコストパラメータを構築する（STEP 10-11）。
+@dataclass(frozen=True)
+class MarketHistory:
+    rows: list[PriceHistory]
 
-    サイズ帯別の送料・梱包費と、共通の税率・手数料率を組み立てる。
-    行が無ければ既定パラメータを返す。
-
-    グローバル設定（app_settings）が存在する場合はそれを優先し、送料は全サイズ帯へ
-    一律適用する（UI-012 の簡易設定に合わせる）。梱包費は既定の帯別値を維持する。
-    """
-    setting = session.get(AppSetting, 1)
-    if setting is not None:
-        flat_intl = {tier: setting.intl_shipping for tier in SizeTier}
-        flat_domestic = {tier: setting.domestic_shipping for tier in SizeTier}
-        return CostParams(
-            intl_shipping=flat_intl,
-            domestic_shipping=flat_domestic,
-            packaging=dict(DEFAULT_COST_PARAMS.packaging),
-            import_tax_rate=setting.import_tax_rate / 100,
-            platform_fee_rate=setting.platform_fee_rate / 100,
-            other_rate=DEFAULT_COST_PARAMS.other_rate,
-        )
-
-    rules = session.scalars(select(CostRule).where(CostRule.size_tier.is_not(None))).all()
-    if not rules:
-        return DEFAULT_COST_PARAMS
-
-    intl: dict[SizeTier, int] = dict(DEFAULT_COST_PARAMS.intl_shipping)
-    domestic: dict[SizeTier, int] = dict(DEFAULT_COST_PARAMS.domestic_shipping)
-    packaging: dict[SizeTier, int] = dict(DEFAULT_COST_PARAMS.packaging)
-    import_tax_rate = DEFAULT_COST_PARAMS.import_tax_rate
-    platform_fee_rate = DEFAULT_COST_PARAMS.platform_fee_rate
-    other_rate = DEFAULT_COST_PARAMS.other_rate
-
-    for rule in rules:
-        try:
-            tier = SizeTier(rule.size_tier)
-        except ValueError:
-            continue
-        intl[tier] = rule.intl_shipping
-        domestic[tier] = rule.domestic_shipping
-        packaging[tier] = rule.packaging
-        import_tax_rate = rule.import_tax_rate
-        platform_fee_rate = rule.platform_fee_rate
-        other_rate = rule.other_rate
-
-    return CostParams(
-        intl_shipping=intl,
-        domestic_shipping=domestic,
-        packaging=packaging,
-        import_tax_rate=import_tax_rate,
-        platform_fee_rate=platform_fee_rate,
-        other_rate=other_rate,
-    )
+    @property
+    def synthetic(self) -> bool:
+        return any(row.source == DEMO_SOURCE for row in self.rows)
 
 
-# ---- Research jobs（STEP 5-6: 実行履歴の永続化）---------------------------
-
-
-def save_research_job(
-    session: Session,
-    job_id: str,
-    options: ResearchOptions,
-    result: ResearchResult,
-    user_id: str | None = None,
-    status: str = "completed",
-) -> ResearchJob:
-    """リサーチ実行結果を research_jobs テーブルへ保存し、API スキーマを返す。"""
-    row = ResearchJobRow(
-        id=job_id,
-        user_id=user_id,
-        category=options.category,
-        options=options.model_dump(mode="json"),
-        status=status,
-        products_analyzed=result.products_analyzed,
-        opportunities_found=result.opportunities_found,
-        jp_to_cn=result.jp_to_cn,
-        cn_to_jp=result.cn_to_jp,
-    )
-    session.add(row)
-    session.commit()
-    return ResearchJob(id=row.id, status=row.status, options=options, result=result)
-
-
-def load_price_history(session: Session, product_id: str, market: str) -> list[PriceHistory]:
-    """指定商品・市場の価格履歴を古い順に読み出す。"""
-    stmt = (
+def load_price_history(session: Session, product_id: str, market: Market) -> MarketHistory:
+    """月次履歴を古い順に返す。価格は記録した時点のレートで円換算されている。"""
+    rows = session.scalars(
         select(PriceHistory)
         .where(PriceHistory.product_id == product_id, PriceHistory.market == market)
         .order_by(PriceHistory.recorded_at)
     )
-    return list(session.scalars(stmt).all())
+    return MarketHistory(rows=list(rows))
 
 
-def load_research_job(session: Session, job_id: str) -> ResearchJob | None:
-    """保存済みリサーチ結果を API スキーマとして読み出す。無ければ None。"""
-    row = session.get(ResearchJobRow, job_id)
-    if row is None:
-        return None
-    options = ResearchOptions.model_validate(row.options) if row.options else ResearchOptions(category=row.category)
-    result = ResearchResult(
-        products_analyzed=row.products_analyzed,
-        opportunities_found=row.opportunities_found,
-        jp_to_cn=row.jp_to_cn,
-        cn_to_jp=row.cn_to_jp,
+# ---- リサーチ履歴 -----------------------------------------------------------
+
+
+def save_research_job(
+    session: Session, job_id: str, options: ResearchOptions, result: ResearchResult, user: User | None
+) -> None:
+    session.add(
+        ResearchJobRow(
+            id=job_id,
+            user_id=user.id if user else None,
+            category=options.category,
+            options=options.model_dump(mode="json"),
+            status="completed",
+            **result.model_dump(),
+        )
     )
-    return ResearchJob(id=row.id, status=row.status, options=options, result=result)
+    session.commit()
+
+
+def load_research_job(session: Session, job_id: str, user: User | None) -> ResearchJob | None:
+    """リサーチ結果を返す。ログインして実行した結果は本人だけが読める。"""
+    row = session.get(ResearchJobRow, job_id)
+    if row is None or (row.user_id is not None and (user is None or row.user_id != user.id)):
+        return None
+    return ResearchJob(
+        id=row.id,
+        status=row.status,
+        options=ResearchOptions.model_validate(row.options or {"category": row.category}),
+        result=ResearchResult.model_validate(row, from_attributes=True),
+    )

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from .catalog import CatalogEntry
 from .economics import price_gap_rate
-from .opportunity_engine import _SUPPLY_STABILITY, _clamp01
+from .opportunity_engine import SUPPLY_STABILITY, clamp01
 from .schemas import MatchType, OemAnalysis, OemSignal
 
 # ブランドを持たない/OEM とみなす表記。
@@ -30,7 +30,7 @@ _LARGE_PRICE_GAP = 1.0
 _WEAK_BRAND_CONFIDENCE = 80
 
 
-def _is_oem_brand(brand: str) -> bool:
+def is_oem_brand(brand: str) -> bool:
     return brand.strip().lower() in _OEM_BRANDS
 
 
@@ -44,18 +44,18 @@ def _oem_match_factor(match_type: MatchType) -> float:
 
 def analyze_oem(entry: CatalogEntry) -> OemAnalysis:
     """1 商品の OEM 可能性を分析する。"""
-    no_brand = _is_oem_brand(entry.brand)
+    no_brand = is_oem_brand(entry.brand)
     gap = price_gap_rate(entry)
 
     factors = {
         "no_brand": 1.0 if no_brand else 0.0,
         "oem_match_type": _oem_match_factor(entry.match_type),
-        "large_price_gap": _clamp01(gap / 2),
-        "mass_production": _clamp01(entry.china.competitors / 200),
-        "weak_brand_signal": _clamp01((100 - entry.match_confidence) / 100),
+        "large_price_gap": clamp01(gap / 2),
+        "mass_production": clamp01((entry.china.competitors or 0) / 200),
+        "weak_brand_signal": clamp01((100 - entry.match_confidence) / 100),
     }
     weighted = sum(_WEIGHTS[key] * value for key, value in factors.items())
-    score = round(_clamp01(weighted) * 100)
+    score = round(clamp01(weighted) * 100)
 
     signals: list[OemSignal] = []
     if no_brand:
@@ -64,7 +64,7 @@ def analyze_oem(entry: CatalogEntry) -> OemAnalysis:
         signals.append(OemSignal.OEM_MATCH_TYPE)
     if gap >= _LARGE_PRICE_GAP:
         signals.append(OemSignal.LARGE_PRICE_GAP)
-    if entry.china.competitors >= _MASS_PRODUCTION_COMPETITORS:
+    if (entry.china.competitors or 0) >= _MASS_PRODUCTION_COMPETITORS:
         signals.append(OemSignal.MASS_PRODUCTION)
     if entry.match_confidence < _WEAK_BRAND_CONFIDENCE:
         signals.append(OemSignal.WEAK_BRAND_SIGNAL)
@@ -75,6 +75,6 @@ def analyze_oem(entry: CatalogEntry) -> OemAnalysis:
         product_id=entry.id,
         score=score,
         verdict=verdict,
-        supply_stability=_SUPPLY_STABILITY.get(entry.match_type, 0.5),
+        supply_stability=SUPPLY_STABILITY.get(entry.match_type, 0.5),
         signals=signals,
     )

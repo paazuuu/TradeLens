@@ -6,85 +6,93 @@ import { RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import type { ProductDetail } from "@/lib/api/types";
+import { formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy, formatPercent } from "@/lib/research/format";
-import type { ProductDetail } from "@/lib/research/types";
+import { cn } from "@/lib/utils";
 
-/** シミュレーターの編集可能な入力値。 */
-interface SimInputs {
-  sellPrice: number;
-  purchasePrice: number;
-  intlShipping: number;
-  domesticShipping: number;
-  importTax: number;
-  platformFee: number;
-  packaging: number;
-  other: number;
+type SimKey =
+  | "sellPrice"
+  | "purchasePrice"
+  | "intlShipping"
+  | "domesticShipping"
+  | "packaging"
+  | "importTaxRate"
+  | "platformFeeRate"
+  | "otherRate";
+
+/** 入力途中の空欄や小数点を保てるよう、文字列のまま持つ。率は % で表示する。 */
+type SimInputs = Record<SimKey, string>;
+
+const toPercentText = (rate: number) => String(Number((rate * 100).toFixed(2)));
+
+function initialInputs({ economics }: ProductDetail): SimInputs {
+  const { cost } = economics;
+  return {
+    sellPrice: String(economics.sellPrice),
+    purchasePrice: String(cost.purchasePrice),
+    intlShipping: String(cost.intlShipping),
+    domesticShipping: String(cost.domesticShipping),
+    packaging: String(cost.packaging),
+    importTaxRate: toPercentText(economics.importTaxRate),
+    platformFeeRate: toPercentText(economics.platformFeeRate),
+    otherRate: toPercentText(economics.otherRate),
+  };
 }
 
-function initialInputs(detail: ProductDetail): SimInputs {
-  const { economics } = detail;
+/** バックエンドの derive_economics_for と同じ式。売価や仕入価格を変えると、税と手数料も連動する。 */
+function simulate(inputs: SimInputs) {
+  const amount = (key: SimKey) => Math.max(0, Number(inputs[key]) || 0);
+  const sellPrice = amount("sellPrice");
+  const purchasePrice = amount("purchasePrice");
+  const fixedCost =
+    purchasePrice +
+    amount("intlShipping") +
+    amount("domesticShipping") +
+    amount("packaging") +
+    Math.round((purchasePrice * amount("importTaxRate")) / 100);
+  const feeRate = amount("platformFeeRate") / 100;
+  const otherRate = amount("otherRate") / 100;
+  const totalCost = fixedCost + Math.round(sellPrice * feeRate) + Math.round(sellPrice * otherRate);
+  const profit = sellPrice - totalCost;
+  const remainingRate = 1 - feeRate - otherRate;
   return {
-    sellPrice: economics.sellPrice,
-    purchasePrice: economics.cost.purchasePrice,
-    intlShipping: economics.cost.intlShipping,
-    domesticShipping: economics.cost.domesticShipping,
-    importTax: economics.cost.importTax,
-    platformFee: economics.cost.platformFee,
-    packaging: economics.cost.packaging,
-    other: economics.cost.other,
+    profit,
+    margin: sellPrice > 0 ? profit / sellPrice : null,
+    roi: totalCost > 0 ? profit / totalCost : null,
+    breakEven: remainingRate > 0 ? Math.ceil(fixedCost / remainingRate) : null,
   };
 }
 
 export function ProfitSimulator({ detail }: { detail: ProductDetail }) {
   const { m } = useI18n();
   const p = m.productDetail;
-
   const [inputs, setInputs] = React.useState<SimInputs>(() => initialInputs(detail));
+  const { profit, margin, roi, breakEven } = simulate(inputs);
 
-  const totalCost =
-    inputs.purchasePrice +
-    inputs.intlShipping +
-    inputs.domesticShipping +
-    inputs.importTax +
-    inputs.platformFee +
-    inputs.packaging +
-    inputs.other;
-  const estimatedProfit = inputs.sellPrice - totalCost;
-  const marginRate = inputs.sellPrice > 0 ? estimatedProfit / inputs.sellPrice : 0;
-  const roi = totalCost > 0 ? estimatedProfit / totalCost : 0;
-  const profitPositive = estimatedProfit >= 0;
-
-  const fields: { key: keyof SimInputs; label: string }[] = [
+  const fields: { key: SimKey; label: string }[] = [
     { key: "sellPrice", label: p.sellPrice },
     { key: "purchasePrice", label: p.purchasePrice },
     { key: "intlShipping", label: p.intlShipping },
     { key: "domesticShipping", label: p.domesticShipping },
-    { key: "importTax", label: p.importTax },
-    { key: "platformFee", label: p.platformFee },
     { key: "packaging", label: p.packaging },
-    { key: "other", label: p.other },
+    { key: "importTaxRate", label: p.importTaxRate },
+    { key: "platformFeeRate", label: p.platformFeeRate },
+    { key: "otherRate", label: p.otherRate },
   ];
 
-  function update(key: keyof SimInputs, raw: string) {
-    const value = Number(raw);
-    setInputs((prev) => ({ ...prev, [key]: Number.isFinite(value) && value >= 0 ? value : 0 }));
-  }
-
-  function resultValueClass(highlight: boolean): string {
-    if (!highlight) return "font-semibold text-xl tabular-nums";
-    if (profitPositive) return "font-semibold text-green-700 text-xl tabular-nums dark:text-green-300";
-    return "font-semibold text-destructive text-xl tabular-nums";
-  }
-
   const results = [
-    { label: p.estimatedProfit, value: formatJpy(estimatedProfit), highlight: true },
-    { label: p.margin, value: formatPercent(marginRate), highlight: false },
-    { label: p.roi, value: formatPercent(roi), highlight: false },
-    { label: p.breakEven, value: formatJpy(totalCost), highlight: false },
+    {
+      label: p.estimatedProfit,
+      value: formatJpy(profit),
+      className: profit >= 0 ? "text-green-700 dark:text-green-300" : "text-destructive",
+    },
+    { label: p.margin, value: margin === null ? "—" : formatPercent(margin) },
+    { label: p.roi, value: roi === null ? "—" : formatPercent(roi) },
+    { label: p.breakEven, value: breakEven === null ? "—" : formatJpy(breakEven) },
   ];
 
   return (
@@ -94,38 +102,39 @@ export function ProfitSimulator({ detail }: { detail: ProductDetail }) {
         <CardDescription>{m.simulator.description}</CardDescription>
         <CardAction>
           <Button onClick={() => setInputs(initialInputs(detail))} size="sm" variant="ghost">
-            <RotateCcw />
+            <RotateCcw data-icon="inline-start" />
             {m.simulator.reset}
           </Button>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <FieldGroup className="grid grid-cols-2 gap-3">
           {fields.map((field) => (
-            <div className="flex flex-col gap-1.5" key={field.key}>
-              <Label className="text-muted-foreground text-xs" htmlFor={`sim-${field.key}`}>
+            <Field key={field.key}>
+              <FieldLabel className="font-normal text-muted-foreground text-xs" htmlFor={`sim-${field.key}`}>
                 {field.label}
-              </Label>
+              </FieldLabel>
               <Input
                 className="tabular-nums"
                 id={`sim-${field.key}`}
-                inputMode="numeric"
+                inputMode="decimal"
                 min={0}
-                onChange={(event) => update(field.key, event.target.value)}
+                onChange={(event) => setInputs((prev) => ({ ...prev, [field.key]: event.target.value }))}
+                step="any"
                 type="number"
                 value={inputs[field.key]}
               />
-            </div>
+            </Field>
           ))}
-        </div>
+        </FieldGroup>
 
         <Separator />
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div aria-live="polite" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
           {results.map((result) => (
             <div className="flex flex-col gap-1" key={result.label}>
               <span className="text-muted-foreground text-xs">{result.label}</span>
-              <span className={resultValueClass(result.highlight)}>{result.value}</span>
+              <span className={cn("font-semibold text-xl tabular-nums", result.className)}>{result.value}</span>
             </div>
           ))}
         </div>

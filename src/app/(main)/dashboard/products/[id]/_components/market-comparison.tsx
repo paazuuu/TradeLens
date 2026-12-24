@@ -1,51 +1,36 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { MarketSnapshot, ProductDetail } from "@/lib/api/types";
+import { formatCount, formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy, formatPercent } from "@/lib/research/format";
-import type { MarketSnapshot, ProductDetail } from "@/lib/research/types";
 
 function MarketCard({
-  flag,
-  title,
+  market,
   snapshot,
   isSellSide,
-  sellLabel,
-  buyLabel,
-  labels,
 }: {
-  flag: string;
-  title: string;
+  market: "JP" | "CN";
   snapshot: MarketSnapshot;
   isSellSide: boolean;
-  sellLabel: string;
-  buyLabel: string;
-  labels: { salesPrice: string; competitors: string; demand: string; reviews: string };
 }) {
+  const { m } = useI18n();
+  const p = m.productDetail;
   const rows = [
-    { label: labels.salesPrice, value: formatJpy(snapshot.price) },
-    { label: labels.competitors, value: snapshot.competitors.toLocaleString() },
-    { label: labels.demand, value: `${snapshot.demandIndex}/100` },
-    { label: labels.reviews, value: snapshot.reviewCount.toLocaleString() },
+    { label: p.salesPrice, value: formatJpy(snapshot.price) },
+    { label: p.competitors, value: formatCount(snapshot.competitors) },
+    { label: p.demand, value: snapshot.demandIndex === null ? "—" : `${snapshot.demandIndex}/100` },
+    { label: p.reviews, value: formatCount(snapshot.reviewCount) },
   ];
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center justify-between text-base">
-          <span>
-            {flag} {title}
-          </span>
-          <span
-            className={
-              isSellSide
-                ? "rounded-full border border-green-700/25 px-2 py-0.5 text-green-700 text-xs dark:border-green-300/25 dark:text-green-300"
-                : "rounded-full border px-2 py-0.5 text-muted-foreground text-xs"
-            }
-          >
-            {isSellSide ? sellLabel : buyLabel}
-          </span>
-        </CardTitle>
+        <CardTitle className="text-base">{market === "JP" ? p.japanMarket : p.chinaMarket}</CardTitle>
+        <CardAction>
+          <Badge variant={isSellSide ? "default" : "outline"}>{isSellSide ? p.sellSide : p.buySide}</Badge>
+        </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         {rows.map((row) => (
@@ -61,42 +46,17 @@ function MarketCard({
 
 export function MarketComparison({ detail }: { detail: ProductDetail }) {
   const { m } = useI18n();
-  const isImport = detail.bestDirection === "CN_TO_JP";
-  const labels = {
-    salesPrice: m.productDetail.salesPrice,
-    competitors: m.productDetail.competitors,
-    demand: m.productDetail.demand,
-    reviews: m.productDetail.reviews,
-  };
-  // 販売側バッジ文言: 販売価格ラベルを流用（販売市場である旨を示す）。
-  const sellLabel = m.productDetail.sellPrice;
-  const buyLabel = m.productDetail.purchasePrice;
+  const sellsInJapan = detail.bestDirection === "CN_TO_JP";
 
   return (
     <div className="flex flex-col gap-3">
       <p className="text-muted-foreground text-sm">
-        {m.opportunities.columns.priceGap}:{" "}
-        <span className="font-medium tabular-nums">{formatPercent(detail.priceGapRate)}</span>
+        {m.opportunities.columns.priceGap}{" "}
+        <span className="font-medium text-foreground tabular-nums">{formatPercent(detail.priceGapRate)}</span>
       </p>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <MarketCard
-          flag="🇯🇵"
-          isSellSide={isImport}
-          labels={labels}
-          snapshot={detail.japan}
-          title={m.productDetail.japanMarket}
-          sellLabel={sellLabel}
-          buyLabel={buyLabel}
-        />
-        <MarketCard
-          flag="🇨🇳"
-          isSellSide={!isImport}
-          labels={labels}
-          snapshot={detail.china}
-          title={m.productDetail.chinaMarket}
-          sellLabel={sellLabel}
-          buyLabel={buyLabel}
-        />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+        <MarketCard isSellSide={sellsInJapan} market="JP" snapshot={detail.japan} />
+        <MarketCard isSellSide={!sellsInJapan} market="CN" snapshot={detail.china} />
       </div>
     </div>
   );

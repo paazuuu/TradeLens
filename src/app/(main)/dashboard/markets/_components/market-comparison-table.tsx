@@ -3,9 +3,9 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { MarketComparisonRow } from "@/lib/api/types";
+import { formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy } from "@/lib/research/format";
-import type { MarketComparisonRow } from "@/lib/research/markets";
 
 export function MarketComparisonTable({ rows }: { rows: MarketComparisonRow[] }) {
   const { m } = useI18n();

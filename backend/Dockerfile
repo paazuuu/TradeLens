@@ -1,8 +1,9 @@
 # CrossBorder Opportunity AI — Backend（STEP 20 本番環境）
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 # 実行時の推奨環境変数。
-ENV PYTHONDONTWRITEBYTECODE=1 \
+ENV APP_ENV=production \
+    PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
@@ -17,5 +18,9 @@ COPY app ./app
 
 EXPOSE 8000
 
-# 起動時に lifespan がテーブル作成＋未投入ならシードを行う。
+# root で動かさない。
+RUN useradd --system --no-create-home app
+USER app
+
+# 起動時に lifespan がテーブルを作成し、空ならデモデータを投入する（SEED_DEMO_DATA=false で無効）。
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

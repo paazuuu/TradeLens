@@ -1,30 +1,40 @@
 import type { ReactNode } from "react";
 
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 import { AppSidebar } from "@/app/(main)/dashboard/_components/sidebar/app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { users } from "@/data/users";
 import { cn } from "@/lib/utils";
+import { isDemoMode } from "@/server/api";
+import { getOpportunities, getUser } from "@/server/data";
+import { demo } from "@/server/demo";
 import { getPreference } from "@/server/server-actions";
 
-import { AuthGuard } from "./_components/auth-guard";
-import { AccountSwitcher } from "./_components/header/account-switcher";
-import { GitHubRepositoriesMenu } from "./_components/header/github-repositories-menu";
+import { DemoBanner } from "./_components/demo-banner";
 import { LanguageSwitcher } from "./_components/header/language-switcher";
 import { LayoutControls } from "./_components/header/layout-controls";
 import { SearchDialog } from "./_components/header/search-dialog";
 import { ThemeSwitcher } from "./_components/header/theme-switcher";
-import { UserMenu } from "./_components/header/user-menu";
+
+/** 画面を見るだけでもログインを求めるか。データの保護は API 側の認可が担う。 */
+const loginRequired = (process.env.REQUIRE_AUTH ?? process.env.NEXT_PUBLIC_REQUIRE_AUTH) === "true";
 
 export default async function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const cookieStore = await cookies();
   const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
-  const [variant, collapsible] = await Promise.all([
+  const [variant, collapsible, user, hasDemoProducts] = await Promise.all([
     getPreference("sidebar_variant"),
     getPreference("sidebar_collapsible"),
+    // API の障害は各画面が error.tsx で示す。外枠まで巻き込まない。
+    getUser().catch(() => undefined),
+    getOpportunities().then(
+      (items) => items.some((item) => item.isDemo),
+      () => false,
+    ),
   ]);
+  if (loginRequired && !isDemoMode && user === null) redirect("/auth/login");
 
   return (
     <SidebarProvider
@@ -35,7 +45,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
         } as React.CSSProperties
       }
     >
-      <AppSidebar variant={variant} collapsible={collapsible} />
+      <AppSidebar collapsible={collapsible} isDemo={isDemoMode} user={user ?? null} variant={variant} />
       <SidebarInset
         className={cn(
           "[html[data-content-layout=centered]_&>*]:mx-auto",
@@ -62,19 +72,17 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
               />
               <SearchDialog />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <LayoutControls />
               <LanguageSwitcher />
               <ThemeSwitcher />
-              <GitHubRepositoriesMenu />
-              <UserMenu />
-              <AccountSwitcher users={users} />
             </div>
           </div>
         </header>
+        {hasDemoProducts ? <DemoBanner generatedAt={isDemoMode ? demo.generatedAt : undefined} /> : null}
         {/* Pages can set data-content-padding="false" to render full-bleed app layouts. */}
         <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
-          <AuthGuard>{children}</AuthGuard>
+          {children}
         </div>
       </SidebarInset>
     </SidebarProvider>
