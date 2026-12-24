@@ -1,69 +1,52 @@
-import {
-  fetchForecast,
-  fetchImageComparison,
-  fetchOemAnalysis,
-  fetchPriceHistory,
-  fetchProductDetail,
-  fetchReviewAnalysis,
-  fetchSimilarProducts,
-} from "@/lib/research/data-source";
-import { productCatalog } from "@/lib/research/mock-data";
+import { cache } from "react";
 
-import { AiExplanation } from "./_components/ai-explanation";
-import { ImageComparison } from "./_components/image-comparison";
+import { notFound } from "next/navigation";
+
+import type { Metadata } from "next";
+
+import { getProduct } from "@/server/data";
+
 import { MarketComparison } from "./_components/market-comparison";
 import { OemAnalysis } from "./_components/oem-analysis";
 import { PriceForecast } from "./_components/price-forecast";
+import { PriceHistoryChart } from "./_components/price-history-chart";
 import { ProductHeader } from "./_components/product-header";
-import { ProductNotFound } from "./_components/product-not-found";
 import { ProfitSimulator } from "./_components/profit-simulator";
+import { Rationale } from "./_components/rationale";
 import { ReviewAnalysis } from "./_components/review-analysis";
 import { SimilarProducts } from "./_components/similar-products";
 
-/** モックカタログの全 ID を静的生成の候補にする（API 有効時は動的レンダリング）。 */
-export function generateStaticParams() {
-  return productCatalog.map((entry) => ({ id: entry.id }));
+interface PageProps {
+  params: Promise<{ id: string }>;
 }
 
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const detail = await fetchProductDetail(id);
+const loadProduct = cache(getProduct);
 
-  if (!detail) {
-    return <ProductNotFound />;
-  }
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const product = await loadProduct((await params).id);
+  return { title: product?.detail.name };
+}
 
-  const [history, forecast, oem, similar, reviews, imageComparison] = await Promise.all([
-    fetchPriceHistory(id),
-    fetchForecast(id),
-    fetchOemAnalysis(id),
-    fetchSimilarProducts(id),
-    fetchReviewAnalysis(id),
-    fetchImageComparison(id),
-  ]);
+export default async function Page({ params }: PageProps) {
+  const product = await loadProduct((await params).id);
+  if (!product) notFound();
+  const { detail, history, forecast, oem, similar, reviews } = product;
 
   return (
     <div className="@container/main flex flex-col gap-4 md:gap-6">
       <ProductHeader detail={detail} />
       <MarketComparison detail={detail} />
-      {/* 利益判断（コア） */}
-      <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
-        <ProfitSimulator detail={detail} />
-        <AiExplanation detail={detail} />
+      <div className="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-2">
+        <ProfitSimulator detail={detail} key={detail.id} />
+        <Rationale detail={detail} />
       </div>
-      {/* 価格・需要トレンド */}
-      {history && forecast ? <PriceForecast forecast={forecast} history={history} /> : null}
-      {/* 仕入れ検証（OEM・画像はいずれもコンパクトなので横並び） */}
-      {oem || imageComparison ? (
-        <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
-          {oem ? <OemAnalysis analysis={oem} /> : null}
-          {imageComparison ? <ImageComparison comparison={imageComparison} /> : null}
-        </div>
-      ) : null}
-      {/* レビュー分析（全幅・観点は 2 列） */}
-      {reviews ? <ReviewAnalysis analysis={reviews} /> : null}
-      {/* 代替候補 */}
-      {similar ? <SimilarProducts items={similar} /> : null}
+      <PriceHistoryChart history={history} />
+      <PriceForecast forecast={forecast} history={history} />
+      <div className="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-2">
+        <OemAnalysis analysis={oem} />
+        <ReviewAnalysis analysis={reviews} />
+      </div>
+      <SimilarProducts items={similar} />
     </div>
   );
 }

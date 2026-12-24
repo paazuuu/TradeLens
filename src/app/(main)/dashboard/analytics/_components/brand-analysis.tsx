@@ -2,13 +2,14 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { BrandStat } from "@/lib/api/types";
+import { formatCount, formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy, formatPercent } from "@/lib/research/format";
-import type { BrandStat, CompetitionLevel } from "@/lib/research/types";
 
 /** 競合水準に応じた配色。 */
-function competitionClass(level: CompetitionLevel): string {
+function competitionClass(level: BrandStat["competitionLevel"]): string {
   if (level === "low") return "text-green-700 dark:text-green-300";
+  if (level === null) return "text-muted-foreground";
   if (level === "medium") return "text-amber-700 dark:text-amber-300";
   return "text-red-700 dark:text-red-300";
 }
@@ -49,8 +50,10 @@ export function BrandAnalysis({ brands }: { brands: BrandStat[] }) {
                   <TableCell className="text-right tabular-nums">{formatPercent(brand.avgMarginRate)}</TableCell>
                   <TableCell className="text-right tabular-nums">{formatJpy(brand.totalEstimatedProfit)}</TableCell>
                   <TableCell className={`text-right ${competitionClass(brand.competitionLevel)}`}>
-                    {competitionLabels[brand.competitionLevel]}
-                    <span className="ml-1 text-muted-foreground text-xs tabular-nums">({brand.avgCompetitors})</span>
+                    {brand.competitionLevel ? competitionLabels[brand.competitionLevel] : "—"}
+                    <span className="ml-1 text-muted-foreground text-xs tabular-nums">
+                      ({formatCount(brand.avgCompetitors)})
+                    </span>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{formatPercent(brand.oemShare)}</TableCell>
                   <TableCell className="text-right">

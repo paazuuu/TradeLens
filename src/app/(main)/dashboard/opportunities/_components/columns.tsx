@@ -3,26 +3,13 @@ import Link from "next/link";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
+import type { Opportunity, RiskLevel } from "@/lib/api/types";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { formatJpy, formatPercent } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
-import { formatJpy, formatPercent } from "@/lib/research/format";
-import type { Opportunity, RiskLevel, TradeDirection } from "@/lib/research/types";
+import { cn } from "@/lib/utils";
 
-function DirectionBadge({ direction, label }: { direction: TradeDirection; label: string }) {
-  const isExport = direction === "JP_TO_CN";
-  return (
-    <Badge
-      className={
-        isExport
-          ? "border-blue-700/25 text-blue-700 dark:border-blue-300/25 dark:text-blue-300"
-          : "border-rose-700/25 text-rose-700 dark:border-rose-300/25 dark:text-rose-300"
-      }
-      variant="outline"
-    >
-      {label}
-    </Badge>
-  );
-}
+import { DirectionBadge } from "../../_components/direction-badge";
 
 function RiskBadge({ risk, label }: { risk: RiskLevel; label: string }) {
   if (risk === "Low") {
@@ -48,15 +35,8 @@ function RiskBadge({ risk, label }: { risk: RiskLevel; label: string }) {
   );
 }
 
-function scoreTone(score: number): string {
-  if (score >= 85) return "text-green-700 dark:text-green-300";
-  if (score >= 70) return "text-foreground";
-  return "text-muted-foreground";
-}
-
-function ScoreCell({ score }: { score: number }) {
-  return <span className={`font-semibold tabular-nums ${scoreTone(score)}`}>{score}</span>;
-}
+/** 有望とみなすスコア。バックエンドの PROMISING_SCORE と同じ。 */
+const PROMISING_SCORE = 60;
 
 /** ロケール文言に依存するため、列定義はメッセージ辞書を受け取るファクトリで生成する。 */
 export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures, Opportunity>[] {
@@ -81,10 +61,27 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
           <span className="font-medium leading-none">{row.original.name}</span>
           <span className="text-muted-foreground text-xs">
             {row.original.brand} ・ {row.original.subCategory}
+            {row.original.isDemo ? ` ・ ${m.demo.badge}` : null}
           </span>
         </Link>
       ),
       enableHiding: false,
+    },
+    {
+      accessorKey: "score",
+      header: () => <div className="w-16 text-right">{c.score}</div>,
+      cell: ({ row }) => (
+        <div className="w-16 text-right">
+          <span
+            className={cn(
+              "font-semibold tabular-nums",
+              row.original.score >= PROMISING_SCORE && "text-green-700 dark:text-green-300",
+            )}
+          >
+            {row.original.score}
+          </span>
+        </div>
+      ),
     },
     {
       accessorKey: "bestDirection",
@@ -150,15 +147,6 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
         </div>
       ),
       enableSorting: false,
-    },
-    {
-      accessorKey: "score",
-      header: () => <div className="w-16 text-right">{c.score}</div>,
-      cell: ({ row }) => (
-        <div className="w-16 text-right">
-          <ScoreCell score={row.original.score} />
-        </div>
-      ),
     },
   ];
 }

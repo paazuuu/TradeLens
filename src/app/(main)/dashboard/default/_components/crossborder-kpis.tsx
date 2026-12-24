@@ -3,9 +3,9 @@
 import { ArrowLeftRight, ArrowRight, Package, Percent, SunSnow, Target } from "lucide-react";
 
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { DashboardKpis } from "@/lib/api/types";
+import { formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import type { DashboardKpis } from "@/lib/research/dashboard";
-import { formatPercent } from "@/lib/research/format";
 
 export function CrossBorderKpis({ kpis }: { kpis: DashboardKpis }) {
   const { m } = useI18n();

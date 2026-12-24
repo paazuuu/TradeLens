@@ -47,6 +47,8 @@ export const createPreferencesStore = (initialValues: Partial<PreferenceValueMap
       let resolvedThemeMode: ResolvedThemeMode = "light";
 
       for (const key of PREFERENCE_KEYS) {
+        // 見た目を戻す操作で、表示言語まで変えない。
+        if (key === "locale") continue;
         const value = PREFERENCE_DEFAULTS[key];
         const resolved = applyPreference(key, value);
 
@@ -54,10 +56,10 @@ export const createPreferencesStore = (initialValues: Partial<PreferenceValueMap
         void persistPreference(key, value);
       }
 
-      set({
-        values: { ...PREFERENCE_DEFAULTS },
+      set((state) => ({
+        values: { ...PREFERENCE_DEFAULTS, locale: state.values.locale },
         resolvedThemeMode,
-      });
+      }));
     },
   }));
 };

@@ -6,13 +6,11 @@ import { ArrowRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import type { SeasonalOpportunity } from "@/lib/api/types";
+import { formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy } from "@/lib/research/format";
-import type { SeasonalOpportunity, SeasonUrgency } from "@/lib/research/seasonal";
 
-const urgencyEmoji: Record<SeasonUrgency, string> = { hot: "🔥", soon: "🟢", watch: "🟡", later: "⚪️" };
-
-function urgencyBadgeClass(urgency: SeasonUrgency): string {
+function urgencyBadgeClass(urgency: SeasonalOpportunity["urgency"]): string {
   switch (urgency) {
     case "hot":
       return "border-rose-700/25 text-rose-700 dark:border-rose-300/25 dark:text-rose-300";
@@ -39,7 +37,7 @@ export function SeasonalList({ items }: { items: SeasonalOpportunity[] }) {
           <CardHeader className="gap-2">
             <div className="flex items-center justify-between">
               <Badge className={urgencyBadgeClass(item.urgency)} variant="outline">
-                {urgencyEmoji[item.urgency]} {m.seasonal.urgency[item.urgency]}
+                {m.seasonal.urgency[item.urgency]}
               </Badge>
               <span className="text-muted-foreground text-xs">
                 {m.labels.season[item.season]} ・ {m.labels.directionShort[item.bestDirection]}
@@ -81,7 +79,7 @@ export function SeasonalList({ items }: { items: SeasonalOpportunity[] }) {
                 className="inline-flex items-center gap-1 text-sm hover:underline"
                 href={`/dashboard/products/${item.id}`}
               >
-                {m.common.viewRanking}
+                {m.common.viewDetail}
                 <ArrowRight className="size-3.5" />
               </Link>
             </div>

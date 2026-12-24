@@ -1,11 +1,11 @@
 "use client";
 
-import { Coins, Users } from "lucide-react";
+import { Coins, TrendingUp, Users } from "lucide-react";
 
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { MarketOverview as MarketOverviewData } from "@/lib/api/types";
+import { formatCount, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy } from "@/lib/research/format";
-import type { MarketOverview as MarketOverviewData } from "@/lib/research/markets";
 
 export function MarketOverview({ overview }: { overview: MarketOverviewData }) {
   const { m } = useI18n();
@@ -26,17 +26,17 @@ export function MarketOverview({ overview }: { overview: MarketOverviewData }) {
     {
       title: m.markets.avgCompetitors,
       value: m.markets.japanChinaHint(
-        overview.japanAvgCompetitors.toLocaleString(),
-        overview.chinaAvgCompetitors.toLocaleString(),
+        formatCount(overview.japanAvgCompetitors),
+        formatCount(overview.chinaAvgCompetitors),
       ),
       hint: m.productDetail.competitors,
       icon: Users,
     },
     {
       title: m.markets.avgDemand,
-      value: m.markets.japanChinaHint(`${overview.japanAvgDemand}`, `${overview.chinaAvgDemand}`),
+      value: m.markets.japanChinaHint(formatCount(overview.japanAvgDemand), formatCount(overview.chinaAvgDemand)),
       hint: m.productDetail.demand,
-      icon: Users,
+      icon: TrendingUp,
     },
   ];
 

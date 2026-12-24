@@ -18,6 +18,19 @@ def test_profit_adds_up():
     assert economics.estimated_profit == 1126
 
 
+def test_selling_at_the_break_even_price_earns_nothing():
+    entry = PRODUCT_CATALOG[0]
+    break_even = derive_economics_for(entry, TradeDirection.CN_TO_JP).break_even_sell_price
+    assert break_even == 3700
+
+    def profit_at(price: int) -> int:
+        repriced = entry.model_copy(update={"japan": entry.japan.model_copy(update={"price": price})})
+        return derive_economics_for(repriced, TradeDirection.CN_TO_JP).estimated_profit
+
+    assert abs(profit_at(break_even)) <= 1  # 端数処理の誤差だけ
+    assert profit_at(break_even - 50) < 0 < profit_at(break_even + 50)
+
+
 def test_best_direction_has_the_higher_score():
     assert sum(WEIGHTS.values()) == pytest.approx(1)
     for entry in PRODUCT_CATALOG:

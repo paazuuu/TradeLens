@@ -7,8 +7,8 @@ import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import type { ProductDetail } from "@/lib/api/types";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import type { ProductDetail } from "@/lib/research/types";
 
 export function ProductHeader({ detail }: { detail: ProductDetail }) {
   const { m } = useI18n();
@@ -38,12 +38,14 @@ export function ProductHeader({ detail }: { detail: ProductDetail }) {
             <h1 className="font-semibold text-2xl tracking-tight">{detail.name}</h1>
             <div className="flex flex-wrap items-center gap-2 text-muted-foreground text-sm">
               <span>{detail.brand}</span>
-              <span>・</span>
-              <span>
-                {m.productDetail.model}: {detail.model}
-              </span>
+              {detail.model ? (
+                <span>
+                  {m.productDetail.model}: {detail.model}
+                </span>
+              ) : null}
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
+              {detail.isDemo ? <Badge variant="outline">{m.demo.badge}</Badge> : null}
               <Badge variant="secondary">{m.labels.direction[detail.bestDirection]}</Badge>
               <Badge variant="outline">{m.labels.season[detail.seasonality]}</Badge>
               <Badge variant="outline">

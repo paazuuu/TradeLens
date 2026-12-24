@@ -3,7 +3,7 @@
  * based on the configured persistence mode.
  *
  * Runs early in <head> to apply the correct data attributes before hydration,
- * preventing layout or theme flicker and keeping RootLayout fully static.
+ * preventing layout or theme flicker.
  */
 import { PREFERENCE_REGISTRY } from "@/lib/preferences/preferences-config";
 

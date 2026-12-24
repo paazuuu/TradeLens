@@ -3,9 +3,9 @@
 import { ArrowLeftRight, Percent, Target, TrendingUp } from "lucide-react";
 
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { Opportunity } from "@/lib/api/types";
+import { formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { formatJpy, formatPercent } from "@/lib/research/format";
-import type { Opportunity } from "@/lib/research/types";
 
 function averageBy(items: Opportunity[], selector: (item: Opportunity) => number): number {
   if (items.length === 0) return 0;

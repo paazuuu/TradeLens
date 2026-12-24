@@ -22,8 +22,6 @@ from ..schemas import (
     PriceHistoryResponse,
     ProductDetail,
     ProductForecastResponse,
-    ProfitSimulateRequest,
-    ProfitSimulateResponse,
     ResearchJob,
     ResearchOptions,
     ResearchRun,
@@ -149,20 +147,6 @@ def get_research(job_id: str, user: OptionalUser, session: DbSession) -> Researc
     if job is None:
         raise HTTPException(status_code=404, detail="research job not found")
     return job
-
-
-@router.post("/profit/simulate", tags=["tools"])
-def post_profit_simulate(req: ProfitSimulateRequest) -> ProfitSimulateResponse:
-    costs = req.model_dump(exclude={"sell_price"})
-    total_cost = sum(costs.values())
-    profit = req.sell_price - total_cost
-    return ProfitSimulateResponse(
-        total_cost=total_cost,
-        estimated_profit=profit,
-        margin_rate=profit / req.sell_price if req.sell_price > 0 else 0.0,
-        roi=profit / total_cost if total_cost > 0 else 0.0,
-        break_even_sell_price=total_cost,
-    )
 
 
 @router.post("/matching", tags=["tools"])

@@ -1,0 +1,5406 @@
+{
+  "generatedAt": "2026-12-24T00:00:00+00:00",
+  "opportunities": [
+    {
+      "id": "opp-001",
+      "name": "折りたたみLEDランタン 充電式",
+      "brand": "OEM",
+      "category": "キャンプ用品",
+      "subCategory": "LEDランタン",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 4980,
+      "chinaPrice": 1720,
+      "priceGapRate": 1.8953488372093024,
+      "estimatedProfit": 1126,
+      "marginRate": 0.22610441767068273,
+      "seasonality": "Summer",
+      "risk": "Low",
+      "score": 67,
+      "matchType": "OEM_CANDIDATE",
+      "matchConfidence": 86,
+      "isDemo": true
+    },
+    {
+      "id": "opp-005",
+      "name": "日本製 高性能ガスバーナー CB缶対応",
+      "brand": "SoraHeat",
+      "category": "キャンプ用品",
+      "subCategory": "バーナー",
+      "imageUrl": null,
+      "bestDirection": "JP_TO_CN",
+      "japanPrice": 7200,
+      "chinaPrice": 13400,
+      "priceGapRate": 0.8611111111111112,
+      "estimatedProfit": 2782,
+      "marginRate": 0.20761194029850746,
+      "seasonality": "AllYear",
+      "risk": "High",
+      "score": 62,
+      "matchType": "EXACT",
+      "matchConfidence": 96,
+      "isDemo": true
+    },
+    {
+      "id": "opp-010",
+      "name": "ホットサンドメーカー 直火式 IH非対応",
+      "brand": "OEM",
+      "category": "キャンプ用品",
+      "subCategory": "ホットサンドメーカー",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 3980,
+      "chinaPrice": 1560,
+      "priceGapRate": 1.5512820512820513,
+      "estimatedProfit": 414,
+      "marginRate": 0.10402010050251256,
+      "seasonality": "Autumn",
+      "risk": "Low",
+      "score": 53,
+      "matchType": "OEM_CANDIDATE",
+      "matchConfidence": 74,
+      "isDemo": true
+    },
+    {
+      "id": "opp-011",
+      "name": "ガスランタン アウトドア用 マントル式",
+      "brand": "OutFieldPro",
+      "category": "キャンプ用品",
+      "subCategory": "ガスランタン",
+      "imageUrl": null,
+      "bestDirection": "JP_TO_CN",
+      "japanPrice": 9800,
+      "chinaPrice": 16800,
+      "priceGapRate": 0.7142857142857143,
+      "estimatedProfit": 1944,
+      "marginRate": 0.11571428571428571,
+      "seasonality": "Autumn",
+      "risk": "High",
+      "score": 53,
+      "matchType": "BRAND_MATCH",
+      "matchConfidence": 80,
+      "isDemo": true
+    },
+    {
+      "id": "opp-012",
+      "name": "軽量ダウンシュラフ 3シーズン用",
+      "brand": "OutFieldPro",
+      "category": "キャンプ用品",
+      "subCategory": "シュラフ",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 11800,
+      "chinaPrice": 5900,
+      "priceGapRate": 1.0,
+      "estimatedProfit": 1639,
+      "marginRate": 0.13889830508474577,
+      "seasonality": "Autumn",
+      "risk": "Medium",
+      "score": 53,
+      "matchType": "SIMILAR",
+      "matchConfidence": 70,
+      "isDemo": true
+    },
+    {
+      "id": "opp-007",
+      "name": "USB充電式 コンパクトランタン ミニ",
+      "brand": "OEM",
+      "category": "キャンプ用品",
+      "subCategory": "USBランタン",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 2980,
+      "chinaPrice": 980,
+      "priceGapRate": 2.0408163265306123,
+      "estimatedProfit": 143,
+      "marginRate": 0.04798657718120805,
+      "seasonality": "Summer",
+      "risk": "Low",
+      "score": 48,
+      "matchType": "OEM_CANDIDATE",
+      "matchConfidence": 68,
+      "isDemo": true
+    },
+    {
+      "id": "opp-002",
+      "name": "ソロキャンプ用軽量アルミクッカーセット",
+      "brand": "TrailMate",
+      "category": "キャンプ用品",
+      "subCategory": "クッカー",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 6800,
+      "chinaPrice": 2950,
+      "priceGapRate": 1.305084745762712,
+      "estimatedProfit": 336,
+      "marginRate": 0.04941176470588235,
+      "seasonality": "AllYear",
+      "risk": "Low",
+      "score": 47,
+      "matchType": "MODEL_MATCH",
+      "matchConfidence": 91,
+      "isDemo": true
+    },
+    {
+      "id": "opp-006",
+      "name": "チタン製シングルマグ 450ml",
+      "brand": "SoraHeat",
+      "category": "キャンプ用品",
+      "subCategory": "ケトル",
+      "imageUrl": null,
+      "bestDirection": "JP_TO_CN",
+      "japanPrice": 3400,
+      "chinaPrice": 6200,
+      "priceGapRate": 0.8235294117647058,
+      "estimatedProfit": 436,
+      "marginRate": 0.0703225806451613,
+      "seasonality": "AllYear",
+      "risk": "Low",
+      "score": 47,
+      "matchType": "EXACT",
+      "matchConfidence": 94,
+      "isDemo": true
+    },
+    {
+      "id": "opp-009",
+      "name": "ファミリーテント 大型 5人用",
+      "brand": "OutFieldPro",
+      "category": "キャンプ用品",
+      "subCategory": "ファミリーテント",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 24800,
+      "chinaPrice": 15200,
+      "priceGapRate": 0.631578947368421,
+      "estimatedProfit": 1014,
+      "marginRate": 0.04088709677419355,
+      "seasonality": "Summer",
+      "risk": "High",
+      "score": 41,
+      "matchType": "SIMILAR",
+      "matchConfidence": 61,
+      "isDemo": true
+    },
+    {
+      "id": "opp-003",
+      "name": "ワンタッチ ドームテント 2人用",
+      "brand": "TrailMate",
+      "category": "キャンプ用品",
+      "subCategory": "ワンタッチテント",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 12800,
+      "chinaPrice": 6400,
+      "priceGapRate": 1.0,
+      "estimatedProfit": -306,
+      "marginRate": -0.02390625,
+      "seasonality": "Summer",
+      "risk": "Medium",
+      "score": 40,
+      "matchType": "BRAND_MATCH",
+      "matchConfidence": 78,
+      "isDemo": true
+    },
+    {
+      "id": "opp-004",
+      "name": "折りたたみローチェア アウトドア",
+      "brand": "OEM",
+      "category": "キャンプ用品",
+      "subCategory": "ローチェア",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 5480,
+      "chinaPrice": 2380,
+      "priceGapRate": 1.3025210084033614,
+      "estimatedProfit": -227,
+      "marginRate": -0.04142335766423358,
+      "seasonality": "AllYear",
+      "risk": "Low",
+      "score": 40,
+      "matchType": "SIMILAR",
+      "matchConfidence": 72,
+      "isDemo": true
+    },
+    {
+      "id": "opp-008",
+      "name": "折りたたみキャンプテーブル アルミ",
+      "brand": "TrailMate",
+      "category": "キャンプ用品",
+      "subCategory": "キャンプテーブル",
+      "imageUrl": null,
+      "bestDirection": "CN_TO_JP",
+      "japanPrice": 8900,
+      "chinaPrice": 4600,
+      "priceGapRate": 0.9347826086956522,
+      "estimatedProfit": -1848,
+      "marginRate": -0.20764044943820226,
+      "seasonality": "AllYear",
+      "risk": "Medium",
+      "score": 36,
+      "matchType": "MODEL_MATCH",
+      "matchConfidence": 83,
+      "isDemo": true
+    }
+  ],
+  "products": {
+    "opp-001": {
+      "detail": {
+        "id": "opp-001",
+        "name": "折りたたみLEDランタン 充電式",
+        "brand": "OEM",
+        "category": "キャンプ用品",
+        "subCategory": "LEDランタン",
+        "model": "LN-220C",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "Summer",
+        "risk": "Low",
+        "matchType": "OEM_CANDIDATE",
+        "matchConfidence": 86,
+        "score": 67,
+        "japan": {
+          "price": 4980,
+          "competitors": 28,
+          "demandIndex": 82,
+          "reviewCount": 1240
+        },
+        "china": {
+          "price": 1720,
+          "competitors": 140,
+          "demandIndex": 55,
+          "reviewCount": 320
+        },
+        "priceGapRate": 1.8953488372093024,
+        "economics": {
+          "sellPrice": 4980,
+          "cost": {
+            "purchasePrice": 1720,
+            "intlShipping": 800,
+            "domesticShipping": 500,
+            "importTax": 86,
+            "platformFee": 498,
+            "packaging": 150,
+            "other": 100
+          },
+          "totalCost": 3854,
+          "estimatedProfit": 1126,
+          "marginRate": 0.22610441767068273,
+          "roi": 0.29216398546964195,
+          "breakEvenSellPrice": 3700,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "priceGap",
+          "lowCompetition",
+          "highDemand"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-001",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 4503,
+            "demand": 80
+          },
+          {
+            "date": "2026-02",
+            "price": 4657,
+            "demand": 85
+          },
+          {
+            "date": "2026-03",
+            "price": 4748,
+            "demand": 87
+          },
+          {
+            "date": "2026-04",
+            "price": 4872,
+            "demand": 90
+          },
+          {
+            "date": "2026-05",
+            "price": 4932,
+            "demand": 92
+          },
+          {
+            "date": "2026-06",
+            "price": 5146,
+            "demand": 98
+          },
+          {
+            "date": "2026-07",
+            "price": 5235,
+            "demand": 100
+          },
+          {
+            "date": "2026-08",
+            "price": 5198,
+            "demand": 97
+          },
+          {
+            "date": "2026-09",
+            "price": 5166,
+            "demand": 94
+          },
+          {
+            "date": "2026-10",
+            "price": 5013,
+            "demand": 87
+          },
+          {
+            "date": "2026-11",
+            "price": 5076,
+            "demand": 87
+          },
+          {
+            "date": "2026-12",
+            "price": 4980,
+            "demand": 82
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 1531,
+            "demand": 51
+          },
+          {
+            "date": "2026-02",
+            "price": 1565,
+            "demand": 54
+          },
+          {
+            "date": "2026-03",
+            "price": 1618,
+            "demand": 58
+          },
+          {
+            "date": "2026-04",
+            "price": 1653,
+            "demand": 61
+          },
+          {
+            "date": "2026-05",
+            "price": 1677,
+            "demand": 62
+          },
+          {
+            "date": "2026-06",
+            "price": 1755,
+            "demand": 69
+          },
+          {
+            "date": "2026-07",
+            "price": 1760,
+            "demand": 69
+          },
+          {
+            "date": "2026-08",
+            "price": 1752,
+            "demand": 66
+          },
+          {
+            "date": "2026-09",
+            "price": 1786,
+            "demand": 67
+          },
+          {
+            "date": "2026-10",
+            "price": 1743,
+            "demand": 61
+          },
+          {
+            "date": "2026-11",
+            "price": 1720,
+            "demand": 57
+          },
+          {
+            "date": "2026-12",
+            "price": 1720,
+            "demand": 55
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-001",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 4935
+            },
+            {
+              "date": "2027-02",
+              "value": 5056
+            },
+            {
+              "date": "2027-03",
+              "value": 5177
+            },
+            {
+              "date": "2027-04",
+              "value": 5298
+            },
+            {
+              "date": "2027-05",
+              "value": 5419
+            },
+            {
+              "date": "2027-06",
+              "value": 5540
+            }
+          ],
+          "slopePerMonth": 35.51,
+          "fit": 98
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 79
+            },
+            {
+              "date": "2027-02",
+              "value": 82
+            },
+            {
+              "date": "2027-03",
+              "value": 85
+            },
+            {
+              "date": "2027-04",
+              "value": 88
+            },
+            {
+              "date": "2027-05",
+              "value": 92
+            },
+            {
+              "date": "2027-06",
+              "value": 95
+            }
+          ],
+          "slopePerMonth": -0.16,
+          "fit": 97
+        }
+      },
+      "oem": {
+        "productId": "opp-001",
+        "score": 86,
+        "verdict": "likely",
+        "supplyStability": 0.7,
+        "signals": [
+          "noBrand",
+          "oemMatchType",
+          "largePriceGap",
+          "massProduction"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-007",
+          "name": "USB充電式 コンパクトランタン ミニ",
+          "brand": "OEM",
+          "subCategory": "USBランタン",
+          "similarity": 36,
+          "bestDirection": "CN_TO_JP",
+          "score": 48,
+          "estimatedProfit": 143
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 33,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        },
+        {
+          "id": "opp-010",
+          "name": "ホットサンドメーカー 直火式 IH非対応",
+          "brand": "OEM",
+          "subCategory": "ホットサンドメーカー",
+          "similarity": 33,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 414
+        },
+        {
+          "id": "opp-006",
+          "name": "チタン製シングルマグ 450ml",
+          "brand": "SoraHeat",
+          "subCategory": "ケトル",
+          "similarity": 23,
+          "bestDirection": "JP_TO_CN",
+          "score": 47,
+          "estimatedProfit": 436
+        },
+        {
+          "id": "opp-005",
+          "name": "日本製 高性能ガスバーナー CB缶対応",
+          "brand": "SoraHeat",
+          "subCategory": "バーナー",
+          "similarity": 22,
+          "bestDirection": "JP_TO_CN",
+          "score": 62,
+          "estimatedProfit": 2782
+        }
+      ],
+      "reviews": {
+        "productId": "opp-001",
+        "overall": 72,
+        "positive": 65,
+        "neutral": 15,
+        "negative": 20,
+        "sampleSize": 1560,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 69,
+            "mentions": 256
+          },
+          {
+            "aspect": "price",
+            "sentiment": 73,
+            "mentions": 235
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 75,
+            "mentions": 290
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 68,
+            "mentions": 219
+          },
+          {
+            "aspect": "design",
+            "sentiment": 82,
+            "mentions": 282
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 62,
+            "mentions": 278
+          }
+        ]
+      }
+    },
+    "opp-005": {
+      "detail": {
+        "id": "opp-005",
+        "name": "日本製 高性能ガスバーナー CB缶対応",
+        "brand": "SoraHeat",
+        "category": "キャンプ用品",
+        "subCategory": "バーナー",
+        "model": "SH-B120",
+        "imageUrl": null,
+        "bestDirection": "JP_TO_CN",
+        "seasonality": "AllYear",
+        "risk": "High",
+        "matchType": "EXACT",
+        "matchConfidence": 96,
+        "score": 62,
+        "japan": {
+          "price": 7200,
+          "competitors": 22,
+          "demandIndex": 64,
+          "reviewCount": 1520
+        },
+        "china": {
+          "price": 13400,
+          "competitors": 30,
+          "demandIndex": 80,
+          "reviewCount": 210
+        },
+        "priceGapRate": 0.8611111111111112,
+        "economics": {
+          "sellPrice": 13400,
+          "cost": {
+            "purchasePrice": 7200,
+            "intlShipping": 800,
+            "domesticShipping": 500,
+            "importTax": 360,
+            "platformFee": 1340,
+            "packaging": 150,
+            "other": 268
+          },
+          "totalCost": 10618,
+          "estimatedProfit": 2782,
+          "marginRate": 0.20761194029850746,
+          "roi": 0.26200791109436805,
+          "breakEvenSellPrice": 10239,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "lowCompetition",
+          "highDemand",
+          "stableSupply",
+          "highRisk"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-005",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 6586,
+            "demand": 65
+          },
+          {
+            "date": "2026-02",
+            "price": 6491,
+            "demand": 61
+          },
+          {
+            "date": "2026-03",
+            "price": 6636,
+            "demand": 63
+          },
+          {
+            "date": "2026-04",
+            "price": 6874,
+            "demand": 67
+          },
+          {
+            "date": "2026-05",
+            "price": 6819,
+            "demand": 65
+          },
+          {
+            "date": "2026-06",
+            "price": 6713,
+            "demand": 61
+          },
+          {
+            "date": "2026-07",
+            "price": 6868,
+            "demand": 63
+          },
+          {
+            "date": "2026-08",
+            "price": 6863,
+            "demand": 62
+          },
+          {
+            "date": "2026-09",
+            "price": 7103,
+            "demand": 66
+          },
+          {
+            "date": "2026-10",
+            "price": 7105,
+            "demand": 64
+          },
+          {
+            "date": "2026-11",
+            "price": 7004,
+            "demand": 61
+          },
+          {
+            "date": "2026-12",
+            "price": 7200,
+            "demand": 64
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 12361,
+            "demand": 82
+          },
+          {
+            "date": "2026-02",
+            "price": 12260,
+            "demand": 79
+          },
+          {
+            "date": "2026-03",
+            "price": 12620,
+            "demand": 82
+          },
+          {
+            "date": "2026-04",
+            "price": 12436,
+            "demand": 79
+          },
+          {
+            "date": "2026-05",
+            "price": 12458,
+            "demand": 78
+          },
+          {
+            "date": "2026-06",
+            "price": 12789,
+            "demand": 80
+          },
+          {
+            "date": "2026-07",
+            "price": 12789,
+            "demand": 79
+          },
+          {
+            "date": "2026-08",
+            "price": 12946,
+            "demand": 80
+          },
+          {
+            "date": "2026-09",
+            "price": 13187,
+            "demand": 81
+          },
+          {
+            "date": "2026-10",
+            "price": 13432,
+            "demand": 83
+          },
+          {
+            "date": "2026-11",
+            "price": 13105,
+            "demand": 78
+          },
+          {
+            "date": "2026-12",
+            "price": 13400,
+            "demand": 80
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-005",
+        "market": "CN",
+        "bestDirection": "JP_TO_CN",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 13496
+            },
+            {
+              "date": "2027-02",
+              "value": 13600
+            },
+            {
+              "date": "2027-03",
+              "value": 13705
+            },
+            {
+              "date": "2027-04",
+              "value": 13810
+            },
+            {
+              "date": "2027-05",
+              "value": 13914
+            },
+            {
+              "date": "2027-06",
+              "value": 14019
+            }
+          ],
+          "slopePerMonth": 104.67,
+          "fit": 88
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 80
+            },
+            {
+              "date": "2027-02",
+              "value": 80
+            },
+            {
+              "date": "2027-03",
+              "value": 80
+            },
+            {
+              "date": "2027-04",
+              "value": 80
+            },
+            {
+              "date": "2027-05",
+              "value": 80
+            },
+            {
+              "date": "2027-06",
+              "value": 80
+            }
+          ],
+          "slopePerMonth": -0.03,
+          "fit": 0
+        }
+      },
+      "oem": {
+        "productId": "opp-005",
+        "score": 11,
+        "verdict": "unlikely",
+        "supplyStability": 1.0,
+        "signals": []
+      },
+      "similar": [
+        {
+          "id": "opp-006",
+          "name": "チタン製シングルマグ 450ml",
+          "brand": "SoraHeat",
+          "subCategory": "ケトル",
+          "similarity": 30,
+          "bestDirection": "JP_TO_CN",
+          "score": 47,
+          "estimatedProfit": 436
+        },
+        {
+          "id": "opp-001",
+          "name": "折りたたみLEDランタン 充電式",
+          "brand": "OEM",
+          "subCategory": "LEDランタン",
+          "similarity": 22,
+          "bestDirection": "CN_TO_JP",
+          "score": 67,
+          "estimatedProfit": 1126
+        },
+        {
+          "id": "opp-010",
+          "name": "ホットサンドメーカー 直火式 IH非対応",
+          "brand": "OEM",
+          "subCategory": "ホットサンドメーカー",
+          "similarity": 21,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 414
+        },
+        {
+          "id": "opp-002",
+          "name": "ソロキャンプ用軽量アルミクッカーセット",
+          "brand": "TrailMate",
+          "subCategory": "クッカー",
+          "similarity": 19,
+          "bestDirection": "CN_TO_JP",
+          "score": 47,
+          "estimatedProfit": 336
+        },
+        {
+          "id": "opp-007",
+          "name": "USB充電式 コンパクトランタン ミニ",
+          "brand": "OEM",
+          "subCategory": "USBランタン",
+          "similarity": 19,
+          "bestDirection": "CN_TO_JP",
+          "score": 48,
+          "estimatedProfit": 143
+        }
+      ],
+      "reviews": {
+        "productId": "opp-005",
+        "overall": 48,
+        "positive": 43,
+        "neutral": 21,
+        "negative": 36,
+        "sampleSize": 1730,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 50,
+            "mentions": 358
+          },
+          {
+            "aspect": "price",
+            "sentiment": 57,
+            "mentions": 198
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 39,
+            "mentions": 233
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 36,
+            "mentions": 335
+          },
+          {
+            "aspect": "design",
+            "sentiment": 53,
+            "mentions": 310
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 53,
+            "mentions": 296
+          }
+        ]
+      }
+    },
+    "opp-010": {
+      "detail": {
+        "id": "opp-010",
+        "name": "ホットサンドメーカー 直火式 IH非対応",
+        "brand": "OEM",
+        "category": "キャンプ用品",
+        "subCategory": "ホットサンドメーカー",
+        "model": "HS-11",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "Autumn",
+        "risk": "Low",
+        "matchType": "OEM_CANDIDATE",
+        "matchConfidence": 74,
+        "score": 53,
+        "japan": {
+          "price": 3980,
+          "competitors": 30,
+          "demandIndex": 72,
+          "reviewCount": 560
+        },
+        "china": {
+          "price": 1560,
+          "competitors": 130,
+          "demandIndex": 52,
+          "reviewCount": 240
+        },
+        "priceGapRate": 1.5512820512820513,
+        "economics": {
+          "sellPrice": 3980,
+          "cost": {
+            "purchasePrice": 1560,
+            "intlShipping": 800,
+            "domesticShipping": 500,
+            "importTax": 78,
+            "platformFee": 398,
+            "packaging": 150,
+            "other": 80
+          },
+          "totalCost": 3566,
+          "estimatedProfit": 414,
+          "marginRate": 0.10402010050251256,
+          "roi": 0.1160964666292765,
+          "breakEvenSellPrice": 3510,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "priceGap",
+          "lowCompetition",
+          "highDemand"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-010",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 3353,
+            "demand": 66
+          },
+          {
+            "date": "2026-02",
+            "price": 3395,
+            "demand": 65
+          },
+          {
+            "date": "2026-03",
+            "price": 3450,
+            "demand": 65
+          },
+          {
+            "date": "2026-04",
+            "price": 3321,
+            "demand": 57
+          },
+          {
+            "date": "2026-05",
+            "price": 3445,
+            "demand": 61
+          },
+          {
+            "date": "2026-06",
+            "price": 3528,
+            "demand": 63
+          },
+          {
+            "date": "2026-07",
+            "price": 3735,
+            "demand": 70
+          },
+          {
+            "date": "2026-08",
+            "price": 3774,
+            "demand": 71
+          },
+          {
+            "date": "2026-09",
+            "price": 3858,
+            "demand": 73
+          },
+          {
+            "date": "2026-10",
+            "price": 4054,
+            "demand": 80
+          },
+          {
+            "date": "2026-11",
+            "price": 4044,
+            "demand": 77
+          },
+          {
+            "date": "2026-12",
+            "price": 3980,
+            "demand": 72
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 1369,
+            "demand": 51
+          },
+          {
+            "date": "2026-02",
+            "price": 1349,
+            "demand": 47
+          },
+          {
+            "date": "2026-03",
+            "price": 1319,
+            "demand": 41
+          },
+          {
+            "date": "2026-04",
+            "price": 1309,
+            "demand": 38
+          },
+          {
+            "date": "2026-05",
+            "price": 1340,
+            "demand": 40
+          },
+          {
+            "date": "2026-06",
+            "price": 1396,
+            "demand": 45
+          },
+          {
+            "date": "2026-07",
+            "price": 1447,
+            "demand": 49
+          },
+          {
+            "date": "2026-08",
+            "price": 1503,
+            "demand": 53
+          },
+          {
+            "date": "2026-09",
+            "price": 1529,
+            "demand": 55
+          },
+          {
+            "date": "2026-10",
+            "price": 1550,
+            "demand": 56
+          },
+          {
+            "date": "2026-11",
+            "price": 1580,
+            "demand": 56
+          },
+          {
+            "date": "2026-12",
+            "price": 1560,
+            "demand": 52
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-010",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 3981
+            },
+            {
+              "date": "2027-02",
+              "value": 3967
+            },
+            {
+              "date": "2027-03",
+              "value": 3953
+            },
+            {
+              "date": "2027-04",
+              "value": 3939
+            },
+            {
+              "date": "2027-05",
+              "value": 4051
+            },
+            {
+              "date": "2027-06",
+              "value": 4163
+            }
+          ],
+          "slopePerMonth": 49.12,
+          "fit": 98
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 69
+            },
+            {
+              "date": "2027-02",
+              "value": 66
+            },
+            {
+              "date": "2027-03",
+              "value": 63
+            },
+            {
+              "date": "2027-04",
+              "value": 60
+            },
+            {
+              "date": "2027-05",
+              "value": 63
+            },
+            {
+              "date": "2027-06",
+              "value": 67
+            }
+          ],
+          "slopePerMonth": 0.16,
+          "fit": 93
+        }
+      },
+      "oem": {
+        "productId": "opp-010",
+        "score": 83,
+        "verdict": "likely",
+        "supplyStability": 0.7,
+        "signals": [
+          "noBrand",
+          "oemMatchType",
+          "largePriceGap",
+          "massProduction",
+          "weakBrandSignal"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-001",
+          "name": "折りたたみLEDランタン 充電式",
+          "brand": "OEM",
+          "subCategory": "LEDランタン",
+          "similarity": 33,
+          "bestDirection": "CN_TO_JP",
+          "score": 67,
+          "estimatedProfit": 1126
+        },
+        {
+          "id": "opp-007",
+          "name": "USB充電式 コンパクトランタン ミニ",
+          "brand": "OEM",
+          "subCategory": "USBランタン",
+          "similarity": 32,
+          "bestDirection": "CN_TO_JP",
+          "score": 48,
+          "estimatedProfit": 143
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 27,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        },
+        {
+          "id": "opp-006",
+          "name": "チタン製シングルマグ 450ml",
+          "brand": "SoraHeat",
+          "subCategory": "ケトル",
+          "similarity": 24,
+          "bestDirection": "JP_TO_CN",
+          "score": 47,
+          "estimatedProfit": 436
+        },
+        {
+          "id": "opp-005",
+          "name": "日本製 高性能ガスバーナー CB缶対応",
+          "brand": "SoraHeat",
+          "subCategory": "バーナー",
+          "similarity": 21,
+          "bestDirection": "JP_TO_CN",
+          "score": 62,
+          "estimatedProfit": 2782
+        }
+      ],
+      "reviews": {
+        "productId": "opp-010",
+        "overall": 69,
+        "positive": 62,
+        "neutral": 16,
+        "negative": 22,
+        "sampleSize": 800,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 61,
+            "mentions": 90
+          },
+          {
+            "aspect": "price",
+            "sentiment": 71,
+            "mentions": 115
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 64,
+            "mentions": 138
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 62,
+            "mentions": 146
+          },
+          {
+            "aspect": "design",
+            "sentiment": 62,
+            "mentions": 144
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 58,
+            "mentions": 167
+          }
+        ]
+      }
+    },
+    "opp-011": {
+      "detail": {
+        "id": "opp-011",
+        "name": "ガスランタン アウトドア用 マントル式",
+        "brand": "OutFieldPro",
+        "category": "キャンプ用品",
+        "subCategory": "ガスランタン",
+        "model": "OFP-GL2",
+        "imageUrl": null,
+        "bestDirection": "JP_TO_CN",
+        "seasonality": "Autumn",
+        "risk": "High",
+        "matchType": "BRAND_MATCH",
+        "matchConfidence": 80,
+        "score": 53,
+        "japan": {
+          "price": 9800,
+          "competitors": 24,
+          "demandIndex": 58,
+          "reviewCount": 700
+        },
+        "china": {
+          "price": 16800,
+          "competitors": 36,
+          "demandIndex": 78,
+          "reviewCount": 160
+        },
+        "priceGapRate": 0.7142857142857143,
+        "economics": {
+          "sellPrice": 16800,
+          "cost": {
+            "purchasePrice": 9800,
+            "intlShipping": 1600,
+            "domesticShipping": 700,
+            "importTax": 490,
+            "platformFee": 1680,
+            "packaging": 250,
+            "other": 336
+          },
+          "totalCost": 14856,
+          "estimatedProfit": 1944,
+          "marginRate": 0.11571428571428571,
+          "roi": 0.1308562197092084,
+          "breakEvenSellPrice": 14591,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "lowCompetition",
+          "highDemand",
+          "highRisk"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-011",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 9795,
+            "demand": 55
+          },
+          {
+            "date": "2026-02",
+            "price": 9486,
+            "demand": 49
+          },
+          {
+            "date": "2026-03",
+            "price": 9437,
+            "demand": 48
+          },
+          {
+            "date": "2026-04",
+            "price": 9325,
+            "demand": 46
+          },
+          {
+            "date": "2026-05",
+            "price": 9508,
+            "demand": 50
+          },
+          {
+            "date": "2026-06",
+            "price": 9503,
+            "demand": 51
+          },
+          {
+            "date": "2026-07",
+            "price": 9851,
+            "demand": 57
+          },
+          {
+            "date": "2026-08",
+            "price": 10003,
+            "demand": 60
+          },
+          {
+            "date": "2026-09",
+            "price": 10147,
+            "demand": 64
+          },
+          {
+            "date": "2026-10",
+            "price": 10130,
+            "demand": 64
+          },
+          {
+            "date": "2026-11",
+            "price": 9875,
+            "demand": 60
+          },
+          {
+            "date": "2026-12",
+            "price": 9800,
+            "demand": 58
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 17067,
+            "demand": 77
+          },
+          {
+            "date": "2026-02",
+            "price": 16489,
+            "demand": 71
+          },
+          {
+            "date": "2026-03",
+            "price": 16000,
+            "demand": 66
+          },
+          {
+            "date": "2026-04",
+            "price": 15646,
+            "demand": 63
+          },
+          {
+            "date": "2026-05",
+            "price": 15896,
+            "demand": 66
+          },
+          {
+            "date": "2026-06",
+            "price": 16317,
+            "demand": 71
+          },
+          {
+            "date": "2026-07",
+            "price": 16971,
+            "demand": 78
+          },
+          {
+            "date": "2026-08",
+            "price": 16853,
+            "demand": 78
+          },
+          {
+            "date": "2026-09",
+            "price": 17146,
+            "demand": 81
+          },
+          {
+            "date": "2026-10",
+            "price": 17558,
+            "demand": 86
+          },
+          {
+            "date": "2026-11",
+            "price": 16839,
+            "demand": 79
+          },
+          {
+            "date": "2026-12",
+            "price": 16800,
+            "demand": 78
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-011",
+        "market": "CN",
+        "bestDirection": "JP_TO_CN",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 16218
+            },
+            {
+              "date": "2027-02",
+              "value": 15781
+            },
+            {
+              "date": "2027-03",
+              "value": 15343
+            },
+            {
+              "date": "2027-04",
+              "value": 14906
+            },
+            {
+              "date": "2027-05",
+              "value": 15216
+            },
+            {
+              "date": "2027-06",
+              "value": 15526
+            }
+          ],
+          "slopePerMonth": -63.68,
+          "fit": 93
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 73
+            },
+            {
+              "date": "2027-02",
+              "value": 68
+            },
+            {
+              "date": "2027-03",
+              "value": 64
+            },
+            {
+              "date": "2027-04",
+              "value": 59
+            },
+            {
+              "date": "2027-05",
+              "value": 63
+            },
+            {
+              "date": "2027-06",
+              "value": 67
+            }
+          ],
+          "slopePerMonth": -0.29,
+          "fit": 95
+        }
+      },
+      "oem": {
+        "productId": "opp-011",
+        "score": 12,
+        "verdict": "unlikely",
+        "supplyStability": 0.8,
+        "signals": []
+      },
+      "similar": [
+        {
+          "id": "opp-012",
+          "name": "軽量ダウンシュラフ 3シーズン用",
+          "brand": "OutFieldPro",
+          "subCategory": "シュラフ",
+          "similarity": 33,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 1639
+        },
+        {
+          "id": "opp-009",
+          "name": "ファミリーテント 大型 5人用",
+          "brand": "OutFieldPro",
+          "subCategory": "ファミリーテント",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 41,
+          "estimatedProfit": 1014
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 24,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        },
+        {
+          "id": "opp-002",
+          "name": "ソロキャンプ用軽量アルミクッカーセット",
+          "brand": "TrailMate",
+          "subCategory": "クッカー",
+          "similarity": 22,
+          "bestDirection": "CN_TO_JP",
+          "score": 47,
+          "estimatedProfit": 336
+        },
+        {
+          "id": "opp-003",
+          "name": "ワンタッチ ドームテント 2人用",
+          "brand": "TrailMate",
+          "subCategory": "ワンタッチテント",
+          "similarity": 20,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -306
+        }
+      ],
+      "reviews": {
+        "productId": "opp-011",
+        "overall": 51,
+        "positive": 46,
+        "neutral": 20,
+        "negative": 34,
+        "sampleSize": 860,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 46,
+            "mentions": 157
+          },
+          {
+            "aspect": "price",
+            "sentiment": 62,
+            "mentions": 97
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 55,
+            "mentions": 189
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 44,
+            "mentions": 146
+          },
+          {
+            "aspect": "design",
+            "sentiment": 39,
+            "mentions": 173
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 54,
+            "mentions": 97
+          }
+        ]
+      }
+    },
+    "opp-012": {
+      "detail": {
+        "id": "opp-012",
+        "name": "軽量ダウンシュラフ 3シーズン用",
+        "brand": "OutFieldPro",
+        "category": "キャンプ用品",
+        "subCategory": "シュラフ",
+        "model": "OFP-SB3",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "Autumn",
+        "risk": "Medium",
+        "matchType": "SIMILAR",
+        "matchConfidence": 70,
+        "score": 53,
+        "japan": {
+          "price": 11800,
+          "competitors": 40,
+          "demandIndex": 68,
+          "reviewCount": 430
+        },
+        "china": {
+          "price": 5900,
+          "competitors": 100,
+          "demandIndex": 55,
+          "reviewCount": 200
+        },
+        "priceGapRate": 1.0,
+        "economics": {
+          "sellPrice": 11800,
+          "cost": {
+            "purchasePrice": 5900,
+            "intlShipping": 1600,
+            "domesticShipping": 700,
+            "importTax": 295,
+            "platformFee": 1180,
+            "packaging": 250,
+            "other": 236
+          },
+          "totalCost": 10161,
+          "estimatedProfit": 1639,
+          "marginRate": 0.13889830508474577,
+          "roi": 0.16130302135616573,
+          "breakEvenSellPrice": 9938,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "priceGap",
+          "lowCompetition"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-012",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 11642,
+            "demand": 66
+          },
+          {
+            "date": "2026-02",
+            "price": 11451,
+            "demand": 63
+          },
+          {
+            "date": "2026-03",
+            "price": 11318,
+            "demand": 60
+          },
+          {
+            "date": "2026-04",
+            "price": 10898,
+            "demand": 54
+          },
+          {
+            "date": "2026-05",
+            "price": 11072,
+            "demand": 57
+          },
+          {
+            "date": "2026-06",
+            "price": 11417,
+            "demand": 62
+          },
+          {
+            "date": "2026-07",
+            "price": 11455,
+            "demand": 63
+          },
+          {
+            "date": "2026-08",
+            "price": 11564,
+            "demand": 65
+          },
+          {
+            "date": "2026-09",
+            "price": 11898,
+            "demand": 70
+          },
+          {
+            "date": "2026-10",
+            "price": 12206,
+            "demand": 75
+          },
+          {
+            "date": "2026-11",
+            "price": 11794,
+            "demand": 69
+          },
+          {
+            "date": "2026-12",
+            "price": 11800,
+            "demand": 68
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 5817,
+            "demand": 53
+          },
+          {
+            "date": "2026-02",
+            "price": 5566,
+            "demand": 46
+          },
+          {
+            "date": "2026-03",
+            "price": 5633,
+            "demand": 46
+          },
+          {
+            "date": "2026-04",
+            "price": 5478,
+            "demand": 42
+          },
+          {
+            "date": "2026-05",
+            "price": 5675,
+            "demand": 47
+          },
+          {
+            "date": "2026-06",
+            "price": 5719,
+            "demand": 49
+          },
+          {
+            "date": "2026-07",
+            "price": 5823,
+            "demand": 53
+          },
+          {
+            "date": "2026-08",
+            "price": 5799,
+            "demand": 53
+          },
+          {
+            "date": "2026-09",
+            "price": 6058,
+            "demand": 60
+          },
+          {
+            "date": "2026-10",
+            "price": 6078,
+            "demand": 61
+          },
+          {
+            "date": "2026-11",
+            "price": 6105,
+            "demand": 61
+          },
+          {
+            "date": "2026-12",
+            "price": 5900,
+            "demand": 55
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-012",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 11425
+            },
+            {
+              "date": "2027-02",
+              "value": 11196
+            },
+            {
+              "date": "2027-03",
+              "value": 10967
+            },
+            {
+              "date": "2027-04",
+              "value": 10738
+            },
+            {
+              "date": "2027-05",
+              "value": 10931
+            },
+            {
+              "date": "2027-06",
+              "value": 11123
+            }
+          ],
+          "slopePerMonth": -18.17,
+          "fit": 93
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 62
+            },
+            {
+              "date": "2027-02",
+              "value": 59
+            },
+            {
+              "date": "2027-03",
+              "value": 55
+            },
+            {
+              "date": "2027-04",
+              "value": 51
+            },
+            {
+              "date": "2027-05",
+              "value": 54
+            },
+            {
+              "date": "2027-06",
+              "value": 57
+            }
+          ],
+          "slopePerMonth": -0.31,
+          "fit": 95
+        }
+      },
+      "oem": {
+        "productId": "opp-012",
+        "score": 36,
+        "verdict": "unlikely",
+        "supplyStability": 0.6,
+        "signals": [
+          "oemMatchType",
+          "largePriceGap",
+          "massProduction",
+          "weakBrandSignal"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-011",
+          "name": "ガスランタン アウトドア用 マントル式",
+          "brand": "OutFieldPro",
+          "subCategory": "ガスランタン",
+          "similarity": 33,
+          "bestDirection": "JP_TO_CN",
+          "score": 53,
+          "estimatedProfit": 1944
+        },
+        {
+          "id": "opp-009",
+          "name": "ファミリーテント 大型 5人用",
+          "brand": "OutFieldPro",
+          "subCategory": "ファミリーテント",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 41,
+          "estimatedProfit": 1014
+        },
+        {
+          "id": "opp-002",
+          "name": "ソロキャンプ用軽量アルミクッカーセット",
+          "brand": "TrailMate",
+          "subCategory": "クッカー",
+          "similarity": 22,
+          "bestDirection": "CN_TO_JP",
+          "score": 47,
+          "estimatedProfit": 336
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 20,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        },
+        {
+          "id": "opp-003",
+          "name": "ワンタッチ ドームテント 2人用",
+          "brand": "TrailMate",
+          "subCategory": "ワンタッチテント",
+          "similarity": 19,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -306
+        }
+      ],
+      "reviews": {
+        "productId": "opp-012",
+        "overall": 61,
+        "positive": 55,
+        "neutral": 18,
+        "negative": 27,
+        "sampleSize": 630,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 58,
+            "mentions": 120
+          },
+          {
+            "aspect": "price",
+            "sentiment": 70,
+            "mentions": 131
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 70,
+            "mentions": 112
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 57,
+            "mentions": 119
+          },
+          {
+            "aspect": "design",
+            "sentiment": 63,
+            "mentions": 67
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 55,
+            "mentions": 82
+          }
+        ]
+      }
+    },
+    "opp-007": {
+      "detail": {
+        "id": "opp-007",
+        "name": "USB充電式 コンパクトランタン ミニ",
+        "brand": "OEM",
+        "category": "キャンプ用品",
+        "subCategory": "USBランタン",
+        "model": "UL-01",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "Summer",
+        "risk": "Low",
+        "matchType": "OEM_CANDIDATE",
+        "matchConfidence": 68,
+        "score": 48,
+        "japan": {
+          "price": 2980,
+          "competitors": 52,
+          "demandIndex": 66,
+          "reviewCount": 640
+        },
+        "china": {
+          "price": 980,
+          "competitors": 180,
+          "demandIndex": 50,
+          "reviewCount": 220
+        },
+        "priceGapRate": 2.0408163265306123,
+        "economics": {
+          "sellPrice": 2980,
+          "cost": {
+            "purchasePrice": 980,
+            "intlShipping": 800,
+            "domesticShipping": 500,
+            "importTax": 49,
+            "platformFee": 298,
+            "packaging": 150,
+            "other": 60
+          },
+          "totalCost": 2837,
+          "estimatedProfit": 143,
+          "marginRate": 0.04798657718120805,
+          "roi": 0.05040535777229468,
+          "breakEvenSellPrice": 2818,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "priceGap"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-007",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 2932,
+            "demand": 64
+          },
+          {
+            "date": "2026-02",
+            "price": 2989,
+            "demand": 68
+          },
+          {
+            "date": "2026-03",
+            "price": 2956,
+            "demand": 67
+          },
+          {
+            "date": "2026-04",
+            "price": 3065,
+            "demand": 73
+          },
+          {
+            "date": "2026-05",
+            "price": 3075,
+            "demand": 74
+          },
+          {
+            "date": "2026-06",
+            "price": 3195,
+            "demand": 81
+          },
+          {
+            "date": "2026-07",
+            "price": 3254,
+            "demand": 85
+          },
+          {
+            "date": "2026-08",
+            "price": 3150,
+            "demand": 79
+          },
+          {
+            "date": "2026-09",
+            "price": 3085,
+            "demand": 74
+          },
+          {
+            "date": "2026-10",
+            "price": 3112,
+            "demand": 75
+          },
+          {
+            "date": "2026-11",
+            "price": 3043,
+            "demand": 70
+          },
+          {
+            "date": "2026-12",
+            "price": 2980,
+            "demand": 66
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 937,
+            "demand": 44
+          },
+          {
+            "date": "2026-02",
+            "price": 957,
+            "demand": 48
+          },
+          {
+            "date": "2026-03",
+            "price": 976,
+            "demand": 52
+          },
+          {
+            "date": "2026-04",
+            "price": 1020,
+            "demand": 59
+          },
+          {
+            "date": "2026-05",
+            "price": 1015,
+            "demand": 59
+          },
+          {
+            "date": "2026-06",
+            "price": 1025,
+            "demand": 61
+          },
+          {
+            "date": "2026-07",
+            "price": 1074,
+            "demand": 69
+          },
+          {
+            "date": "2026-08",
+            "price": 1049,
+            "demand": 65
+          },
+          {
+            "date": "2026-09",
+            "price": 1034,
+            "demand": 61
+          },
+          {
+            "date": "2026-10",
+            "price": 1010,
+            "demand": 57
+          },
+          {
+            "date": "2026-11",
+            "price": 1000,
+            "demand": 54
+          },
+          {
+            "date": "2026-12",
+            "price": 980,
+            "demand": 50
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-007",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 2942
+            },
+            {
+              "date": "2027-02",
+              "value": 2993
+            },
+            {
+              "date": "2027-03",
+              "value": 3044
+            },
+            {
+              "date": "2027-04",
+              "value": 3095
+            },
+            {
+              "date": "2027-05",
+              "value": 3146
+            },
+            {
+              "date": "2027-06",
+              "value": 3196
+            }
+          ],
+          "slopePerMonth": 2.64,
+          "fit": 89
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 63
+            },
+            {
+              "date": "2027-02",
+              "value": 66
+            },
+            {
+              "date": "2027-03",
+              "value": 70
+            },
+            {
+              "date": "2027-04",
+              "value": 73
+            },
+            {
+              "date": "2027-05",
+              "value": 76
+            },
+            {
+              "date": "2027-06",
+              "value": 80
+            }
+          ],
+          "slopePerMonth": 0.0,
+          "fit": 93
+        }
+      },
+      "oem": {
+        "productId": "opp-007",
+        "score": 92,
+        "verdict": "likely",
+        "supplyStability": 0.7,
+        "signals": [
+          "noBrand",
+          "oemMatchType",
+          "largePriceGap",
+          "massProduction",
+          "weakBrandSignal"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-001",
+          "name": "折りたたみLEDランタン 充電式",
+          "brand": "OEM",
+          "subCategory": "LEDランタン",
+          "similarity": 36,
+          "bestDirection": "CN_TO_JP",
+          "score": 67,
+          "estimatedProfit": 1126
+        },
+        {
+          "id": "opp-010",
+          "name": "ホットサンドメーカー 直火式 IH非対応",
+          "brand": "OEM",
+          "subCategory": "ホットサンドメーカー",
+          "similarity": 32,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 414
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        },
+        {
+          "id": "opp-006",
+          "name": "チタン製シングルマグ 450ml",
+          "brand": "SoraHeat",
+          "subCategory": "ケトル",
+          "similarity": 25,
+          "bestDirection": "JP_TO_CN",
+          "score": 47,
+          "estimatedProfit": 436
+        },
+        {
+          "id": "opp-005",
+          "name": "日本製 高性能ガスバーナー CB缶対応",
+          "brand": "SoraHeat",
+          "subCategory": "バーナー",
+          "similarity": 19,
+          "bestDirection": "JP_TO_CN",
+          "score": 62,
+          "estimatedProfit": 2782
+        }
+      ],
+      "reviews": {
+        "productId": "opp-007",
+        "overall": 67,
+        "positive": 60,
+        "neutral": 17,
+        "negative": 23,
+        "sampleSize": 860,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 58,
+            "mentions": 179
+          },
+          {
+            "aspect": "price",
+            "sentiment": 70,
+            "mentions": 76
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 61,
+            "mentions": 176
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 69,
+            "mentions": 170
+          },
+          {
+            "aspect": "design",
+            "sentiment": 58,
+            "mentions": 112
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 61,
+            "mentions": 148
+          }
+        ]
+      }
+    },
+    "opp-002": {
+      "detail": {
+        "id": "opp-002",
+        "name": "ソロキャンプ用軽量アルミクッカーセット",
+        "brand": "TrailMate",
+        "category": "キャンプ用品",
+        "subCategory": "クッカー",
+        "model": "TM-CK3",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "AllYear",
+        "risk": "Low",
+        "matchType": "MODEL_MATCH",
+        "matchConfidence": 91,
+        "score": 47,
+        "japan": {
+          "price": 6800,
+          "competitors": 34,
+          "demandIndex": 74,
+          "reviewCount": 860
+        },
+        "china": {
+          "price": 2950,
+          "competitors": 95,
+          "demandIndex": 60,
+          "reviewCount": 410
+        },
+        "priceGapRate": 1.305084745762712,
+        "economics": {
+          "sellPrice": 6800,
+          "cost": {
+            "purchasePrice": 2950,
+            "intlShipping": 1600,
+            "domesticShipping": 700,
+            "importTax": 148,
+            "platformFee": 680,
+            "packaging": 250,
+            "other": 136
+          },
+          "totalCost": 6464,
+          "estimatedProfit": 336,
+          "marginRate": 0.04941176470588235,
+          "roi": 0.05198019801980198,
+          "breakEvenSellPrice": 6419,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "priceGap",
+          "lowCompetition",
+          "highDemand",
+          "stableSupply"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-002",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 5880,
+            "demand": 73
+          },
+          {
+            "date": "2026-02",
+            "price": 6104,
+            "demand": 76
+          },
+          {
+            "date": "2026-03",
+            "price": 6201,
+            "demand": 77
+          },
+          {
+            "date": "2026-04",
+            "price": 6211,
+            "demand": 75
+          },
+          {
+            "date": "2026-05",
+            "price": 6218,
+            "demand": 73
+          },
+          {
+            "date": "2026-06",
+            "price": 6338,
+            "demand": 74
+          },
+          {
+            "date": "2026-07",
+            "price": 6425,
+            "demand": 75
+          },
+          {
+            "date": "2026-08",
+            "price": 6409,
+            "demand": 72
+          },
+          {
+            "date": "2026-09",
+            "price": 6438,
+            "demand": 71
+          },
+          {
+            "date": "2026-10",
+            "price": 6621,
+            "demand": 74
+          },
+          {
+            "date": "2026-11",
+            "price": 6792,
+            "demand": 76
+          },
+          {
+            "date": "2026-12",
+            "price": 6800,
+            "demand": 74
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 2611,
+            "demand": 62
+          },
+          {
+            "date": "2026-02",
+            "price": 2640,
+            "demand": 62
+          },
+          {
+            "date": "2026-03",
+            "price": 2697,
+            "demand": 63
+          },
+          {
+            "date": "2026-04",
+            "price": 2710,
+            "demand": 62
+          },
+          {
+            "date": "2026-05",
+            "price": 2709,
+            "demand": 60
+          },
+          {
+            "date": "2026-06",
+            "price": 2726,
+            "demand": 59
+          },
+          {
+            "date": "2026-07",
+            "price": 2801,
+            "demand": 61
+          },
+          {
+            "date": "2026-08",
+            "price": 2776,
+            "demand": 58
+          },
+          {
+            "date": "2026-09",
+            "price": 2796,
+            "demand": 57
+          },
+          {
+            "date": "2026-10",
+            "price": 2846,
+            "demand": 58
+          },
+          {
+            "date": "2026-11",
+            "price": 2921,
+            "demand": 60
+          },
+          {
+            "date": "2026-12",
+            "price": 2950,
+            "demand": 60
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-002",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 6848
+            },
+            {
+              "date": "2027-02",
+              "value": 6922
+            },
+            {
+              "date": "2027-03",
+              "value": 6995
+            },
+            {
+              "date": "2027-04",
+              "value": 7069
+            },
+            {
+              "date": "2027-05",
+              "value": 7142
+            },
+            {
+              "date": "2027-06",
+              "value": 7216
+            }
+          ],
+          "slopePerMonth": 73.59,
+          "fit": 94
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 73
+            },
+            {
+              "date": "2027-02",
+              "value": 73
+            },
+            {
+              "date": "2027-03",
+              "value": 73
+            },
+            {
+              "date": "2027-04",
+              "value": 73
+            },
+            {
+              "date": "2027-05",
+              "value": 73
+            },
+            {
+              "date": "2027-06",
+              "value": 73
+            }
+          ],
+          "slopePerMonth": -0.11,
+          "fit": 5
+        }
+      },
+      "oem": {
+        "productId": "opp-002",
+        "score": 21,
+        "verdict": "unlikely",
+        "supplyStability": 0.9,
+        "signals": [
+          "largePriceGap"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-008",
+          "name": "折りたたみキャンプテーブル アルミ",
+          "brand": "TrailMate",
+          "subCategory": "キャンプテーブル",
+          "similarity": 32,
+          "bestDirection": "CN_TO_JP",
+          "score": 36,
+          "estimatedProfit": -1848
+        },
+        {
+          "id": "opp-003",
+          "name": "ワンタッチ ドームテント 2人用",
+          "brand": "TrailMate",
+          "subCategory": "ワンタッチテント",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -306
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 23,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        },
+        {
+          "id": "opp-011",
+          "name": "ガスランタン アウトドア用 マントル式",
+          "brand": "OutFieldPro",
+          "subCategory": "ガスランタン",
+          "similarity": 22,
+          "bestDirection": "JP_TO_CN",
+          "score": 53,
+          "estimatedProfit": 1944
+        },
+        {
+          "id": "opp-012",
+          "name": "軽量ダウンシュラフ 3シーズン用",
+          "brand": "OutFieldPro",
+          "subCategory": "シュラフ",
+          "similarity": 22,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 1639
+        }
+      ],
+      "reviews": {
+        "productId": "opp-002",
+        "overall": 74,
+        "positive": 67,
+        "neutral": 15,
+        "negative": 18,
+        "sampleSize": 1270,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 76,
+            "mentions": 183
+          },
+          {
+            "aspect": "price",
+            "sentiment": 63,
+            "mentions": 230
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 85,
+            "mentions": 238
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 63,
+            "mentions": 263
+          },
+          {
+            "aspect": "design",
+            "sentiment": 79,
+            "mentions": 161
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 74,
+            "mentions": 195
+          }
+        ]
+      }
+    },
+    "opp-006": {
+      "detail": {
+        "id": "opp-006",
+        "name": "チタン製シングルマグ 450ml",
+        "brand": "SoraHeat",
+        "category": "キャンプ用品",
+        "subCategory": "ケトル",
+        "model": "SH-TM450",
+        "imageUrl": null,
+        "bestDirection": "JP_TO_CN",
+        "seasonality": "AllYear",
+        "risk": "Low",
+        "matchType": "EXACT",
+        "matchConfidence": 94,
+        "score": 47,
+        "japan": {
+          "price": 3400,
+          "competitors": 26,
+          "demandIndex": 60,
+          "reviewCount": 980
+        },
+        "china": {
+          "price": 6200,
+          "competitors": 38,
+          "demandIndex": 76,
+          "reviewCount": 180
+        },
+        "priceGapRate": 0.8235294117647058,
+        "economics": {
+          "sellPrice": 6200,
+          "cost": {
+            "purchasePrice": 3400,
+            "intlShipping": 800,
+            "domesticShipping": 500,
+            "importTax": 170,
+            "platformFee": 620,
+            "packaging": 150,
+            "other": 124
+          },
+          "totalCost": 5764,
+          "estimatedProfit": 436,
+          "marginRate": 0.0703225806451613,
+          "roi": 0.07564191533657183,
+          "breakEvenSellPrice": 5705,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "lowCompetition",
+          "highDemand",
+          "stableSupply"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-006",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 3711,
+            "demand": 60
+          },
+          {
+            "date": "2026-02",
+            "price": 3745,
+            "demand": 63
+          },
+          {
+            "date": "2026-03",
+            "price": 3600,
+            "demand": 58
+          },
+          {
+            "date": "2026-04",
+            "price": 3638,
+            "demand": 61
+          },
+          {
+            "date": "2026-05",
+            "price": 3597,
+            "demand": 60
+          },
+          {
+            "date": "2026-06",
+            "price": 3629,
+            "demand": 63
+          },
+          {
+            "date": "2026-07",
+            "price": 3601,
+            "demand": 63
+          },
+          {
+            "date": "2026-08",
+            "price": 3449,
+            "demand": 57
+          },
+          {
+            "date": "2026-09",
+            "price": 3481,
+            "demand": 60
+          },
+          {
+            "date": "2026-10",
+            "price": 3441,
+            "demand": 59
+          },
+          {
+            "date": "2026-11",
+            "price": 3471,
+            "demand": 62
+          },
+          {
+            "date": "2026-12",
+            "price": 3400,
+            "demand": 60
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 6706,
+            "demand": 75
+          },
+          {
+            "date": "2026-02",
+            "price": 6670,
+            "demand": 75
+          },
+          {
+            "date": "2026-03",
+            "price": 6763,
+            "demand": 78
+          },
+          {
+            "date": "2026-04",
+            "price": 6532,
+            "demand": 74
+          },
+          {
+            "date": "2026-05",
+            "price": 6587,
+            "demand": 77
+          },
+          {
+            "date": "2026-06",
+            "price": 6580,
+            "demand": 78
+          },
+          {
+            "date": "2026-07",
+            "price": 6474,
+            "demand": 76
+          },
+          {
+            "date": "2026-08",
+            "price": 6527,
+            "demand": 79
+          },
+          {
+            "date": "2026-09",
+            "price": 6290,
+            "demand": 74
+          },
+          {
+            "date": "2026-10",
+            "price": 6275,
+            "demand": 75
+          },
+          {
+            "date": "2026-11",
+            "price": 6147,
+            "demand": 73
+          },
+          {
+            "date": "2026-12",
+            "price": 6200,
+            "demand": 76
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-006",
+        "market": "CN",
+        "bestDirection": "JP_TO_CN",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 6134
+            },
+            {
+              "date": "2027-02",
+              "value": 6081
+            },
+            {
+              "date": "2027-03",
+              "value": 6028
+            },
+            {
+              "date": "2027-04",
+              "value": 5975
+            },
+            {
+              "date": "2027-05",
+              "value": 5922
+            },
+            {
+              "date": "2027-06",
+              "value": 5869
+            }
+          ],
+          "slopePerMonth": -53.09,
+          "fit": 87
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 75
+            },
+            {
+              "date": "2027-02",
+              "value": 75
+            },
+            {
+              "date": "2027-03",
+              "value": 75
+            },
+            {
+              "date": "2027-04",
+              "value": 75
+            },
+            {
+              "date": "2027-05",
+              "value": 75
+            },
+            {
+              "date": "2027-06",
+              "value": 75
+            }
+          ],
+          "slopePerMonth": -0.08,
+          "fit": 3
+        }
+      },
+      "oem": {
+        "productId": "opp-006",
+        "score": 12,
+        "verdict": "unlikely",
+        "supplyStability": 1.0,
+        "signals": []
+      },
+      "similar": [
+        {
+          "id": "opp-005",
+          "name": "日本製 高性能ガスバーナー CB缶対応",
+          "brand": "SoraHeat",
+          "subCategory": "バーナー",
+          "similarity": 30,
+          "bestDirection": "JP_TO_CN",
+          "score": 62,
+          "estimatedProfit": 2782
+        },
+        {
+          "id": "opp-007",
+          "name": "USB充電式 コンパクトランタン ミニ",
+          "brand": "OEM",
+          "subCategory": "USBランタン",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 48,
+          "estimatedProfit": 143
+        },
+        {
+          "id": "opp-010",
+          "name": "ホットサンドメーカー 直火式 IH非対応",
+          "brand": "OEM",
+          "subCategory": "ホットサンドメーカー",
+          "similarity": 24,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 414
+        },
+        {
+          "id": "opp-001",
+          "name": "折りたたみLEDランタン 充電式",
+          "brand": "OEM",
+          "subCategory": "LEDランタン",
+          "similarity": 23,
+          "bestDirection": "CN_TO_JP",
+          "score": 67,
+          "estimatedProfit": 1126
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 16,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        }
+      ],
+      "reviews": {
+        "productId": "opp-006",
+        "overall": 68,
+        "positive": 61,
+        "neutral": 17,
+        "negative": 22,
+        "sampleSize": 1160,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 78,
+            "mentions": 122
+          },
+          {
+            "aspect": "price",
+            "sentiment": 61,
+            "mentions": 259
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 68,
+            "mentions": 233
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 75,
+            "mentions": 139
+          },
+          {
+            "aspect": "design",
+            "sentiment": 67,
+            "mentions": 117
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 75,
+            "mentions": 289
+          }
+        ]
+      }
+    },
+    "opp-009": {
+      "detail": {
+        "id": "opp-009",
+        "name": "ファミリーテント 大型 5人用",
+        "brand": "OutFieldPro",
+        "category": "キャンプ用品",
+        "subCategory": "ファミリーテント",
+        "model": "OFP-FT5",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "Summer",
+        "risk": "High",
+        "matchType": "SIMILAR",
+        "matchConfidence": 61,
+        "score": 41,
+        "japan": {
+          "price": 24800,
+          "competitors": 58,
+          "demandIndex": 70,
+          "reviewCount": 320
+        },
+        "china": {
+          "price": 15200,
+          "competitors": 90,
+          "demandIndex": 56,
+          "reviewCount": 140
+        },
+        "priceGapRate": 0.631578947368421,
+        "economics": {
+          "sellPrice": 24800,
+          "cost": {
+            "purchasePrice": 15200,
+            "intlShipping": 3200,
+            "domesticShipping": 1200,
+            "importTax": 760,
+            "platformFee": 2480,
+            "packaging": 450,
+            "other": 496
+          },
+          "totalCost": 23786,
+          "estimatedProfit": 1014,
+          "marginRate": 0.04088709677419355,
+          "roi": 0.04263011855713445,
+          "breakEvenSellPrice": 23648,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "highDemand",
+          "highRisk"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-009",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 23047,
+            "demand": 65
+          },
+          {
+            "date": "2026-02",
+            "price": 23504,
+            "demand": 68
+          },
+          {
+            "date": "2026-03",
+            "price": 24525,
+            "demand": 74
+          },
+          {
+            "date": "2026-04",
+            "price": 25029,
+            "demand": 78
+          },
+          {
+            "date": "2026-05",
+            "price": 25778,
+            "demand": 82
+          },
+          {
+            "date": "2026-06",
+            "price": 25979,
+            "demand": 84
+          },
+          {
+            "date": "2026-07",
+            "price": 25950,
+            "demand": 84
+          },
+          {
+            "date": "2026-08",
+            "price": 26263,
+            "demand": 84
+          },
+          {
+            "date": "2026-09",
+            "price": 25795,
+            "demand": 80
+          },
+          {
+            "date": "2026-10",
+            "price": 25112,
+            "demand": 75
+          },
+          {
+            "date": "2026-11",
+            "price": 25499,
+            "demand": 76
+          },
+          {
+            "date": "2026-12",
+            "price": 24800,
+            "demand": 70
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 14191,
+            "demand": 51
+          },
+          {
+            "date": "2026-02",
+            "price": 14395,
+            "demand": 54
+          },
+          {
+            "date": "2026-03",
+            "price": 15075,
+            "demand": 61
+          },
+          {
+            "date": "2026-04",
+            "price": 14984,
+            "demand": 60
+          },
+          {
+            "date": "2026-05",
+            "price": 15435,
+            "demand": 65
+          },
+          {
+            "date": "2026-06",
+            "price": 15623,
+            "demand": 67
+          },
+          {
+            "date": "2026-07",
+            "price": 15892,
+            "demand": 70
+          },
+          {
+            "date": "2026-08",
+            "price": 16211,
+            "demand": 72
+          },
+          {
+            "date": "2026-09",
+            "price": 15534,
+            "demand": 64
+          },
+          {
+            "date": "2026-10",
+            "price": 15775,
+            "demand": 64
+          },
+          {
+            "date": "2026-11",
+            "price": 15120,
+            "demand": 57
+          },
+          {
+            "date": "2026-12",
+            "price": 15200,
+            "demand": 56
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-009",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 24542
+            },
+            {
+              "date": "2027-02",
+              "value": 25076
+            },
+            {
+              "date": "2027-03",
+              "value": 25611
+            },
+            {
+              "date": "2027-04",
+              "value": 26146
+            },
+            {
+              "date": "2027-05",
+              "value": 26681
+            },
+            {
+              "date": "2027-06",
+              "value": 27216
+            }
+          ],
+          "slopePerMonth": 109.4,
+          "fit": 92
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 67
+            },
+            {
+              "date": "2027-02",
+              "value": 71
+            },
+            {
+              "date": "2027-03",
+              "value": 74
+            },
+            {
+              "date": "2027-04",
+              "value": 78
+            },
+            {
+              "date": "2027-05",
+              "value": 81
+            },
+            {
+              "date": "2027-06",
+              "value": 85
+            }
+          ],
+          "slopePerMonth": 0.1,
+          "fit": 94
+        }
+      },
+      "oem": {
+        "productId": "opp-009",
+        "score": 32,
+        "verdict": "unlikely",
+        "supplyStability": 0.6,
+        "signals": [
+          "oemMatchType",
+          "weakBrandSignal"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-011",
+          "name": "ガスランタン アウトドア用 マントル式",
+          "brand": "OutFieldPro",
+          "subCategory": "ガスランタン",
+          "similarity": 25,
+          "bestDirection": "JP_TO_CN",
+          "score": 53,
+          "estimatedProfit": 1944
+        },
+        {
+          "id": "opp-012",
+          "name": "軽量ダウンシュラフ 3シーズン用",
+          "brand": "OutFieldPro",
+          "subCategory": "シュラフ",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 1639
+        },
+        {
+          "id": "opp-003",
+          "name": "ワンタッチ ドームテント 2人用",
+          "brand": "TrailMate",
+          "subCategory": "ワンタッチテント",
+          "similarity": 24,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -306
+        },
+        {
+          "id": "opp-008",
+          "name": "折りたたみキャンプテーブル アルミ",
+          "brand": "TrailMate",
+          "subCategory": "キャンプテーブル",
+          "similarity": 19,
+          "bestDirection": "CN_TO_JP",
+          "score": 36,
+          "estimatedProfit": -1848
+        },
+        {
+          "id": "opp-005",
+          "name": "日本製 高性能ガスバーナー CB缶対応",
+          "brand": "SoraHeat",
+          "subCategory": "バーナー",
+          "similarity": 13,
+          "bestDirection": "JP_TO_CN",
+          "score": 62,
+          "estimatedProfit": 2782
+        }
+      ],
+      "reviews": {
+        "productId": "opp-009",
+        "overall": 42,
+        "positive": 38,
+        "neutral": 21,
+        "negative": 41,
+        "sampleSize": 460,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 54,
+            "mentions": 56
+          },
+          {
+            "aspect": "price",
+            "sentiment": 52,
+            "mentions": 70
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 45,
+            "mentions": 72
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 42,
+            "mentions": 69
+          },
+          {
+            "aspect": "design",
+            "sentiment": 44,
+            "mentions": 108
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 35,
+            "mentions": 84
+          }
+        ]
+      }
+    },
+    "opp-003": {
+      "detail": {
+        "id": "opp-003",
+        "name": "ワンタッチ ドームテント 2人用",
+        "brand": "TrailMate",
+        "category": "キャンプ用品",
+        "subCategory": "ワンタッチテント",
+        "model": "TM-DT2",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "Summer",
+        "risk": "Medium",
+        "matchType": "BRAND_MATCH",
+        "matchConfidence": 78,
+        "score": 40,
+        "japan": {
+          "price": 12800,
+          "competitors": 46,
+          "demandIndex": 78,
+          "reviewCount": 540
+        },
+        "china": {
+          "price": 6400,
+          "competitors": 120,
+          "demandIndex": 58,
+          "reviewCount": 260
+        },
+        "priceGapRate": 1.0,
+        "economics": {
+          "sellPrice": 12800,
+          "cost": {
+            "purchasePrice": 6400,
+            "intlShipping": 3200,
+            "domesticShipping": 1200,
+            "importTax": 320,
+            "platformFee": 1280,
+            "packaging": 450,
+            "other": 256
+          },
+          "totalCost": 13106,
+          "estimatedProfit": -306,
+          "marginRate": -0.02390625,
+          "roi": -0.023348084846635128,
+          "breakEvenSellPrice": 13148,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "priceGap",
+          "highDemand"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-003",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 13773,
+            "demand": 75
+          },
+          {
+            "date": "2026-02",
+            "price": 13914,
+            "demand": 79
+          },
+          {
+            "date": "2026-03",
+            "price": 14003,
+            "demand": 82
+          },
+          {
+            "date": "2026-04",
+            "price": 14077,
+            "demand": 85
+          },
+          {
+            "date": "2026-05",
+            "price": 14335,
+            "demand": 90
+          },
+          {
+            "date": "2026-06",
+            "price": 14093,
+            "demand": 89
+          },
+          {
+            "date": "2026-07",
+            "price": 14343,
+            "demand": 94
+          },
+          {
+            "date": "2026-08",
+            "price": 13981,
+            "demand": 90
+          },
+          {
+            "date": "2026-09",
+            "price": 13565,
+            "demand": 86
+          },
+          {
+            "date": "2026-10",
+            "price": 13686,
+            "demand": 88
+          },
+          {
+            "date": "2026-11",
+            "price": 13271,
+            "demand": 83
+          },
+          {
+            "date": "2026-12",
+            "price": 12800,
+            "demand": 78
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 6774,
+            "demand": 53
+          },
+          {
+            "date": "2026-02",
+            "price": 6979,
+            "demand": 59
+          },
+          {
+            "date": "2026-03",
+            "price": 7046,
+            "demand": 63
+          },
+          {
+            "date": "2026-04",
+            "price": 7126,
+            "demand": 67
+          },
+          {
+            "date": "2026-05",
+            "price": 7146,
+            "demand": 70
+          },
+          {
+            "date": "2026-06",
+            "price": 7066,
+            "demand": 70
+          },
+          {
+            "date": "2026-07",
+            "price": 7211,
+            "demand": 75
+          },
+          {
+            "date": "2026-08",
+            "price": 6948,
+            "demand": 69
+          },
+          {
+            "date": "2026-09",
+            "price": 6872,
+            "demand": 68
+          },
+          {
+            "date": "2026-10",
+            "price": 6633,
+            "demand": 63
+          },
+          {
+            "date": "2026-11",
+            "price": 6528,
+            "demand": 61
+          },
+          {
+            "date": "2026-12",
+            "price": 6400,
+            "demand": 58
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-003",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 12630
+            },
+            {
+              "date": "2027-02",
+              "value": 12710
+            },
+            {
+              "date": "2027-03",
+              "value": 12790
+            },
+            {
+              "date": "2027-04",
+              "value": 12871
+            },
+            {
+              "date": "2027-05",
+              "value": 12951
+            },
+            {
+              "date": "2027-06",
+              "value": 13032
+            }
+          ],
+          "slopePerMonth": -99.91,
+          "fit": 93
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 77
+            },
+            {
+              "date": "2027-02",
+              "value": 79
+            },
+            {
+              "date": "2027-03",
+              "value": 82
+            },
+            {
+              "date": "2027-04",
+              "value": 85
+            },
+            {
+              "date": "2027-05",
+              "value": 88
+            },
+            {
+              "date": "2027-06",
+              "value": 91
+            }
+          ],
+          "slopePerMonth": 0.06,
+          "fit": 93
+        }
+      },
+      "oem": {
+        "productId": "opp-003",
+        "score": 21,
+        "verdict": "unlikely",
+        "supplyStability": 0.8,
+        "signals": [
+          "largePriceGap",
+          "massProduction",
+          "weakBrandSignal"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-008",
+          "name": "折りたたみキャンプテーブル アルミ",
+          "brand": "TrailMate",
+          "subCategory": "キャンプテーブル",
+          "similarity": 32,
+          "bestDirection": "CN_TO_JP",
+          "score": 36,
+          "estimatedProfit": -1848
+        },
+        {
+          "id": "opp-002",
+          "name": "ソロキャンプ用軽量アルミクッカーセット",
+          "brand": "TrailMate",
+          "subCategory": "クッカー",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 47,
+          "estimatedProfit": 336
+        },
+        {
+          "id": "opp-009",
+          "name": "ファミリーテント 大型 5人用",
+          "brand": "OutFieldPro",
+          "subCategory": "ファミリーテント",
+          "similarity": 24,
+          "bestDirection": "CN_TO_JP",
+          "score": 41,
+          "estimatedProfit": 1014
+        },
+        {
+          "id": "opp-011",
+          "name": "ガスランタン アウトドア用 マントル式",
+          "brand": "OutFieldPro",
+          "subCategory": "ガスランタン",
+          "similarity": 20,
+          "bestDirection": "JP_TO_CN",
+          "score": 53,
+          "estimatedProfit": 1944
+        },
+        {
+          "id": "opp-012",
+          "name": "軽量ダウンシュラフ 3シーズン用",
+          "brand": "OutFieldPro",
+          "subCategory": "シュラフ",
+          "similarity": 19,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 1639
+        }
+      ],
+      "reviews": {
+        "productId": "opp-003",
+        "overall": 57,
+        "positive": 51,
+        "neutral": 19,
+        "negative": 30,
+        "sampleSize": 800,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 57,
+            "mentions": 158
+          },
+          {
+            "aspect": "price",
+            "sentiment": 50,
+            "mentions": 163
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 58,
+            "mentions": 90
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 49,
+            "mentions": 157
+          },
+          {
+            "aspect": "design",
+            "sentiment": 59,
+            "mentions": 71
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 55,
+            "mentions": 160
+          }
+        ]
+      }
+    },
+    "opp-004": {
+      "detail": {
+        "id": "opp-004",
+        "name": "折りたたみローチェア アウトドア",
+        "brand": "OEM",
+        "category": "キャンプ用品",
+        "subCategory": "ローチェア",
+        "model": "LC-08",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "AllYear",
+        "risk": "Low",
+        "matchType": "SIMILAR",
+        "matchConfidence": 72,
+        "score": 40,
+        "japan": {
+          "price": 5480,
+          "competitors": 38,
+          "demandIndex": 68,
+          "reviewCount": 720
+        },
+        "china": {
+          "price": 2380,
+          "competitors": 160,
+          "demandIndex": 52,
+          "reviewCount": 300
+        },
+        "priceGapRate": 1.3025210084033614,
+        "economics": {
+          "sellPrice": 5480,
+          "cost": {
+            "purchasePrice": 2380,
+            "intlShipping": 1600,
+            "domesticShipping": 700,
+            "importTax": 119,
+            "platformFee": 548,
+            "packaging": 250,
+            "other": 110
+          },
+          "totalCost": 5707,
+          "estimatedProfit": -227,
+          "marginRate": -0.04142335766423358,
+          "roi": -0.03977571403539513,
+          "breakEvenSellPrice": 5738,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "priceGap",
+          "lowCompetition"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-004",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 5700,
+            "demand": 67
+          },
+          {
+            "date": "2026-02",
+            "price": 5622,
+            "demand": 66
+          },
+          {
+            "date": "2026-03",
+            "price": 5682,
+            "demand": 68
+          },
+          {
+            "date": "2026-04",
+            "price": 5646,
+            "demand": 68
+          },
+          {
+            "date": "2026-05",
+            "price": 5651,
+            "demand": 68
+          },
+          {
+            "date": "2026-06",
+            "price": 5517,
+            "demand": 65
+          },
+          {
+            "date": "2026-07",
+            "price": 5631,
+            "demand": 69
+          },
+          {
+            "date": "2026-08",
+            "price": 5586,
+            "demand": 68
+          },
+          {
+            "date": "2026-09",
+            "price": 5471,
+            "demand": 66
+          },
+          {
+            "date": "2026-10",
+            "price": 5459,
+            "demand": 66
+          },
+          {
+            "date": "2026-11",
+            "price": 5597,
+            "demand": 71
+          },
+          {
+            "date": "2026-12",
+            "price": 5480,
+            "demand": 68
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 2460,
+            "demand": 50
+          },
+          {
+            "date": "2026-02",
+            "price": 2515,
+            "demand": 54
+          },
+          {
+            "date": "2026-03",
+            "price": 2424,
+            "demand": 49
+          },
+          {
+            "date": "2026-04",
+            "price": 2440,
+            "demand": 51
+          },
+          {
+            "date": "2026-05",
+            "price": 2408,
+            "demand": 49
+          },
+          {
+            "date": "2026-06",
+            "price": 2399,
+            "demand": 49
+          },
+          {
+            "date": "2026-07",
+            "price": 2432,
+            "demand": 52
+          },
+          {
+            "date": "2026-08",
+            "price": 2395,
+            "demand": 50
+          },
+          {
+            "date": "2026-09",
+            "price": 2395,
+            "demand": 51
+          },
+          {
+            "date": "2026-10",
+            "price": 2440,
+            "demand": 55
+          },
+          {
+            "date": "2026-11",
+            "price": 2374,
+            "demand": 51
+          },
+          {
+            "date": "2026-12",
+            "price": 2380,
+            "demand": 52
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-004",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 5470
+            },
+            {
+              "date": "2027-02",
+              "value": 5451
+            },
+            {
+              "date": "2027-03",
+              "value": 5433
+            },
+            {
+              "date": "2027-04",
+              "value": 5415
+            },
+            {
+              "date": "2027-05",
+              "value": 5397
+            },
+            {
+              "date": "2027-06",
+              "value": 5379
+            }
+          ],
+          "slopePerMonth": -18.05,
+          "fit": 59
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 68
+            },
+            {
+              "date": "2027-02",
+              "value": 68
+            },
+            {
+              "date": "2027-03",
+              "value": 69
+            },
+            {
+              "date": "2027-04",
+              "value": 69
+            },
+            {
+              "date": "2027-05",
+              "value": 69
+            },
+            {
+              "date": "2027-06",
+              "value": 69
+            }
+          ],
+          "slopePerMonth": 0.13,
+          "fit": 8
+        }
+      },
+      "oem": {
+        "productId": "opp-004",
+        "score": 73,
+        "verdict": "likely",
+        "supplyStability": 0.6,
+        "signals": [
+          "noBrand",
+          "oemMatchType",
+          "largePriceGap",
+          "massProduction",
+          "weakBrandSignal"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-001",
+          "name": "折りたたみLEDランタン 充電式",
+          "brand": "OEM",
+          "subCategory": "LEDランタン",
+          "similarity": 33,
+          "bestDirection": "CN_TO_JP",
+          "score": 67,
+          "estimatedProfit": 1126
+        },
+        {
+          "id": "opp-010",
+          "name": "ホットサンドメーカー 直火式 IH非対応",
+          "brand": "OEM",
+          "subCategory": "ホットサンドメーカー",
+          "similarity": 27,
+          "bestDirection": "CN_TO_JP",
+          "score": 53,
+          "estimatedProfit": 414
+        },
+        {
+          "id": "opp-007",
+          "name": "USB充電式 コンパクトランタン ミニ",
+          "brand": "OEM",
+          "subCategory": "USBランタン",
+          "similarity": 25,
+          "bestDirection": "CN_TO_JP",
+          "score": 48,
+          "estimatedProfit": 143
+        },
+        {
+          "id": "opp-011",
+          "name": "ガスランタン アウトドア用 マントル式",
+          "brand": "OutFieldPro",
+          "subCategory": "ガスランタン",
+          "similarity": 24,
+          "bestDirection": "JP_TO_CN",
+          "score": 53,
+          "estimatedProfit": 1944
+        },
+        {
+          "id": "opp-002",
+          "name": "ソロキャンプ用軽量アルミクッカーセット",
+          "brand": "TrailMate",
+          "subCategory": "クッカー",
+          "similarity": 23,
+          "bestDirection": "CN_TO_JP",
+          "score": 47,
+          "estimatedProfit": 336
+        }
+      ],
+      "reviews": {
+        "productId": "opp-004",
+        "overall": 73,
+        "positive": 66,
+        "neutral": 15,
+        "negative": 19,
+        "sampleSize": 1020,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 68,
+            "mentions": 152
+          },
+          {
+            "aspect": "price",
+            "sentiment": 64,
+            "mentions": 120
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 71,
+            "mentions": 237
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 82,
+            "mentions": 204
+          },
+          {
+            "aspect": "design",
+            "sentiment": 74,
+            "mentions": 210
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 76,
+            "mentions": 97
+          }
+        ]
+      }
+    },
+    "opp-008": {
+      "detail": {
+        "id": "opp-008",
+        "name": "折りたたみキャンプテーブル アルミ",
+        "brand": "TrailMate",
+        "category": "キャンプ用品",
+        "subCategory": "キャンプテーブル",
+        "model": "TM-TB60",
+        "imageUrl": null,
+        "bestDirection": "CN_TO_JP",
+        "seasonality": "AllYear",
+        "risk": "Medium",
+        "matchType": "MODEL_MATCH",
+        "matchConfidence": 83,
+        "score": 36,
+        "japan": {
+          "price": 8900,
+          "competitors": 44,
+          "demandIndex": 62,
+          "reviewCount": 480
+        },
+        "china": {
+          "price": 4600,
+          "competitors": 110,
+          "demandIndex": 54,
+          "reviewCount": 190
+        },
+        "priceGapRate": 0.9347826086956522,
+        "economics": {
+          "sellPrice": 8900,
+          "cost": {
+            "purchasePrice": 4600,
+            "intlShipping": 3200,
+            "domesticShipping": 1200,
+            "importTax": 230,
+            "platformFee": 890,
+            "packaging": 450,
+            "other": 178
+          },
+          "totalCost": 10748,
+          "estimatedProfit": -1848,
+          "marginRate": -0.20764044943820226,
+          "roi": -0.17193896538890957,
+          "breakEvenSellPrice": 11000,
+          "importTaxRate": 0.05,
+          "platformFeeRate": 0.1,
+          "otherRate": 0.02
+        },
+        "reasons": [
+          "stableSupply"
+        ],
+        "isDemo": true,
+        "source": "mock-catalog",
+        "retrievedAt": "2026-12-24T00:00:00Z"
+      },
+      "history": {
+        "productId": "opp-008",
+        "synthetic": true,
+        "japan": [
+          {
+            "date": "2026-01",
+            "price": 9985,
+            "demand": 64
+          },
+          {
+            "date": "2026-02",
+            "price": 9833,
+            "demand": 63
+          },
+          {
+            "date": "2026-03",
+            "price": 9640,
+            "demand": 61
+          },
+          {
+            "date": "2026-04",
+            "price": 9736,
+            "demand": 65
+          },
+          {
+            "date": "2026-05",
+            "price": 9350,
+            "demand": 59
+          },
+          {
+            "date": "2026-06",
+            "price": 9427,
+            "demand": 62
+          },
+          {
+            "date": "2026-07",
+            "price": 9410,
+            "demand": 63
+          },
+          {
+            "date": "2026-08",
+            "price": 9320,
+            "demand": 63
+          },
+          {
+            "date": "2026-09",
+            "price": 9297,
+            "demand": 64
+          },
+          {
+            "date": "2026-10",
+            "price": 9067,
+            "demand": 62
+          },
+          {
+            "date": "2026-11",
+            "price": 9006,
+            "demand": 62
+          },
+          {
+            "date": "2026-12",
+            "price": 8900,
+            "demand": 62
+          }
+        ],
+        "china": [
+          {
+            "date": "2026-01",
+            "price": 5154,
+            "demand": 56
+          },
+          {
+            "date": "2026-02",
+            "price": 5116,
+            "demand": 56
+          },
+          {
+            "date": "2026-03",
+            "price": 4948,
+            "demand": 52
+          },
+          {
+            "date": "2026-04",
+            "price": 5000,
+            "demand": 55
+          },
+          {
+            "date": "2026-05",
+            "price": 4979,
+            "demand": 56
+          },
+          {
+            "date": "2026-06",
+            "price": 4774,
+            "demand": 51
+          },
+          {
+            "date": "2026-07",
+            "price": 4781,
+            "demand": 53
+          },
+          {
+            "date": "2026-08",
+            "price": 4791,
+            "demand": 54
+          },
+          {
+            "date": "2026-09",
+            "price": 4698,
+            "demand": 53
+          },
+          {
+            "date": "2026-10",
+            "price": 4686,
+            "demand": 54
+          },
+          {
+            "date": "2026-11",
+            "price": 4643,
+            "demand": 54
+          },
+          {
+            "date": "2026-12",
+            "price": 4600,
+            "demand": 54
+          }
+        ]
+      },
+      "forecast": {
+        "productId": "opp-008",
+        "market": "JP",
+        "bestDirection": "CN_TO_JP",
+        "synthetic": true,
+        "requiredMonths": 8,
+        "availableMonths": 12,
+        "priceForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 8830
+            },
+            {
+              "date": "2027-02",
+              "value": 8741
+            },
+            {
+              "date": "2027-03",
+              "value": 8651
+            },
+            {
+              "date": "2027-04",
+              "value": 8561
+            },
+            {
+              "date": "2027-05",
+              "value": 8471
+            },
+            {
+              "date": "2027-06",
+              "value": 8381
+            }
+          ],
+          "slopePerMonth": -89.83,
+          "fit": 93
+        },
+        "demandForecast": {
+          "points": [
+            {
+              "date": "2027-01",
+              "value": 62
+            },
+            {
+              "date": "2027-02",
+              "value": 62
+            },
+            {
+              "date": "2027-03",
+              "value": 62
+            },
+            {
+              "date": "2027-04",
+              "value": 62
+            },
+            {
+              "date": "2027-05",
+              "value": 62
+            },
+            {
+              "date": "2027-06",
+              "value": 62
+            }
+          ],
+          "slopePerMonth": -0.06,
+          "fit": 2
+        }
+      },
+      "oem": {
+        "productId": "opp-008",
+        "score": 19,
+        "verdict": "unlikely",
+        "supplyStability": 0.9,
+        "signals": [
+          "massProduction"
+        ]
+      },
+      "similar": [
+        {
+          "id": "opp-002",
+          "name": "ソロキャンプ用軽量アルミクッカーセット",
+          "brand": "TrailMate",
+          "subCategory": "クッカー",
+          "similarity": 32,
+          "bestDirection": "CN_TO_JP",
+          "score": 47,
+          "estimatedProfit": 336
+        },
+        {
+          "id": "opp-003",
+          "name": "ワンタッチ ドームテント 2人用",
+          "brand": "TrailMate",
+          "subCategory": "ワンタッチテント",
+          "similarity": 32,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -306
+        },
+        {
+          "id": "opp-004",
+          "name": "折りたたみローチェア アウトドア",
+          "brand": "OEM",
+          "subCategory": "ローチェア",
+          "similarity": 20,
+          "bestDirection": "CN_TO_JP",
+          "score": 40,
+          "estimatedProfit": -227
+        },
+        {
+          "id": "opp-001",
+          "name": "折りたたみLEDランタン 充電式",
+          "brand": "OEM",
+          "subCategory": "LEDランタン",
+          "similarity": 20,
+          "bestDirection": "CN_TO_JP",
+          "score": 67,
+          "estimatedProfit": 1126
+        },
+        {
+          "id": "opp-011",
+          "name": "ガスランタン アウトドア用 マントル式",
+          "brand": "OutFieldPro",
+          "subCategory": "ガスランタン",
+          "similarity": 19,
+          "bestDirection": "JP_TO_CN",
+          "score": 53,
+          "estimatedProfit": 1944
+        }
+      ],
+      "reviews": {
+        "productId": "opp-008",
+        "overall": 61,
+        "positive": 55,
+        "neutral": 18,
+        "negative": 27,
+        "sampleSize": 670,
+        "aspects": [
+          {
+            "aspect": "quality",
+            "sentiment": 70,
+            "mentions": 93
+          },
+          {
+            "aspect": "price",
+            "sentiment": 63,
+            "mentions": 69
+          },
+          {
+            "aspect": "delivery",
+            "sentiment": 61,
+            "mentions": 157
+          },
+          {
+            "aspect": "durability",
+            "sentiment": 63,
+            "mentions": 147
+          },
+          {
+            "aspect": "design",
+            "sentiment": 69,
+            "mentions": 137
+          },
+          {
+            "aspect": "usability",
+            "sentiment": 49,
+            "mentions": 67
+          }
+        ]
+      }
+    }
+  },
+  "dashboard": {
+    "kpis": {
+      "totalProducts": 12,
+      "promising": 2,
+      "jpToCn": 1,
+      "cnToJp": 1,
+      "seasonal": 7,
+      "avgMargin": 0.21685817898459508
+    },
+    "topOpportunities": [
+      {
+        "id": "opp-001",
+        "name": "折りたたみLEDランタン 充電式",
+        "subCategory": "LEDランタン",
+        "bestDirection": "CN_TO_JP",
+        "score": 67,
+        "estimatedProfit": 1126,
+        "marginRate": 0.22610441767068273,
+        "topReason": "priceGap"
+      },
+      {
+        "id": "opp-005",
+        "name": "日本製 高性能ガスバーナー CB缶対応",
+        "subCategory": "バーナー",
+        "bestDirection": "JP_TO_CN",
+        "score": 62,
+        "estimatedProfit": 2782,
+        "marginRate": 0.20761194029850746,
+        "topReason": "lowCompetition"
+      },
+      {
+        "id": "opp-010",
+        "name": "ホットサンドメーカー 直火式 IH非対応",
+        "subCategory": "ホットサンドメーカー",
+        "bestDirection": "CN_TO_JP",
+        "score": 53,
+        "estimatedProfit": 414,
+        "marginRate": 0.10402010050251256,
+        "topReason": "priceGap"
+      },
+      {
+        "id": "opp-011",
+        "name": "ガスランタン アウトドア用 マントル式",
+        "subCategory": "ガスランタン",
+        "bestDirection": "JP_TO_CN",
+        "score": 53,
+        "estimatedProfit": 1944,
+        "marginRate": 0.11571428571428571,
+        "topReason": "lowCompetition"
+      },
+      {
+        "id": "opp-012",
+        "name": "軽量ダウンシュラフ 3シーズン用",
+        "subCategory": "シュラフ",
+        "bestDirection": "CN_TO_JP",
+        "score": 53,
+        "estimatedProfit": 1639,
+        "marginRate": 0.13889830508474577,
+        "topReason": "priceGap"
+      }
+    ],
+    "topPriceGap": [
+      {
+        "id": "opp-007",
+        "name": "USB充電式 コンパクトランタン ミニ",
+        "direction": "CN_TO_JP",
+        "value": 2.0408163265306123
+      },
+      {
+        "id": "opp-001",
+        "name": "折りたたみLEDランタン 充電式",
+        "direction": "CN_TO_JP",
+        "value": 1.8953488372093024
+      },
+      {
+        "id": "opp-010",
+        "name": "ホットサンドメーカー 直火式 IH非対応",
+        "direction": "CN_TO_JP",
+        "value": 1.5512820512820513
+      },
+      {
+        "id": "opp-002",
+        "name": "ソロキャンプ用軽量アルミクッカーセット",
+        "direction": "CN_TO_JP",
+        "value": 1.305084745762712
+      },
+      {
+        "id": "opp-004",
+        "name": "折りたたみローチェア アウトドア",
+        "direction": "CN_TO_JP",
+        "value": 1.3025210084033614
+      }
+    ],
+    "topMargin": [
+      {
+        "id": "opp-001",
+        "name": "折りたたみLEDランタン 充電式",
+        "direction": "CN_TO_JP",
+        "value": 0.22610441767068273
+      },
+      {
+        "id": "opp-005",
+        "name": "日本製 高性能ガスバーナー CB缶対応",
+        "direction": "JP_TO_CN",
+        "value": 0.20761194029850746
+      },
+      {
+        "id": "opp-012",
+        "name": "軽量ダウンシュラフ 3シーズン用",
+        "direction": "CN_TO_JP",
+        "value": 0.13889830508474577
+      },
+      {
+        "id": "opp-011",
+        "name": "ガスランタン アウトドア用 マントル式",
+        "direction": "JP_TO_CN",
+        "value": 0.11571428571428571
+      },
+      {
+        "id": "opp-010",
+        "name": "ホットサンドメーカー 直火式 IH非対応",
+        "direction": "CN_TO_JP",
+        "value": 0.10402010050251256
+      }
+    ],
+    "topDemand": [
+      {
+        "id": "opp-001",
+        "name": "折りたたみLEDランタン 充電式",
+        "direction": "CN_TO_JP",
+        "value": 82.0
+      },
+      {
+        "id": "opp-005",
+        "name": "日本製 高性能ガスバーナー CB缶対応",
+        "direction": "JP_TO_CN",
+        "value": 80.0
+      },
+      {
+        "id": "opp-011",
+        "name": "ガスランタン アウトドア用 マントル式",
+        "direction": "JP_TO_CN",
+        "value": 78.0
+      },
+      {
+        "id": "opp-003",
+        "name": "ワンタッチ ドームテント 2人用",
+        "direction": "CN_TO_JP",
+        "value": 78.0
+      },
+      {
+        "id": "opp-006",
+        "name": "チタン製シングルマグ 450ml",
+        "direction": "JP_TO_CN",
+        "value": 76.0
+      }
+    ],
+    "topSeasonal": [
+      {
+        "id": "opp-001",
+        "name": "折りたたみLEDランタン 充電式",
+        "subCategory": "LEDランタン",
+        "bestDirection": "CN_TO_JP",
+        "season": "Summer",
+        "peakMonth": 7,
+        "daysToPeak": 203,
+        "recommendedBuyMonth": 5,
+        "urgency": "later",
+        "currentScore": 67,
+        "predictedScore": 67,
+        "estimatedProfit": 1126
+      },
+      {
+        "id": "opp-007",
+        "name": "USB充電式 コンパクトランタン ミニ",
+        "subCategory": "USBランタン",
+        "bestDirection": "CN_TO_JP",
+        "season": "Summer",
+        "peakMonth": 7,
+        "daysToPeak": 203,
+        "recommendedBuyMonth": 5,
+        "urgency": "later",
+        "currentScore": 48,
+        "predictedScore": 48,
+        "estimatedProfit": 143
+      },
+      {
+        "id": "opp-009",
+        "name": "ファミリーテント 大型 5人用",
+        "subCategory": "ファミリーテント",
+        "bestDirection": "CN_TO_JP",
+        "season": "Summer",
+        "peakMonth": 7,
+        "daysToPeak": 203,
+        "recommendedBuyMonth": 5,
+        "urgency": "later",
+        "currentScore": 41,
+        "predictedScore": 41,
+        "estimatedProfit": 1014
+      },
+      {
+        "id": "opp-003",
+        "name": "ワンタッチ ドームテント 2人用",
+        "subCategory": "ワンタッチテント",
+        "bestDirection": "CN_TO_JP",
+        "season": "Summer",
+        "peakMonth": 7,
+        "daysToPeak": 203,
+        "recommendedBuyMonth": 5,
+        "urgency": "later",
+        "currentScore": 40,
+        "predictedScore": 40,
+        "estimatedProfit": -306
+      },
+      {
+        "id": "opp-010",
+        "name": "ホットサンドメーカー 直火式 IH非対応",
+        "subCategory": "ホットサンドメーカー",
+        "bestDirection": "CN_TO_JP",
+        "season": "Autumn",
+        "peakMonth": 10,
+        "daysToPeak": 295,
+        "recommendedBuyMonth": 8,
+        "urgency": "later",
+        "currentScore": 53,
+        "predictedScore": 53,
+        "estimatedProfit": 414
+      }
+    ]
+  },
+  "markets": {
+    "overview": {
+      "japanAvgPrice": 8577,
+      "chinaAvgPrice": 6508,
+      "japanAvgCompetitors": 37,
+      "chinaAvgCompetitors": 102,
+      "japanAvgDemand": 68,
+      "chinaAvgDemand": 60
+    },
+    "comparison": [
+      {
+        "subCategory": "LEDランタン",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 4980,
+          "medianPrice": 4980,
+          "avgCompetitors": 28,
+          "avgDemand": 82
+        },
+        "china": {
+          "avgPrice": 1720,
+          "medianPrice": 1720,
+          "avgCompetitors": 140,
+          "avgDemand": 55
+        },
+        "avgScore": 67,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "バーナー",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 7200,
+          "medianPrice": 7200,
+          "avgCompetitors": 22,
+          "avgDemand": 64
+        },
+        "china": {
+          "avgPrice": 13400,
+          "medianPrice": 13400,
+          "avgCompetitors": 30,
+          "avgDemand": 80
+        },
+        "avgScore": 62,
+        "dominantDirection": "JP_TO_CN"
+      },
+      {
+        "subCategory": "ホットサンドメーカー",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 3980,
+          "medianPrice": 3980,
+          "avgCompetitors": 30,
+          "avgDemand": 72
+        },
+        "china": {
+          "avgPrice": 1560,
+          "medianPrice": 1560,
+          "avgCompetitors": 130,
+          "avgDemand": 52
+        },
+        "avgScore": 53,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "ガスランタン",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 9800,
+          "medianPrice": 9800,
+          "avgCompetitors": 24,
+          "avgDemand": 58
+        },
+        "china": {
+          "avgPrice": 16800,
+          "medianPrice": 16800,
+          "avgCompetitors": 36,
+          "avgDemand": 78
+        },
+        "avgScore": 53,
+        "dominantDirection": "JP_TO_CN"
+      },
+      {
+        "subCategory": "シュラフ",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 11800,
+          "medianPrice": 11800,
+          "avgCompetitors": 40,
+          "avgDemand": 68
+        },
+        "china": {
+          "avgPrice": 5900,
+          "medianPrice": 5900,
+          "avgCompetitors": 100,
+          "avgDemand": 55
+        },
+        "avgScore": 53,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "USBランタン",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 2980,
+          "medianPrice": 2980,
+          "avgCompetitors": 52,
+          "avgDemand": 66
+        },
+        "china": {
+          "avgPrice": 980,
+          "medianPrice": 980,
+          "avgCompetitors": 180,
+          "avgDemand": 50
+        },
+        "avgScore": 48,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "クッカー",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 6800,
+          "medianPrice": 6800,
+          "avgCompetitors": 34,
+          "avgDemand": 74
+        },
+        "china": {
+          "avgPrice": 2950,
+          "medianPrice": 2950,
+          "avgCompetitors": 95,
+          "avgDemand": 60
+        },
+        "avgScore": 47,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "ケトル",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 3400,
+          "medianPrice": 3400,
+          "avgCompetitors": 26,
+          "avgDemand": 60
+        },
+        "china": {
+          "avgPrice": 6200,
+          "medianPrice": 6200,
+          "avgCompetitors": 38,
+          "avgDemand": 76
+        },
+        "avgScore": 47,
+        "dominantDirection": "JP_TO_CN"
+      },
+      {
+        "subCategory": "ファミリーテント",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 24800,
+          "medianPrice": 24800,
+          "avgCompetitors": 58,
+          "avgDemand": 70
+        },
+        "china": {
+          "avgPrice": 15200,
+          "medianPrice": 15200,
+          "avgCompetitors": 90,
+          "avgDemand": 56
+        },
+        "avgScore": 41,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "ワンタッチテント",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 12800,
+          "medianPrice": 12800,
+          "avgCompetitors": 46,
+          "avgDemand": 78
+        },
+        "china": {
+          "avgPrice": 6400,
+          "medianPrice": 6400,
+          "avgCompetitors": 120,
+          "avgDemand": 58
+        },
+        "avgScore": 40,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "ローチェア",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 5480,
+          "medianPrice": 5480,
+          "avgCompetitors": 38,
+          "avgDemand": 68
+        },
+        "china": {
+          "avgPrice": 2380,
+          "medianPrice": 2380,
+          "avgCompetitors": 160,
+          "avgDemand": 52
+        },
+        "avgScore": 40,
+        "dominantDirection": "CN_TO_JP"
+      },
+      {
+        "subCategory": "キャンプテーブル",
+        "productCount": 1,
+        "japan": {
+          "avgPrice": 8900,
+          "medianPrice": 8900,
+          "avgCompetitors": 44,
+          "avgDemand": 62
+        },
+        "china": {
+          "avgPrice": 4600,
+          "medianPrice": 4600,
+          "avgCompetitors": 110,
+          "avgDemand": 54
+        },
+        "avgScore": 36,
+        "dominantDirection": "CN_TO_JP"
+      }
+    ]
+  },
+  "keywords": [
+    {
+      "keyword": "充電式",
+      "productCount": 2,
+      "jpStrength": 60,
+      "cnStrength": 17,
+      "gap": 43,
+      "bias": "jp"
+    },
+    {
+      "keyword": "折りたたみ",
+      "productCount": 3,
+      "jpStrength": 56,
+      "cnStrength": 21,
+      "gap": 35,
+      "bias": "jp"
+    },
+    {
+      "keyword": "ランタン",
+      "productCount": 3,
+      "jpStrength": 56,
+      "cnStrength": 28,
+      "gap": 28,
+      "bias": "jp"
+    },
+    {
+      "keyword": "アルミ",
+      "productCount": 2,
+      "jpStrength": 52,
+      "cnStrength": 29,
+      "gap": 23,
+      "bias": "jp"
+    },
+    {
+      "keyword": "キャンプ",
+      "productCount": 2,
+      "jpStrength": 52,
+      "cnStrength": 29,
+      "gap": 23,
+      "bias": "jp"
+    },
+    {
+      "keyword": "テント",
+      "productCount": 2,
+      "jpStrength": 50,
+      "cnStrength": 27,
+      "gap": 23,
+      "bias": "jp"
+    },
+    {
+      "keyword": "アウトドア",
+      "productCount": 2,
+      "jpStrength": 50,
+      "cnStrength": 34,
+      "gap": 16,
+      "bias": "jp"
+    }
+  ],
+  "seasonal": [
+    {
+      "id": "opp-001",
+      "name": "折りたたみLEDランタン 充電式",
+      "subCategory": "LEDランタン",
+      "bestDirection": "CN_TO_JP",
+      "season": "Summer",
+      "peakMonth": 7,
+      "daysToPeak": 203,
+      "recommendedBuyMonth": 5,
+      "urgency": "later",
+      "currentScore": 67,
+      "predictedScore": 67,
+      "estimatedProfit": 1126
+    },
+    {
+      "id": "opp-007",
+      "name": "USB充電式 コンパクトランタン ミニ",
+      "subCategory": "USBランタン",
+      "bestDirection": "CN_TO_JP",
+      "season": "Summer",
+      "peakMonth": 7,
+      "daysToPeak": 203,
+      "recommendedBuyMonth": 5,
+      "urgency": "later",
+      "currentScore": 48,
+      "predictedScore": 48,
+      "estimatedProfit": 143
+    },
+    {
+      "id": "opp-009",
+      "name": "ファミリーテント 大型 5人用",
+      "subCategory": "ファミリーテント",
+      "bestDirection": "CN_TO_JP",
+      "season": "Summer",
+      "peakMonth": 7,
+      "daysToPeak": 203,
+      "recommendedBuyMonth": 5,
+      "urgency": "later",
+      "currentScore": 41,
+      "predictedScore": 41,
+      "estimatedProfit": 1014
+    },
+    {
+      "id": "opp-003",
+      "name": "ワンタッチ ドームテント 2人用",
+      "subCategory": "ワンタッチテント",
+      "bestDirection": "CN_TO_JP",
+      "season": "Summer",
+      "peakMonth": 7,
+      "daysToPeak": 203,
+      "recommendedBuyMonth": 5,
+      "urgency": "later",
+      "currentScore": 40,
+      "predictedScore": 40,
+      "estimatedProfit": -306
+    },
+    {
+      "id": "opp-010",
+      "name": "ホットサンドメーカー 直火式 IH非対応",
+      "subCategory": "ホットサンドメーカー",
+      "bestDirection": "CN_TO_JP",
+      "season": "Autumn",
+      "peakMonth": 10,
+      "daysToPeak": 295,
+      "recommendedBuyMonth": 8,
+      "urgency": "later",
+      "currentScore": 53,
+      "predictedScore": 53,
+      "estimatedProfit": 414
+    },
+    {
+      "id": "opp-011",
+      "name": "ガスランタン アウトドア用 マントル式",
+      "subCategory": "ガスランタン",
+      "bestDirection": "JP_TO_CN",
+      "season": "Autumn",
+      "peakMonth": 10,
+      "daysToPeak": 295,
+      "recommendedBuyMonth": 8,
+      "urgency": "later",
+      "currentScore": 53,
+      "predictedScore": 53,
+      "estimatedProfit": 1944
+    },
+    {
+      "id": "opp-012",
+      "name": "軽量ダウンシュラフ 3シーズン用",
+      "subCategory": "シュラフ",
+      "bestDirection": "CN_TO_JP",
+      "season": "Autumn",
+      "peakMonth": 10,
+      "daysToPeak": 295,
+      "recommendedBuyMonth": 8,
+      "urgency": "later",
+      "currentScore": 53,
+      "predictedScore": 53,
+      "estimatedProfit": 1639
+    }
+  ],
+  "analytics": {
+    "directionSplit": [
+      {
+        "direction": "JP_TO_CN",
+        "count": 3,
+        "avgProfit": 1721
+      },
+      {
+        "direction": "CN_TO_JP",
+        "count": 9,
+        "avgProfit": 255
+      }
+    ],
+    "subCategoryScores": [
+      {
+        "subCategory": "LEDランタン",
+        "avgScore": 67,
+        "count": 1
+      },
+      {
+        "subCategory": "バーナー",
+        "avgScore": 62,
+        "count": 1
+      },
+      {
+        "subCategory": "ホットサンドメーカー",
+        "avgScore": 53,
+        "count": 1
+      },
+      {
+        "subCategory": "ガスランタン",
+        "avgScore": 53,
+        "count": 1
+      },
+      {
+        "subCategory": "シュラフ",
+        "avgScore": 53,
+        "count": 1
+      },
+      {
+        "subCategory": "USBランタン",
+        "avgScore": 48,
+        "count": 1
+      },
+      {
+        "subCategory": "クッカー",
+        "avgScore": 47,
+        "count": 1
+      },
+      {
+        "subCategory": "ケトル",
+        "avgScore": 47,
+        "count": 1
+      },
+      {
+        "subCategory": "ファミリーテント",
+        "avgScore": 41,
+        "count": 1
+      },
+      {
+        "subCategory": "ワンタッチテント",
+        "avgScore": 40,
+        "count": 1
+      },
+      {
+        "subCategory": "ローチェア",
+        "avgScore": 40,
+        "count": 1
+      },
+      {
+        "subCategory": "キャンプテーブル",
+        "avgScore": 36,
+        "count": 1
+      }
+    ],
+    "marginDistribution": [
+      {
+        "id": "lt10",
+        "label": "< 10%",
+        "count": 7
+      },
+      {
+        "id": "10to20",
+        "label": "10–20%",
+        "count": 3
+      },
+      {
+        "id": "20to30",
+        "label": "20–30%",
+        "count": 2
+      },
+      {
+        "id": "gte30",
+        "label": "30%+",
+        "count": 0
+      }
+    ],
+    "profitByProduct": [
+      {
+        "id": "opp-005",
+        "name": "日本製 高性能ガスバーナー CB缶対応",
+        "estimatedProfit": 2782,
+        "direction": "JP_TO_CN"
+      },
+      {
+        "id": "opp-011",
+        "name": "ガスランタン アウトドア用 マントル式",
+        "estimatedProfit": 1944,
+        "direction": "JP_TO_CN"
+      },
+      {
+        "id": "opp-012",
+        "name": "軽量ダウンシュラフ 3シーズン用",
+        "estimatedProfit": 1639,
+        "direction": "CN_TO_JP"
+      },
+      {
+        "id": "opp-001",
+        "name": "折りたたみLEDランタン 充電式",
+        "estimatedProfit": 1126,
+        "direction": "CN_TO_JP"
+      },
+      {
+        "id": "opp-009",
+        "name": "ファミリーテント 大型 5人用",
+        "estimatedProfit": 1014,
+        "direction": "CN_TO_JP"
+      },
+      {
+        "id": "opp-006",
+        "name": "チタン製シングルマグ 450ml",
+        "estimatedProfit": 436,
+        "direction": "JP_TO_CN"
+      },
+      {
+        "id": "opp-010",
+        "name": "ホットサンドメーカー 直火式 IH非対応",
+        "estimatedProfit": 414,
+        "direction": "CN_TO_JP"
+      },
+      {
+        "id": "opp-002",
+        "name": "ソロキャンプ用軽量アルミクッカーセット",
+        "estimatedProfit": 336,
+        "direction": "CN_TO_JP"
+      }
+    ]
+  },
+  "brands": [
+    {
+      "brand": "OutFieldPro",
+      "productCount": 3,
+      "avgScore": 49,
+      "avgMarginRate": 0.0985,
+      "totalEstimatedProfit": 4597,
+      "avgCompetitors": 45,
+      "competitionLevel": "medium",
+      "oemShare": 0.0,
+      "dominantDirection": "CN_TO_JP"
+    },
+    {
+      "brand": "SoraHeat",
+      "productCount": 2,
+      "avgScore": 54,
+      "avgMarginRate": 0.139,
+      "totalEstimatedProfit": 3218,
+      "avgCompetitors": 34,
+      "competitionLevel": "low",
+      "oemShare": 0.0,
+      "dominantDirection": "JP_TO_CN"
+    },
+    {
+      "brand": "OEM",
+      "productCount": 4,
+      "avgScore": 52,
+      "avgMarginRate": 0.0842,
+      "totalEstimatedProfit": 1456,
+      "avgCompetitors": 37,
+      "competitionLevel": "low",
+      "oemShare": 1.0,
+      "dominantDirection": "CN_TO_JP"
+    },
+    {
+      "brand": "TrailMate",
+      "productCount": 3,
+      "avgScore": 41,
+      "avgMarginRate": -0.0607,
+      "totalEstimatedProfit": -1818,
+      "avgCompetitors": 41,
+      "competitionLevel": "medium",
+      "oemShare": 0.0,
+      "dominantDirection": "CN_TO_JP"
+    }
+  ],
+  "alerts": [
+    {
+      "id": 1,
+      "kind": "opportunity",
+      "productId": "opp-001",
+      "productName": "折りたたみLEDランタン 充電式",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "readAt": null,
+      "direction": "CN_TO_JP",
+      "score": 67,
+      "previousScore": null,
+      "estimatedProfit": 1126,
+      "daysToPeak": null,
+      "recommendedBuyMonth": null
+    },
+    {
+      "id": 2,
+      "kind": "opportunity",
+      "productId": "opp-005",
+      "productName": "日本製 高性能ガスバーナー CB缶対応",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "readAt": null,
+      "direction": "JP_TO_CN",
+      "score": 62,
+      "previousScore": null,
+      "estimatedProfit": 2782,
+      "daysToPeak": null,
+      "recommendedBuyMonth": null
+    }
+  ],
+  "categoryTrees": {
+    "キャンプ用品": {
+      "category": "キャンプ用品",
+      "subCategories": [
+        {
+          "name": "テント",
+          "productTypes": [
+            "ソロテント",
+            "2人用テント",
+            "ファミリーテント",
+            "ワンタッチテント"
+          ]
+        },
+        {
+          "name": "調理器具",
+          "productTypes": [
+            "クッカー",
+            "バーナー",
+            "ケトル",
+            "ホットサンドメーカー"
+          ]
+        },
+        {
+          "name": "椅子・テーブル",
+          "productTypes": [
+            "ローチェア",
+            "折りたたみチェア",
+            "キャンプテーブル"
+          ]
+        },
+        {
+          "name": "ランタン",
+          "productTypes": [
+            "LEDランタン",
+            "USBランタン",
+            "ガスランタン"
+          ]
+        },
+        {
+          "name": "寝具",
+          "productTypes": [
+            "シュラフ",
+            "マット",
+            "枕"
+          ]
+        }
+      ],
+      "source": "rule"
+    }
+  }
+}

@@ -4,19 +4,13 @@ import Link from "next/link";
 
 import { ArrowRight } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { TopOpportunity } from "@/lib/api/types";
+import { formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import type { TopOpportunity } from "@/lib/research/dashboard";
-import { formatJpy, formatPercent } from "@/lib/research/format";
-import type { TradeDirection } from "@/lib/research/types";
 
-function directionClass(direction: TradeDirection): string {
-  return direction === "JP_TO_CN"
-    ? "border-blue-700/25 text-blue-700 dark:border-blue-300/25 dark:text-blue-300"
-    : "border-rose-700/25 text-rose-700 dark:border-rose-300/25 dark:text-rose-300";
-}
+import { DirectionBadge } from "../../_components/direction-badge";
 
 export function TopOpportunities({ items }: { items: TopOpportunity[] }) {
   const { m } = useI18n();
@@ -45,9 +39,7 @@ export function TopOpportunities({ items }: { items: TopOpportunity[] }) {
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex items-center gap-2">
                 <span className="truncate font-medium text-sm">{item.name}</span>
-                <Badge className={directionClass(item.bestDirection)} variant="outline">
-                  {m.labels.directionShort[item.bestDirection]}
-                </Badge>
+                <DirectionBadge direction={item.bestDirection} label={m.labels.directionShort[item.bestDirection]} />
               </div>
               {item.topReason ? (
                 <span className="text-muted-foreground text-xs">{m.reasons[item.topReason]}</span>
@@ -58,9 +50,7 @@ export function TopOpportunities({ items }: { items: TopOpportunity[] }) {
               <span className="text-muted-foreground text-xs tabular-nums">{formatPercent(item.marginRate)}</span>
             </div>
             <div className="flex w-12 shrink-0 flex-col items-end">
-              <span className="font-semibold text-green-700 text-lg tabular-nums dark:text-green-300">
-                {item.score}
-              </span>
+              <span className="font-semibold text-lg tabular-nums">{item.score}</span>
               <span className="text-muted-foreground text-xs">{m.opportunities.columns.score}</span>
             </div>
           </Link>

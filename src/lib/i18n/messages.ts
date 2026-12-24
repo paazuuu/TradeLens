@@ -7,18 +7,91 @@
  * 型 Messages を単一の真実とし、各ロケールが同じ構造を満たすことをコンパイル時に保証する。
  */
 
+import type { MatchType, ReasonCode, RiskLevel, Season, TradeDirection } from "@/lib/api/types";
 import type { Locale } from "@/lib/preferences/locale";
-import type { ResearchStageId } from "@/lib/research/research-flow";
-import type { MatchType, RiskLevel, Season, TradeDirection } from "@/lib/research/types";
+import type { NavItemId } from "@/navigation/sidebar/sidebar-items";
+import type { ActionError } from "@/server/actions";
 
 export interface Messages {
   common: {
     all: string;
-    viewRanking: string;
-    dataConfidence: string;
+    viewDetail: string;
     high: string;
     medium: string;
     low: string;
+    saved: string;
+  };
+  nav: {
+    groups: Record<"research" | "workspace", string>;
+    items: Record<NavItemId, string>;
+    newResearch: string;
+    search: string;
+    searchPlaceholder: string;
+    searchEmpty: string;
+  };
+  account: {
+    guest: string;
+    guestHint: string;
+    login: string;
+    logout: string;
+    register: string;
+    loginTitle: string;
+    loginDescription: string;
+    registerTitle: string;
+    registerDescription: string;
+    email: string;
+    password: string;
+    confirmPassword: string;
+    invalidEmail: string;
+    passwordTooShort: string;
+    passwordMismatch: string;
+    wrongCredentials: string;
+    noAccount: string;
+    haveAccount: string;
+    demoNotice: string;
+    openDemo: string;
+    signInRequired: string;
+    signInRequiredDescription: string;
+  };
+  demo: {
+    partial: string;
+    title: string;
+    description: (date: string) => string;
+    badge: string;
+    syntheticSeries: string;
+  };
+  preferences: {
+    title: string;
+    description: string;
+    preset: string;
+    font: string;
+    themeMode: string;
+    light: string;
+    dark: string;
+    system: string;
+    pageLayout: string;
+    centered: string;
+    fullWidth: string;
+    navbar: string;
+    sticky: string;
+    scroll: string;
+    sidebar: string;
+    inset: string;
+    standard: string;
+    floating: string;
+    collapse: string;
+    icon: string;
+    offcanvas: string;
+    reset: string;
+    switchTheme: (current: string) => string;
+  };
+  errors: Record<ActionError, string> & {
+    pageTitle: string;
+    pageDescription: string;
+    retry: string;
+    notFoundTitle: string;
+    notFoundDescription: string;
+    goHome: string;
   };
   language: {
     label: string;
@@ -29,7 +102,6 @@ export interface Messages {
     dashboard: { title: string; description: string };
     opportunities: { title: string; description: string };
     research: { title: string; description: string };
-    productDetail: { title: string; description: string };
     products: { title: string; description: string };
     markets: { title: string; description: string };
     seasonal: { title: string; description: string };
@@ -41,24 +113,31 @@ export interface Messages {
   watchlists: {
     categoriesTitle: string;
     productsTitle: string;
-    addCategory: string;
+    categoryLabel: string;
+    productLabel: string;
+    add: string;
     addPlaceholder: string;
+    selectProduct: string;
     remove: string;
     emptyCategories: string;
     emptyProducts: string;
   };
   alerts: {
     newOpportunity: string;
+    scoreImproved: string;
     seasonApproaching: string;
-    reasonsLabel: string;
-    recommendedResearch: string;
+    markRead: string;
+    unread: string;
     empty: string;
+    emptyDescription: string;
+    notified: (date: string) => string;
   };
   settings: {
     fxTitle: string;
     costTitle: string;
+    costDescription: string;
     thresholdTitle: string;
-    notificationTitle: string;
+    thresholdDescription: string;
     exchangeRate: string;
     exchangeRateHint: string;
     intlShipping: string;
@@ -67,12 +146,13 @@ export interface Messages {
     platformFeeRate: string;
     minMargin: string;
     minScore: string;
-    emailAlerts: string;
-    monitorFrequency: string;
-    frequency: Record<"daily" | "weekly" | "monthly", string>;
+    standardValue: (value: string) => string;
+    standardBySize: (small: string, medium: string, large: string) => string;
+    invalidValue: string;
     save: string;
-    reset: string;
-    saved: string;
+    clear: string;
+    unavailableInDemo: string;
+    unavailableInDemoDescription: string;
   };
   dashboard: {
     kpi: {
@@ -93,7 +173,8 @@ export interface Messages {
   };
   opportunities: {
     rankingTitle: string;
-    sortByScore: string;
+    previousPage: string;
+    nextPage: string;
     showingCount: (count: number) => string;
     empty: string;
     summary: {
@@ -134,20 +215,20 @@ export interface Messages {
     minMargin: string;
     minScore: string;
     start: string;
+    running: string;
     directionBoth: string;
-    stageNames: Record<ResearchStageId, string>;
-    runningTitle: string;
-    runningDescription: (category: string) => string;
-    progress: string;
-    resultTitle: string;
-    resultDescription: (category: string, analyzed: string, found: string) => string;
+    resultTitle: (category: string) => string;
+    resultDescription: (analyzed: number, found: number) => string;
+    noDataTitle: string;
+    noDataDescription: (category: string) => string;
+    noMatchTitle: string;
+    noMatchDescription: string;
+    matchesTitle: string;
     statsAnalyzed: string;
     statsFound: string;
-    statsJpToCn: string;
-    statsCnToJp: string;
     reset: string;
-    viewOpportunities: string;
     decompositionTitle: string;
+    decompositionDescription: string;
     sourceAi: string;
     sourceRule: string;
   };
@@ -163,45 +244,47 @@ export interface Messages {
     competitors: string;
     demand: string;
     reviews: string;
-    profitTitle: string;
-    profitDescription: string;
+    sellSide: string;
+    buySide: string;
     purchasePrice: string;
     intlShipping: string;
     domesticShipping: string;
-    importTax: string;
-    platformFee: string;
+    importTaxRate: string;
+    platformFeeRate: string;
     packaging: string;
-    other: string;
-    totalCost: string;
+    otherRate: string;
     sellPrice: string;
     estimatedProfit: string;
     margin: string;
     roi: string;
     breakEven: string;
-    aiTitle: string;
-    aiDescription: string;
-    confidenceMatch: string;
-    confidencePrice: string;
-    confidenceProfit: string;
+    reasonsTitle: string;
+    reasonsDescription: string;
+    noReasons: string;
+    cautionTitle: string;
+    dataTitle: string;
+    dataSource: string;
+    demoSource: string;
+    dataRetrieved: string;
   };
   forecast: {
     historyTitle: string;
-    historyDescription: string;
-    forecastTitle: string;
-    forecastDescription: string;
+    historyDescription: (months: number) => string;
+    historyEmpty: string;
     priceForecast: string;
     demandForecast: string;
+    marketLabel: Record<"JP" | "CN", string>;
+    method: string;
     japanPrice: string;
     chinaPrice: string;
     actual: string;
     forecastLabel: string;
-    confidence: string;
-    trend: string;
+    fit: (value: number) => string;
     trendUp: string;
     trendDown: string;
     trendFlat: string;
-    perMonth: string;
-    demandUnit: string;
+    notEnough: string;
+    notEnoughDescription: (available: number, required: number) => string;
   };
   oem: {
     title: string;
@@ -226,27 +309,15 @@ export interface Messages {
   reviews: {
     title: string;
     description: string;
+    notConnected: string;
+    notConnectedDescription: string;
     overall: string;
     positive: string;
     neutral: string;
     negative: string;
     sampleSize: string;
     mentions: string;
-    aspects: {
-      quality: string;
-      price: string;
-      delivery: string;
-      durability: string;
-      design: string;
-      usability: string;
-    };
-  };
-  imageComparison: {
-    title: string;
-    description: string;
-    similarity: string;
-    unavailable: string;
-    verdict: { sameProduct: string; likelySame: string; different: string };
+    aspects: Record<"quality" | "price" | "delivery" | "durability" | "design" | "usability", string>;
   };
   keywords: {
     title: string;
@@ -309,132 +380,209 @@ export interface Messages {
     risk: Record<RiskLevel, string>;
     matchType: Record<MatchType, string>;
   };
-  reasons: Record<
-    "highMargin" | "priceGap" | "lowCompetition" | "demandRising" | "seasonalPeak" | "stableSupply" | "highRisk",
-    string
-  >;
+  reasons: Record<ReasonCode, string>;
 }
 
 const ja: Messages = {
   common: {
     all: "すべて",
-    viewRanking: "ランキングを見る",
-    dataConfidence: "データ信頼度",
+    viewDetail: "詳細を見る",
     high: "高",
     medium: "中",
     low: "低",
+    saved: "保存しました。",
+  },
+  nav: {
+    groups: { research: "リサーチ", workspace: "ワークスペース" },
+    items: {
+      dashboard: "ダッシュボード",
+      research: "商品リサーチ",
+      opportunities: "商機ランキング",
+      products: "商品一覧",
+      seasonal: "季節商機",
+      markets: "市場比較",
+      analytics: "分析",
+      watchlists: "ウォッチリスト",
+      alerts: "アラート",
+      settings: "計算条件",
+    },
+    newResearch: "新しいリサーチ",
+    search: "画面を検索",
+    searchPlaceholder: "画面名を入力",
+    searchEmpty: "該当する画面がありません。",
+  },
+  account: {
+    guest: "未ログイン",
+    guestHint: "ログインすると保存できます",
+    login: "ログイン",
+    logout: "ログアウト",
+    register: "アカウント登録",
+    loginTitle: "ログイン",
+    loginDescription: "ウォッチリスト・アラート・計算条件を使うにはログインしてください。",
+    registerTitle: "アカウント登録",
+    registerDescription: "メールアドレスとパスワードで登録します。",
+    email: "メールアドレス",
+    password: "パスワード",
+    confirmPassword: "パスワード（確認）",
+    invalidEmail: "メールアドレスの形式が正しくありません。",
+    passwordTooShort: "8文字以上で入力してください。",
+    passwordMismatch: "パスワードが一致しません。",
+    wrongCredentials: "メールアドレスまたはパスワードが正しくありません。",
+    noAccount: "アカウントをお持ちでない場合は",
+    haveAccount: "登録済みの場合は",
+    demoNotice: "デモ版にはログイン機能がありません。そのままお使いいただけます。",
+    openDemo: "デモを開く",
+    signInRequired: "ログインが必要です",
+    signInRequiredDescription: "この画面の内容はアカウントごとに保存されます。",
+  },
+  demo: {
+    partial: "「架空のデータ」と付いた商品は、動作確認用の見本です。集計にも含まれています。",
+    title: "デモ表示中",
+    description: (date) => `商品・価格・レビューはすべて架空のデータです（${date} 時点の計算）。`,
+    badge: "架空のデータ",
+    syntheticSeries: "実績ではなく、デモ用に生成した系列です。",
+  },
+  preferences: {
+    title: "表示設定",
+    description: "このブラウザでの見た目を変更します。",
+    preset: "配色",
+    font: "フォント",
+    themeMode: "明るさ",
+    light: "ライト",
+    dark: "ダーク",
+    system: "自動",
+    pageLayout: "ページの幅",
+    centered: "中央寄せ",
+    fullWidth: "全幅",
+    navbar: "ヘッダー",
+    sticky: "固定",
+    scroll: "スクロール",
+    sidebar: "サイドバー",
+    inset: "内側",
+    standard: "標準",
+    floating: "浮動",
+    collapse: "サイドバーを閉じたとき",
+    icon: "アイコン",
+    offcanvas: "隠す",
+    reset: "初期設定に戻す",
+    switchTheme: (current) => `明るさを切り替える（現在: ${current}）`,
+  },
+  errors: {
+    unauthorized: "ログインの有効期限が切れました。もう一度ログインしてください。",
+    conflict: "このメールアドレスは登録済みです。",
+    notFound: "対象が見つかりませんでした。",
+    rateLimited: "操作が多すぎます。しばらく待ってからお試しください。",
+    invalid: "入力内容を確認してください。",
+    unavailable: "サーバーに接続できませんでした。時間をおいてお試しください。",
+    pageTitle: "データを取得できませんでした",
+    pageDescription: "サーバーに接続できないか、処理に失敗しました。",
+    retry: "再読み込み",
+    notFoundTitle: "ページが見つかりません",
+    notFoundDescription: "URL が変わったか、削除された可能性があります。",
+    goHome: "ダッシュボードへ",
   },
   language: { label: "言語", ja: "日本語", zh: "中文" },
   pageHeaders: {
     dashboard: {
-      title: "Dashboard",
-      description: "今日どの商品に商機があるかを一画面で把握します。有望商品・商流方向・利益機会を俯瞰できます。",
+      title: "ダッシュボード",
+      description: "いま有望な商品と、日中どちらへ売るのが有利かをまとめて確認できます。",
     },
     opportunities: {
-      title: "Opportunities",
-      description:
-        "Opportunity Score 順の有望商品ランキング。価格差だけでなく総コストベースの推定利益と商流方向で評価する。",
+      title: "商機ランキング",
+      description: "送料・税・手数料まで差し引いた推定利益と、需要・競合などから計算したスコアの順に並べています。",
     },
-    research: {
-      title: "AI Research",
-      description:
-        "カテゴリーを入力して越境商品リサーチを開始します。AI がカテゴリー分解から Opportunity Score までを自動処理します。",
-    },
-    productDetail: {
-      title: "Product Detail",
-      description: "日本市場と中国市場の比較、総コストベースの利益内訳、AI による有望理由を表示します。",
-    },
+    research: { title: "商品リサーチ", description: "カテゴリーと条件を指定して、登録済みの商品から商機を探します。" },
     products: {
-      title: "Products",
-      description: "調査済み商品データベース。商品を選ぶと詳細と利益シミュレーションを確認できます。",
+      title: "商品一覧",
+      description: "登録済みの商品です。商品を選ぶと、詳細と利益シミュレーションを確認できます。",
     },
-    markets: {
-      title: "Markets",
-      description: "日本市場と中国市場をカテゴリー単位で比較します。平均価格・競合・需要から有利な方向を把握します。",
-    },
-    seasonal: {
-      title: "Seasonal",
-      description: "季節需要の先取り。ピーク時期と推奨仕入れ時期をルールベースで予測します。",
-    },
-    analytics: {
-      title: "Analytics",
-      description: "商流方向・カテゴリー・利益率・推定利益の分布を可視化します。",
-    },
+    markets: { title: "市場比較", description: "日本と中国の価格・競合・需要をカテゴリーごとに比べます。" },
+    seasonal: { title: "季節商機", description: "季節商品の需要ピークと、仕入れを始める目安の月です。" },
+    analytics: { title: "分析", description: "売買の方向・カテゴリー・利益率・ブランドごとの傾向です。" },
     watchlists: {
-      title: "Watchlists",
-      description: "監視するカテゴリーと商品を保存します。設定した頻度で自動再調査の対象になります。",
+      title: "ウォッチリスト",
+      description: "登録したカテゴリーと商品を定期的に評価し、条件に合えばアラートで知らせます。",
     },
     alerts: {
-      title: "Alerts",
-      description: "Score 上昇や季節需要の接近など、商機の変化を通知します。",
+      title: "アラート",
+      description: "ウォッチリストの商品が条件を満たしたとき、または季節のピークが近づいたときのお知らせです。",
     },
     settings: {
-      title: "Settings",
-      description: "為替・コスト・利益率/Score 閾値・通知・監視頻度を設定します。値はこのブラウザに保存されます。",
+      title: "計算条件",
+      description: "為替・送料・手数料などの前提です。あなたの画面のすべての利益とスコアに反映されます。",
     },
   },
   watchlists: {
     categoriesTitle: "監視カテゴリー",
     productsTitle: "監視商品",
-    addCategory: "追加",
-    addPlaceholder: "カテゴリー名を入力",
+    categoryLabel: "カテゴリー名",
+    productLabel: "商品",
+    add: "追加",
+    addPlaceholder: "例: キャンプ用品",
+    selectProduct: "商品を選択",
     remove: "削除",
     emptyCategories: "監視中のカテゴリーはありません。",
     emptyProducts: "監視中の商品はありません。",
   },
   alerts: {
-    newOpportunity: "🔥 新しい商機",
-    seasonApproaching: "🌱 季節需要が接近",
-    reasonsLabel: "理由",
-    recommendedResearch: "推奨調査時期",
-    empty: "現在アラートはありません。",
+    newOpportunity: "条件を満たした商品",
+    scoreImproved: "スコアが上昇",
+    seasonApproaching: "季節のピークが接近",
+    markRead: "既読にする",
+    unread: "未読",
+    empty: "アラートはありません",
+    emptyDescription: "ウォッチリストの商品が条件を満たすと、ここに表示されます。",
+    notified: (date) => `${date} に通知`,
   },
   settings: {
     fxTitle: "為替",
-    costTitle: "既定コスト",
-    thresholdTitle: "閾値",
-    notificationTitle: "通知・監視",
-    exchangeRate: "為替レート (CNY→JPY)",
-    exchangeRateHint: "1 元あたりの円",
-    intlShipping: "既定 国際送料",
-    domesticShipping: "既定 国内送料",
-    importTaxRate: "関税・税率 (%)",
-    platformFeeRate: "販売手数料率 (%)",
-    minMargin: "最低利益率 (%)",
-    minScore: "最低 Opportunity Score",
-    emailAlerts: "メールアラート",
-    monitorFrequency: "監視頻度",
-    frequency: { daily: "毎日", weekly: "毎週", monthly: "毎月" },
+    costTitle: "コスト",
+    costDescription: "空欄の項目には標準値を使います。",
+    thresholdTitle: "アラートとリサーチの基準",
+    thresholdDescription: "アラートを出す下限と、リサーチの初期条件になります。",
+    exchangeRate: "為替レート（1元あたりの円）",
+    exchangeRateHint: "中国側の価格の円換算に使います。",
+    intlShipping: "国際送料（円）",
+    domesticShipping: "国内送料（円）",
+    importTaxRate: "関税・税率（%）",
+    platformFeeRate: "販売手数料率（%）",
+    minMargin: "最低利益率（%）",
+    minScore: "最低スコア",
+    standardValue: (value) => `標準: ${value}`,
+    standardBySize: (small, medium, large) => `標準: 小 ${small}・中 ${medium}・大 ${large}`,
+    invalidValue: "範囲内の数値を入力してください。",
     save: "保存",
-    reset: "既定値に戻す",
-    saved: "設定を保存しました。",
+    clear: "標準値に戻す",
+    unavailableInDemo: "デモでは変更できません",
+    unavailableInDemoDescription: "計算条件の変更には、バックエンドの接続とログインが必要です。",
   },
   dashboard: {
     kpi: {
-      totalProducts: "調査商品数",
+      totalProducts: "登録商品数",
       promising: "有望商品数",
       jpToCn: "日本 → 中国",
       cnToJp: "中国 → 日本",
       seasonal: "季節商品",
-      avgMargin: "平均利益率",
+      avgMargin: "有望商品の利益率",
     },
-    topOpportunities: "🔥 今おすすめの商機",
+    topOpportunities: "今おすすめの商機",
     topPriceGap: "価格差 Top",
     topMargin: "利益率 Top",
-    topDemand: "需要上昇 Top",
+    topDemand: "需要指数 Top",
     topSeasonal: "季節先取り Top",
     viewAll: "すべて見る",
     demandIndex: "需要指数",
   },
   opportunities: {
-    rankingTitle: "Opportunity Ranking",
-    sortByScore: "Score順",
+    rankingTitle: "商機ランキング",
+    previousPage: "前へ",
+    nextPage: "次へ",
     showingCount: (count) => `${count} 件の商機を表示中`,
     empty: "該当する商機がありません。",
     summary: {
-      total: "有望商品数",
+      total: "登録商品数",
       totalHint: (exportN, importN) => `日→中 ${exportN} ・ 中→日 ${importN}`,
-      avgScore: "平均 Opportunity Score",
+      avgScore: "平均商機スコア",
       avgScoreHint: "有望方向側の平均",
       avgMargin: "平均利益率",
       avgMarginHint: (avgProfit) => `平均推定利益 ${avgProfit}`,
@@ -453,101 +601,94 @@ const ja: Messages = {
       risk: "リスク",
       match: "マッチ",
       confidence: (value) => `信頼度 ${value}%`,
-      score: "Score",
+      score: "スコア",
     },
   },
   research: {
-    formTitle: "AI 商品リサーチ",
-    formDescription: "カテゴリーを入力すると、AI が日本市場と中国市場を横断して越境の商機を調査します。",
-    categoryLabel: "何を探しますか？",
-    categoryPlaceholder: "例: キャンプ用品",
-    directionLegend: "対象の商流方向",
-    includeLegend: "調査対象に含めるもの",
-    includeSeasonal: "季節商品を含める",
-    includeOem: "OEM候補を含める",
-    includeSimilar: "類似商品を含める",
+    formTitle: "条件を指定",
+    formDescription: "登録済みの商品を、カテゴリーと条件で絞り込みます。",
+    categoryLabel: "カテゴリー",
+    categoryPlaceholder: "例: キャンプ用品、ランタン",
+    directionLegend: "売買の方向",
+    includeLegend: "対象に含める商品",
+    includeSeasonal: "季節商品",
+    includeOem: "OEM候補",
+    includeSimilar: "類似商品どうしの比較",
     minMargin: "最低利益率",
-    minScore: "最低 Opportunity Score",
-    start: "AI リサーチ開始",
+    minScore: "最低スコア",
+    start: "リサーチを開始",
+    running: "調べています",
     directionBoth: "両方向",
-    stageNames: {
-      category: "カテゴリー解析",
-      discovery: "商品候補取得",
-      japan: "日本市場調査",
-      china: "中国市場調査",
-      matching: "商品マッチング",
-      fx: "為替換算",
-      cost: "コスト計算",
-      seasonality: "季節性分析",
-      score: "Opportunity Score 計算",
-    },
-    runningTitle: "リサーチ実行中",
-    runningDescription: (category) => `「${category}」を分析しています。AI が各段階を順に処理します。`,
-    progress: "進捗",
-    resultTitle: "リサーチ完了",
-    resultDescription: (category, analyzed, found) =>
-      `「${category}」について ${analyzed} 商品を分析し、${found} 件の有望候補が見つかりました。`,
-    statsAnalyzed: "分析商品数",
-    statsFound: "有望商品数",
-    statsJpToCn: "日本 → 中国",
-    statsCnToJp: "中国 → 日本",
-    reset: "条件を変えて再検索",
-    viewOpportunities: "有望商品ランキングを見る",
-    decompositionTitle: "AI カテゴリー分解",
-    sourceAi: "AI 生成",
-    sourceRule: "ルールベース",
+    resultTitle: (category) => `「${category}」の結果`,
+    resultDescription: (analyzed, found) => `登録済みの ${analyzed} 商品のうち、${found} 件が条件に合いました。`,
+    noDataTitle: "このカテゴリーの商品データがまだありません",
+    noDataDescription: (category) =>
+      `「${category}」に該当する商品は未登録です。データを取り込むと調べられるようになります。`,
+    noMatchTitle: "条件に合う商品がありません",
+    noMatchDescription: "最低利益率や最低スコアを下げると見つかる場合があります。",
+    matchesTitle: "条件に合った商品",
+    statsAnalyzed: "調べた商品",
+    statsFound: "条件に合った商品",
+    reset: "条件を変えて調べ直す",
+    decompositionTitle: "カテゴリーの内訳",
+    decompositionDescription: "調査の対象になりうる商品タイプです。",
+    sourceAi: "AI が作成",
+    sourceRule: "固定リスト",
   },
   productDetail: {
     notFound: "商品が見つかりませんでした。",
     backToRanking: "ランキングに戻る",
     model: "型番",
-    matchScore: "Match Score",
-    opportunityScore: "Opportunity Score",
+    matchScore: "一致度",
+    opportunityScore: "商機スコア",
     japanMarket: "日本市場",
     chinaMarket: "中国市場",
     salesPrice: "販売価格",
     competitors: "競合数",
     demand: "需要指数",
     reviews: "レビュー数",
-    profitTitle: "利益シミュレーション",
-    profitDescription: "総コストベースの推定利益。単純な価格差ではなく、送料・税・手数料を控除して算出する。",
+    sellSide: "販売先",
+    buySide: "仕入先",
     purchasePrice: "仕入価格",
     intlShipping: "国際送料",
     domesticShipping: "国内送料",
-    importTax: "関税・税等",
-    platformFee: "販売手数料",
+    importTaxRate: "関税・税率（%）",
+    platformFeeRate: "販売手数料率（%）",
     packaging: "梱包費",
-    other: "その他費用",
-    totalCost: "総コスト",
+    otherRate: "その他（売価の%）",
     sellPrice: "販売価格",
     estimatedProfit: "推定利益",
     margin: "利益率",
     roi: "ROI",
     breakEven: "損益分岐価格",
-    aiTitle: "AI による有望理由",
-    aiDescription: "AI の判断根拠を提示します。最終的な販売可否は各国の法令・規約を確認してください。",
-    confidenceMatch: "マッチ信頼度",
-    confidencePrice: "価格信頼度",
-    confidenceProfit: "利益信頼度",
+    reasonsTitle: "有望と判定した理由",
+    reasonsDescription:
+      "価格・競合・需要・季節の数値にルールを当てはめた結果です。販売の可否は各国の法令・規約で確認してください。",
+    noReasons: "目立った強みは見つかりませんでした。",
+    cautionTitle: "注意点",
+    dataTitle: "データの出どころ",
+    dataSource: "取得元",
+    demoSource: "デモ用の見本",
+    dataRetrieved: "取得日",
   },
   forecast: {
-    historyTitle: "価格・需要の推移",
-    historyDescription: "過去 12 か月の日中価格と需要指数（合成データ）。",
-    forecastTitle: "価格・需要予測",
-    forecastDescription: "有望方向の販売市場を対象に、先 6 か月をトレンド＋季節性で予測します。",
-    priceForecast: "価格予測",
-    demandForecast: "需要予測",
-    japanPrice: "日本価格",
-    chinaPrice: "中国価格",
-    actual: "実績",
-    forecastLabel: "予測",
-    confidence: "予測信頼度",
-    trend: "トレンド",
+    historyTitle: "価格の推移",
+    historyDescription: (months) => `過去 ${months} か月の日中の価格（円換算）`,
+    historyEmpty: "価格の履歴はまだありません。",
+    priceForecast: "価格の見通し",
+    demandForecast: "需要指数の見通し",
+    marketLabel: { JP: "日本市場", CN: "中国市場" },
+    method: "過去の傾向と季節変動をそのまま先へ延ばした参考値です。",
+    japanPrice: "日本",
+    chinaPrice: "中国",
+    actual: "これまで",
+    forecastLabel: "見通し",
+    fit: (value) => `過去への当てはまり ${value}%`,
     trendUp: "上昇傾向",
     trendDown: "下降傾向",
     trendFlat: "横ばい",
-    perMonth: "/月",
-    demandUnit: "需要指数",
+    notEnough: "見通しを出すには履歴が足りません",
+    notEnoughDescription: (available, required) => `${required} か月分が必要です（現在 ${available} か月分）。`,
   },
   oem: {
     title: "OEM 分析",
@@ -571,13 +712,15 @@ const ja: Messages = {
   },
   reviews: {
     title: "レビュー分析",
-    description: "需要・リスク・レビュー件数から観点別の評価を推定します（合成データ）。",
+    description: "画面の見本です。実際のレビューを分析した結果ではありません。",
+    notConnected: "レビュー本文が未接続です",
+    notConnectedDescription: "レビューの取得元を接続すると、観点ごとの評価を表示できます。",
     overall: "総合評価",
     positive: "肯定的",
     neutral: "中立",
     negative: "否定的",
-    sampleSize: "レビュー件数",
-    mentions: "言及数",
+    sampleSize: "レビュー",
+    mentions: "言及",
     aspects: {
       quality: "品質",
       price: "価格",
@@ -587,16 +730,10 @@ const ja: Messages = {
       usability: "使いやすさ",
     },
   },
-  imageComparison: {
-    title: "画像比較",
-    description: "日中出品の画像一致度を推定します。",
-    similarity: "推定画像一致度",
-    unavailable: "画像未取得のため、マッチ情報からの推定値です。",
-    verdict: { sameProduct: "同一商品", likelySame: "同一の可能性", different: "別商品の可能性" },
-  },
   keywords: {
     title: "キーワード差分析",
-    description: "商品名の共通キーワードごとに日中市場の強度を比較します。片側で強く他方で手薄なほど商機を示します。",
+    description:
+      "商品名に共通する語ごとに、登録商品の需要・レビュー・競合から日中市場の強さを比べます。検索ボリュームではありません。",
     keyword: "キーワード",
     products: "商品数",
     jpStrength: "日本強度",
@@ -624,22 +761,22 @@ const ja: Messages = {
     urgency: { hot: "30日以内", soon: "60日以内", watch: "90日以内", later: "90日超" },
     peak: "ピーク時期",
     recommendedBuy: "推奨仕入れ時期",
-    currentScore: "現在Score",
-    predictedScore: "予測Score",
+    currentScore: "現在スコア",
+    predictedScore: "ピーク時の見込み",
     daysToPeak: (days) => `ピークまで ${days}日`,
     monthLabel: (month) => `${month}月`,
     empty: "季節商品はありません。",
   },
   analytics: {
     directionSplitTitle: "商流方向の構成",
-    subCategoryScoreTitle: "カテゴリー別 平均Score",
+    subCategoryScoreTitle: "カテゴリー別 平均スコア",
     marginDistributionTitle: "利益率の分布",
     profitByProductTitle: "商品別 推定利益",
     count: "件数",
-    avgScore: "平均Score",
+    avgScore: "平均スコア",
     profit: "推定利益",
     brandTitle: "ブランド・競合分析",
-    brandDescription: "ブランド単位で平均Score・利益率・推定利益合計・競合水準・OEM 比率を集計します。",
+    brandDescription: "ブランド単位で平均スコア・利益率・推定利益合計・競合水準・OEM 比率を集計します。",
     brandColumn: "ブランド",
     products: "商品数",
     avgMargin: "平均利益率",
@@ -666,7 +803,7 @@ const ja: Messages = {
     highMargin: "総コスト控除後でも利益率が高い",
     priceGap: "日中の価格差が大きい",
     lowCompetition: "販売先市場の競合が少ない",
-    demandRising: "販売先市場で需要が上昇している",
+    highDemand: "販売先市場の需要指数が高い",
     seasonalPeak: "季節需要のピークが近い",
     stableSupply: "仕入れが安定しており調達しやすい",
     highRisk: "規制・輸送リスクが高いため確認が必要",
@@ -674,116 +811,183 @@ const ja: Messages = {
 };
 
 const zh: Messages = {
-  common: { all: "全部", viewRanking: "查看排行", dataConfidence: "数据可信度", high: "高", medium: "中", low: "低" },
+  common: { all: "全部", viewDetail: "查看详情", high: "高", medium: "中", low: "低", saved: "已保存。" },
+  nav: {
+    groups: { research: "调研", workspace: "工作区" },
+    items: {
+      dashboard: "仪表盘",
+      research: "商品调研",
+      opportunities: "商机排行",
+      products: "商品列表",
+      seasonal: "季节商机",
+      markets: "市场对比",
+      analytics: "数据分析",
+      watchlists: "关注列表",
+      alerts: "提醒",
+      settings: "计算条件",
+    },
+    newResearch: "新建调研",
+    search: "搜索页面",
+    searchPlaceholder: "输入页面名称",
+    searchEmpty: "没有匹配的页面。",
+  },
+  account: {
+    guest: "未登录",
+    guestHint: "登录后即可保存",
+    login: "登录",
+    logout: "退出登录",
+    register: "注册账号",
+    loginTitle: "登录",
+    loginDescription: "使用关注列表、提醒和计算条件需要登录。",
+    registerTitle: "注册账号",
+    registerDescription: "使用邮箱和密码注册。",
+    email: "邮箱",
+    password: "密码",
+    confirmPassword: "确认密码",
+    invalidEmail: "邮箱格式不正确。",
+    passwordTooShort: "请输入至少 8 个字符。",
+    passwordMismatch: "两次输入的密码不一致。",
+    wrongCredentials: "邮箱或密码不正确。",
+    noAccount: "还没有账号？",
+    haveAccount: "已有账号？",
+    demoNotice: "演示版没有登录功能，可直接使用。",
+    openDemo: "打开演示",
+    signInRequired: "需要登录",
+    signInRequiredDescription: "此页面的内容按账号保存。",
+  },
+  demo: {
+    partial: "标有「虚构数据」的商品为示例数据，也计入汇总。",
+    title: "演示模式",
+    description: (date) => `商品、价格与评价均为虚构数据（计算日期 ${date}）。`,
+    badge: "虚构数据",
+    syntheticSeries: "并非实际记录，而是为演示生成的数据。",
+  },
+  preferences: {
+    title: "显示设置",
+    description: "更改在此浏览器中的外观。",
+    preset: "配色",
+    font: "字体",
+    themeMode: "明暗",
+    light: "浅色",
+    dark: "深色",
+    system: "自动",
+    pageLayout: "页面宽度",
+    centered: "居中",
+    fullWidth: "全宽",
+    navbar: "页眉",
+    sticky: "固定",
+    scroll: "滚动",
+    sidebar: "侧边栏",
+    inset: "内嵌",
+    standard: "标准",
+    floating: "悬浮",
+    collapse: "侧边栏收起时",
+    icon: "图标",
+    offcanvas: "隐藏",
+    reset: "恢复默认",
+    switchTheme: (current) => `切换明暗（当前：${current}）`,
+  },
+  errors: {
+    unauthorized: "登录已过期，请重新登录。",
+    conflict: "该邮箱已注册。",
+    notFound: "未找到对象。",
+    rateLimited: "操作过于频繁，请稍后再试。",
+    invalid: "请检查输入内容。",
+    unavailable: "无法连接服务器，请稍后再试。",
+    pageTitle: "无法获取数据",
+    pageDescription: "无法连接服务器，或处理失败。",
+    retry: "重新加载",
+    notFoundTitle: "页面不存在",
+    notFoundDescription: "网址可能已变更或被删除。",
+    goHome: "返回仪表盘",
+  },
   language: { label: "语言", ja: "日语", zh: "中文" },
   pageHeaders: {
-    dashboard: {
-      title: "仪表盘",
-      description: "在一屏内掌握今天哪些商品有商机。俯瞰优质商品、贸易方向与利润机会。",
-    },
+    dashboard: { title: "仪表盘", description: "汇总当前的优质商品，以及往日本还是中国销售更有利。" },
     opportunities: {
       title: "商机排行",
-      description: "按 Opportunity Score 排序的优质商品排行。不仅看价差，还结合全成本估算利润与贸易方向进行评估。",
+      description: "按得分排序。得分综合了扣除运费、税费与手续费后的预估利润，以及需求和竞争等因素。",
     },
-    research: {
-      title: "AI 调研",
-      description: "输入品类即可开始跨境商品调研。AI 将自动完成从品类拆解到 Opportunity Score 的全流程。",
-    },
-    productDetail: {
-      title: "商品详情",
-      description: "展示日本市场与中国市场的对比、基于全成本的利润明细，以及 AI 判定的商机理由。",
-    },
-    products: {
-      title: "商品库",
-      description: "已调研的商品数据库。选择商品即可查看详情与利润模拟。",
-    },
-    markets: {
-      title: "市场对比",
-      description: "按品类对比日本市场与中国市场。从平均价格、竞争与需求把握更有利的方向。",
-    },
-    seasonal: {
-      title: "季节商机",
-      description: "提前布局季节性需求。基于规则预测需求高峰与建议采购时期。",
-    },
-    analytics: {
-      title: "数据分析",
-      description: "可视化贸易方向、品类、利润率与预估利润的分布。",
-    },
-    watchlists: {
-      title: "关注列表",
-      description: "保存需要监控的品类与商品。将按设定的频率自动重新调研。",
-    },
-    alerts: {
-      title: "提醒",
-      description: "当 Score 上升或季节需求临近等商机发生变化时进行通知。",
-    },
-    settings: {
-      title: "设置",
-      description: "设置汇率、成本、利润率/Score 阈值、通知与监控频率。数值保存在本浏览器中。",
-    },
+    research: { title: "商品调研", description: "指定品类与条件，从已登记的商品中寻找商机。" },
+    products: { title: "商品列表", description: "已登记的商品。选择商品即可查看详情与利润模拟。" },
+    markets: { title: "市场对比", description: "按品类比较日本与中国的价格、竞争与需求。" },
+    seasonal: { title: "季节商机", description: "季节商品的需求高峰，以及建议开始采购的月份。" },
+    analytics: { title: "数据分析", description: "按贸易方向、品类、利润率与品牌查看趋势。" },
+    watchlists: { title: "关注列表", description: "定期评估已登记的品类与商品，符合条件时通过提醒通知。" },
+    alerts: { title: "提醒", description: "关注的商品满足条件，或季节高峰临近时的通知。" },
+    settings: { title: "计算条件", description: "汇率、运费与手续费等前提，会应用到您页面上的所有利润与得分。" },
   },
   watchlists: {
     categoriesTitle: "监控品类",
     productsTitle: "监控商品",
-    addCategory: "添加",
-    addPlaceholder: "输入品类名称",
+    categoryLabel: "品类名称",
+    productLabel: "商品",
+    add: "添加",
+    addPlaceholder: "例如：キャンプ用品",
+    selectProduct: "选择商品",
     remove: "移除",
     emptyCategories: "暂无监控中的品类。",
     emptyProducts: "暂无监控中的商品。",
   },
   alerts: {
-    newOpportunity: "🔥 新商机",
-    seasonApproaching: "🌱 季节需求临近",
-    reasonsLabel: "理由",
-    recommendedResearch: "建议调研时期",
-    empty: "当前没有提醒。",
+    newOpportunity: "满足条件的商品",
+    scoreImproved: "得分上升",
+    seasonApproaching: "季节高峰临近",
+    markRead: "标为已读",
+    unread: "未读",
+    empty: "暂无提醒",
+    emptyDescription: "关注的商品满足条件时会显示在这里。",
+    notified: (date) => `${date} 通知`,
   },
   settings: {
     fxTitle: "汇率",
-    costTitle: "默认成本",
-    thresholdTitle: "阈值",
-    notificationTitle: "通知与监控",
-    exchangeRate: "汇率 (CNY→JPY)",
-    exchangeRateHint: "每 1 元对应的日元",
-    intlShipping: "默认 国际运费",
-    domesticShipping: "默认 国内运费",
-    importTaxRate: "关税・税率 (%)",
-    platformFeeRate: "销售手续费率 (%)",
-    minMargin: "最低利润率 (%)",
-    minScore: "最低 Opportunity Score",
-    emailAlerts: "邮件提醒",
-    monitorFrequency: "监控频率",
-    frequency: { daily: "每天", weekly: "每周", monthly: "每月" },
+    costTitle: "成本",
+    costDescription: "留空的项目使用标准值。",
+    thresholdTitle: "提醒与调研的标准",
+    thresholdDescription: "用作发出提醒的下限，以及调研的初始条件。",
+    exchangeRate: "汇率（1 元兑日元）",
+    exchangeRateHint: "用于将中国价格换算为日元。",
+    intlShipping: "国际运费（日元）",
+    domesticShipping: "国内运费（日元）",
+    importTaxRate: "关税与税率（%）",
+    platformFeeRate: "平台手续费率（%）",
+    minMargin: "最低利润率（%）",
+    minScore: "最低得分",
+    standardValue: (value) => `标准：${value}`,
+    standardBySize: (small, medium, large) => `标准：小 ${small}・中 ${medium}・大 ${large}`,
+    invalidValue: "请输入范围内的数值。",
     save: "保存",
-    reset: "恢复默认值",
-    saved: "设置已保存。",
+    clear: "恢复标准值",
+    unavailableInDemo: "演示模式下无法修改",
+    unavailableInDemoDescription: "修改计算条件需要连接后端并登录。",
   },
   dashboard: {
     kpi: {
-      totalProducts: "调研商品数",
+      totalProducts: "登记商品数",
       promising: "优质商品数",
       jpToCn: "日本 → 中国",
       cnToJp: "中国 → 日本",
       seasonal: "季节商品",
-      avgMargin: "平均利润率",
+      avgMargin: "优质商品利润率",
     },
-    topOpportunities: "🔥 今日推荐商机",
+    topOpportunities: "今日推荐商机",
     topPriceGap: "价差 Top",
     topMargin: "利润率 Top",
-    topDemand: "需求上升 Top",
+    topDemand: "需求指数 Top",
     topSeasonal: "季节前瞻 Top",
     viewAll: "查看全部",
     demandIndex: "需求指数",
   },
   opportunities: {
     rankingTitle: "商机排行",
-    sortByScore: "按 Score 排序",
+    previousPage: "上一页",
+    nextPage: "下一页",
     showingCount: (count) => `正在显示 ${count} 条商机`,
     empty: "没有符合条件的商机。",
     summary: {
-      total: "优质商品数",
+      total: "登记商品数",
       totalHint: (exportN, importN) => `日→中 ${exportN} ・ 中→日 ${importN}`,
-      avgScore: "平均 Opportunity Score",
+      avgScore: "平均商机得分",
       avgScoreHint: "优势方向的平均值",
       avgMargin: "平均利润率",
       avgMarginHint: (avgProfit) => `平均预估利润 ${avgProfit}`,
@@ -802,101 +1006,92 @@ const zh: Messages = {
       risk: "风险",
       match: "匹配",
       confidence: (value) => `可信度 ${value}%`,
-      score: "Score",
+      score: "得分",
     },
   },
   research: {
-    formTitle: "AI 商品调研",
-    formDescription: "输入品类后，AI 将横跨日本市场与中国市场，调研跨境商机。",
-    categoryLabel: "您想找什么？",
-    categoryPlaceholder: "例如：露营用品",
-    directionLegend: "目标贸易方向",
-    includeLegend: "调研范围包含",
-    includeSeasonal: "包含季节商品",
-    includeOem: "包含 OEM 候选",
-    includeSimilar: "包含相似商品",
+    formTitle: "指定条件",
+    formDescription: "按品类与条件筛选已登记的商品。",
+    categoryLabel: "品类",
+    categoryPlaceholder: "例如：キャンプ用品、ランタン",
+    directionLegend: "贸易方向",
+    includeLegend: "包含的商品",
+    includeSeasonal: "季节商品",
+    includeOem: "OEM 候选",
+    includeSimilar: "相似商品之间的比较",
     minMargin: "最低利润率",
-    minScore: "最低 Opportunity Score",
-    start: "开始 AI 调研",
+    minScore: "最低得分",
+    start: "开始调研",
+    running: "调研中",
     directionBoth: "双向",
-    stageNames: {
-      category: "品类解析",
-      discovery: "获取候选商品",
-      japan: "日本市场调研",
-      china: "中国市场调研",
-      matching: "商品匹配",
-      fx: "汇率换算",
-      cost: "成本计算",
-      seasonality: "季节性分析",
-      score: "Opportunity Score 计算",
-    },
-    runningTitle: "调研进行中",
-    runningDescription: (category) => `正在分析「${category}」。AI 将按顺序处理各个阶段。`,
-    progress: "进度",
-    resultTitle: "调研完成",
-    resultDescription: (category, analyzed, found) =>
-      `针对「${category}」分析了 ${analyzed} 件商品，发现 ${found} 条优质商机。`,
-    statsAnalyzed: "分析商品数",
-    statsFound: "优质商品数",
-    statsJpToCn: "日本 → 中国",
-    statsCnToJp: "中国 → 日本",
-    reset: "调整条件重新搜索",
-    viewOpportunities: "查看优质商品排行",
-    decompositionTitle: "AI 品类拆解",
+    resultTitle: (category) => `「${category}」的结果`,
+    resultDescription: (analyzed, found) => `在已登记的 ${analyzed} 个商品中，有 ${found} 个符合条件。`,
+    noDataTitle: "该品类暂无商品数据",
+    noDataDescription: (category) => `尚未登记属于「${category}」的商品。导入数据后即可调研。`,
+    noMatchTitle: "没有符合条件的商品",
+    noMatchDescription: "降低最低利润率或最低得分后可能会有结果。",
+    matchesTitle: "符合条件的商品",
+    statsAnalyzed: "调研商品",
+    statsFound: "符合条件",
+    reset: "修改条件重新调研",
+    decompositionTitle: "品类细分",
+    decompositionDescription: "可作为调研对象的商品类型。",
     sourceAi: "AI 生成",
-    sourceRule: "规则生成",
+    sourceRule: "固定列表",
   },
   productDetail: {
     notFound: "未找到该商品。",
     backToRanking: "返回排行",
     model: "型号",
-    matchScore: "Match Score",
-    opportunityScore: "Opportunity Score",
+    matchScore: "匹配度",
+    opportunityScore: "商机得分",
     japanMarket: "日本市场",
     chinaMarket: "中国市场",
     salesPrice: "销售价格",
     competitors: "竞争卖家",
     demand: "需求指数",
     reviews: "评价数",
-    profitTitle: "利润模拟",
-    profitDescription: "基于全成本的预估利润。不是简单的价差，而是扣除运费、税金与手续费后计算得出。",
+    sellSide: "销售地",
+    buySide: "采购地",
     purchasePrice: "进货价格",
     intlShipping: "国际运费",
     domesticShipping: "国内运费",
-    importTax: "关税与税金",
-    platformFee: "销售手续费",
+    importTaxRate: "关税与税率（%）",
+    platformFeeRate: "平台手续费率（%）",
     packaging: "包装费",
-    other: "其他费用",
-    totalCost: "总成本",
+    otherRate: "其他（售价的%）",
     sellPrice: "销售价格",
     estimatedProfit: "预估利润",
     margin: "利润率",
     roi: "ROI",
     breakEven: "盈亏平衡价",
-    aiTitle: "AI 判定的商机理由",
-    aiDescription: "展示 AI 的判断依据。最终能否销售，请核对各国法规与平台规则。",
-    confidenceMatch: "匹配可信度",
-    confidencePrice: "价格可信度",
-    confidenceProfit: "利润可信度",
+    reasonsTitle: "判定为优质商品的理由",
+    reasonsDescription: "根据价格、竞争、需求与季节数据按规则判定。能否销售请确认各国法规与平台规则。",
+    noReasons: "未发现明显优势。",
+    cautionTitle: "注意事项",
+    dataTitle: "数据来源",
+    dataSource: "来源",
+    demoSource: "演示用示例",
+    dataRetrieved: "获取日期",
   },
   forecast: {
-    historyTitle: "价格与需求走势",
-    historyDescription: "过去 12 个月的中日价格与需求指数（合成数据）。",
-    forecastTitle: "价格与需求预测",
-    forecastDescription: "以优势方向的销售市场为对象，基于趋势与季节性预测未来 6 个月。",
-    priceForecast: "价格预测",
-    demandForecast: "需求预测",
-    japanPrice: "日本价格",
-    chinaPrice: "中国价格",
-    actual: "实际",
-    forecastLabel: "预测",
-    confidence: "预测可信度",
-    trend: "趋势",
+    historyTitle: "价格走势",
+    historyDescription: (months) => `过去 ${months} 个月的中日价格（换算为日元）`,
+    historyEmpty: "暂无价格记录。",
+    priceForecast: "价格展望",
+    demandForecast: "需求指数展望",
+    marketLabel: { JP: "日本市场", CN: "中国市场" },
+    method: "将过去的趋势与季节波动直接向后延伸的参考值。",
+    japanPrice: "日本",
+    chinaPrice: "中国",
+    actual: "迄今",
+    forecastLabel: "展望",
+    fit: (value) => `对过去的拟合度 ${value}%`,
     trendUp: "上升趋势",
     trendDown: "下降趋势",
     trendFlat: "持平",
-    perMonth: "/月",
-    demandUnit: "需求指数",
+    notEnough: "历史数据不足，无法给出展望",
+    notEnoughDescription: (available, required) => `需要 ${required} 个月的数据（目前 ${available} 个月）。`,
   },
   oem: {
     title: "OEM 分析",
@@ -920,13 +1115,15 @@ const zh: Messages = {
   },
   reviews: {
     title: "评价分析",
-    description: "根据需求、风险与评价数量推断各观点的评分（合成数据）。",
+    description: "仅为界面示例，并非对真实评价的分析结果。",
+    notConnected: "尚未连接评价内容",
+    notConnectedDescription: "连接评价来源后，即可显示各维度的评分。",
     overall: "综合评分",
     positive: "正面",
     neutral: "中立",
     negative: "负面",
-    sampleSize: "评价数量",
-    mentions: "提及数",
+    sampleSize: "评价",
+    mentions: "提及",
     aspects: {
       quality: "品质",
       price: "价格",
@@ -936,16 +1133,9 @@ const zh: Messages = {
       usability: "易用性",
     },
   },
-  imageComparison: {
-    title: "图片比较",
-    description: "推断中日商品图片的一致度。",
-    similarity: "预估图片一致度",
-    unavailable: "因未获取图片，为基于匹配信息的推断值。",
-    verdict: { sameProduct: "同一商品", likelySame: "可能同一", different: "可能不同" },
-  },
   keywords: {
     title: "关键词差异分析",
-    description: "按商品名称的共同关键词比较中日市场强度。一侧强、另一侧薄弱，越可能是商机。",
+    description: "按商品名称中的共同词语，根据已登记商品的需求、评价与竞争比较中日市场的强弱，并非搜索量。",
     keyword: "关键词",
     products: "商品数",
     jpStrength: "日本强度",
@@ -973,22 +1163,22 @@ const zh: Messages = {
     urgency: { hot: "30天内", soon: "60天内", watch: "90天内", later: "90天以上" },
     peak: "需求高峰",
     recommendedBuy: "建议采购时期",
-    currentScore: "当前Score",
-    predictedScore: "预测Score",
+    currentScore: "当前得分",
+    predictedScore: "高峰期预估",
     daysToPeak: (days) => `距高峰 ${days}天`,
     monthLabel: (month) => `${month}月`,
     empty: "暂无季节商品。",
   },
   analytics: {
     directionSplitTitle: "贸易方向构成",
-    subCategoryScoreTitle: "分品类 平均Score",
+    subCategoryScoreTitle: "各品类平均得分",
     marginDistributionTitle: "利润率分布",
     profitByProductTitle: "分商品 预估利润",
     count: "数量",
-    avgScore: "平均Score",
+    avgScore: "平均得分",
     profit: "预估利润",
     brandTitle: "品牌・竞争分析",
-    brandDescription: "按品牌汇总平均Score、利润率、预估利润合计、竞争水平与 OEM 比例。",
+    brandDescription: "按品牌汇总平均得分、利润率、预估利润合计、竞争水平与 OEM 比例。",
     brandColumn: "品牌",
     products: "商品数",
     avgMargin: "平均利润率",
@@ -1015,7 +1205,7 @@ const zh: Messages = {
     highMargin: "扣除全成本后利润率依然较高",
     priceGap: "日中之间价差较大",
     lowCompetition: "销售市场竞争较少",
-    demandRising: "销售市场需求正在上升",
+    highDemand: "销售市场的需求指数较高",
     seasonalPeak: "季节性需求高峰临近",
     stableSupply: "货源稳定，便于采购",
     highRisk: "监管与运输风险较高，需要确认",

@@ -94,7 +94,12 @@ class Economics(CamelModel):
     estimated_profit: int
     margin_rate: float
     roi: float
-    break_even_sell_price: int
+    # 売価に比例する手数料だけで 100% を超える設定では、いくらで売っても黒字にならないため null。
+    break_even_sell_price: int | None
+    # 売価・仕入価格を変えて計算し直すための料率。
+    import_tax_rate: float
+    platform_fee_rate: float
+    other_rate: float
 
 
 class Opportunity(CamelModel):
@@ -177,25 +182,6 @@ class ResearchRun(ResearchJob):
     """実行直後の応答。条件に合った商品そのものを含む。"""
 
     matches: list[Opportunity]
-
-
-class ProfitSimulateRequest(CamelModel):
-    sell_price: int
-    purchase_price: int
-    intl_shipping: int = 0
-    domestic_shipping: int = 0
-    import_tax: int = 0
-    platform_fee: int = 0
-    packaging: int = 0
-    other: int = 0
-
-
-class ProfitSimulateResponse(CamelModel):
-    total_cost: int
-    estimated_profit: int
-    margin_rate: float
-    roi: float
-    break_even_sell_price: int
 
 
 class MarketAggregate(CamelModel):

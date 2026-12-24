@@ -38,6 +38,9 @@
       "!node_modules",
       "!.next",
       "!dist",
+      "!src/lib/api/openapi.json",
+      "!src/lib/api/schema.d.ts",
+      "!src/data/demo.json",
       "!out",
       "!src/components/ui",
       "!src/components/calendar"

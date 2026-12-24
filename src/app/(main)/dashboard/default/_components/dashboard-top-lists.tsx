@@ -3,11 +3,10 @@
 import Link from "next/link";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { SeasonalOpportunity, TopListItem } from "@/lib/api/types";
+import { formatPercent } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import type { TopListItem } from "@/lib/research/dashboard";
-import { formatPercent } from "@/lib/research/format";
-import type { SeasonalOpportunity } from "@/lib/research/seasonal";
 
 function MiniList({
   title,

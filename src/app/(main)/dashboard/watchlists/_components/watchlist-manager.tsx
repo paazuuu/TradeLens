@@ -2,161 +2,144 @@
 
 import * as React from "react";
 
-import { Plus, X } from "lucide-react";
+import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
+import { Plus, X } from "lucide-react";
+import { toast } from "sonner";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import type { WatchItem, WatchKind } from "@/lib/api/types";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { productCatalog } from "@/lib/research/mock-data";
-import { addWatch, loadWatchlist, removeWatch, type WatchItem } from "@/lib/research/watchlist-source";
+import { type ActionResult, addWatch, removeWatch } from "@/server/actions";
 
-export function WatchlistManager() {
+interface WatchlistManagerProps {
+  items: WatchItem[];
+  products: { id: string; name: string }[];
+}
+
+export function WatchlistManager({ items, products }: WatchlistManagerProps) {
   const { m } = useI18n();
+  const w = m.watchlists;
+  const [category, setCategory] = React.useState("");
+  const [productId, setProductId] = React.useState("");
+  const [isPending, startTransition] = React.useTransition();
 
-  const [items, setItems] = React.useState<WatchItem[]>([]);
-  const [categoryInput, setCategoryInput] = React.useState("");
-  const [productSelect, setProductSelect] = React.useState("");
+  const watched = new Set(items.filter((item) => item.kind === "product").map((item) => item.value));
 
-  React.useEffect(() => {
-    let cancelled = false;
-    void loadWatchlist().then((loaded) => {
-      if (!cancelled) setItems(loaded);
+  function run(operation: () => Promise<ActionResult>, onSuccess?: () => void) {
+    startTransition(async () => {
+      const result = await operation();
+      if (result.ok) onSuccess?.();
+      else toast.error(m.errors[result.error]);
     });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const categoryItems = items.filter((item) => item.kind === "category");
-  const productItems = items.filter((item) => item.kind === "product");
-  const watchedProductValues = new Set(productItems.map((item) => item.value));
-  const availableProducts = productCatalog.filter((entry) => !watchedProductValues.has(entry.id));
-
-  async function handleAddCategory() {
-    const value = categoryInput.trim();
-    if (value.length === 0) return;
-    setItems(await addWatch("category", value));
-    setCategoryInput("");
   }
 
-  async function handleAddProduct() {
-    if (productSelect.length === 0) return;
-    setItems(await addWatch("product", productSelect));
-    setProductSelect("");
-  }
+  const add = (kind: WatchKind, value: string, clear: () => void) => run(() => addWatch({ kind, value }), clear);
 
-  async function handleRemove(item: WatchItem) {
-    setItems(await removeWatch(item));
+  function renderItems(kind: WatchKind, emptyText: string) {
+    const shown = items.filter((item) => item.kind === kind);
+    if (shown.length === 0) return <p className="text-muted-foreground text-sm">{emptyText}</p>;
+    return (
+      <ul className="flex flex-col divide-y">
+        {shown.map((item) => (
+          <li className="flex items-center justify-between gap-2 py-1.5 text-sm" key={item.id}>
+            {kind === "product" ? (
+              <Link className="truncate hover:underline" href={`/dashboard/products/${item.value}`}>
+                {item.label}
+              </Link>
+            ) : (
+              <span className="truncate">{item.label}</span>
+            )}
+            <Button
+              aria-label={`${w.remove}: ${item.label}`}
+              disabled={isPending}
+              onClick={() => run(() => removeWatch(item.id))}
+              size="icon-sm"
+              variant="ghost"
+            >
+              <X />
+            </Button>
+          </li>
+        ))}
+      </ul>
+    );
   }
 
   return (
     <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">{m.watchlists.categoriesTitle}</CardTitle>
+          <CardTitle className="text-base">{w.categoriesTitle}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <form
-            className="flex gap-2"
             onSubmit={(event) => {
               event.preventDefault();
-              void handleAddCategory();
+              add("category", category, () => setCategory(""));
             }}
           >
-            <Input
-              onChange={(event) => setCategoryInput(event.target.value)}
-              placeholder={m.watchlists.addPlaceholder}
-              value={categoryInput}
-            />
-            <Button type="submit" variant="outline">
-              <Plus />
-              {m.watchlists.addCategory}
-            </Button>
+            <Field>
+              <FieldLabel htmlFor="watch-category">{w.categoryLabel}</FieldLabel>
+              <div className="flex gap-2">
+                <Input
+                  id="watch-category"
+                  maxLength={100}
+                  onChange={(event) => setCategory(event.target.value)}
+                  placeholder={w.addPlaceholder}
+                  value={category}
+                />
+                <Button disabled={isPending || category.trim() === ""} type="submit" variant="outline">
+                  <Plus data-icon="inline-start" />
+                  {w.add}
+                </Button>
+              </div>
+            </Field>
           </form>
-
-          {categoryItems.length === 0 ? (
-            <p className="text-muted-foreground text-sm">{m.watchlists.emptyCategories}</p>
-          ) : (
-            <div className="flex flex-wrap gap-2">
-              {categoryItems.map((item) => (
-                <Badge className="gap-1 py-1 pr-1 pl-2.5" key={item.key} variant="secondary">
-                  {item.value}
-                  <button
-                    aria-label={`${m.watchlists.remove}: ${item.value}`}
-                    className="grid size-4 place-items-center rounded-sm hover:bg-foreground/10"
-                    onClick={() => void handleRemove(item)}
-                    type="button"
-                  >
-                    <X className="size-3" />
-                  </button>
-                </Badge>
-              ))}
-            </div>
-          )}
+          {renderItems("category", w.emptyCategories)}
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">{m.watchlists.productsTitle}</CardTitle>
+          <CardTitle className="text-base">{w.productsTitle}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <div className="flex gap-2">
-            <NativeSelect
-              className="w-full flex-1"
-              onChange={(event) => setProductSelect(event.target.value)}
-              value={productSelect}
-            >
-              <NativeSelectOption value="">—</NativeSelectOption>
-              {availableProducts.map((entry) => (
-                <NativeSelectOption key={entry.id} value={entry.id}>
-                  {entry.name}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
-            <Button
-              disabled={productSelect.length === 0}
-              onClick={() => void handleAddProduct()}
-              type="button"
-              variant="outline"
-            >
-              <Plus />
-              {m.watchlists.addCategory}
-            </Button>
-          </div>
-
-          {productItems.length === 0 ? (
-            <p className="text-muted-foreground text-sm">{m.watchlists.emptyProducts}</p>
-          ) : (
-            <ul className="flex flex-col gap-2">
-              {productItems.map((item) => {
-                const entry = productCatalog.find((e) => e.id === item.value);
-                return (
-                  <li className="flex items-center justify-between gap-2 text-sm" key={item.key}>
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      {entry ? (
-                        <span className="shrink-0 text-muted-foreground text-xs">
-                          {m.labels.directionShort[entry.bestDirection]}
-                        </span>
-                      ) : null}
-                      <span className="truncate">{entry ? entry.name : item.value}</span>
-                    </span>
-                    <Button
-                      aria-label={`${m.watchlists.remove}: ${entry ? entry.name : item.value}`}
-                      onClick={() => void handleRemove(item)}
-                      size="icon-sm"
-                      variant="ghost"
-                    >
-                      <X />
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              add("product", productId, () => setProductId(""));
+            }}
+          >
+            <Field>
+              <FieldLabel htmlFor="watch-product">{w.productLabel}</FieldLabel>
+              <div className="flex gap-2">
+                <NativeSelect
+                  className="w-full min-w-0 flex-1"
+                  id="watch-product"
+                  onChange={(event) => setProductId(event.target.value)}
+                  value={productId}
+                >
+                  <NativeSelectOption value="">{w.selectProduct}</NativeSelectOption>
+                  {products
+                    .filter((product) => !watched.has(product.id))
+                    .map((product) => (
+                      <NativeSelectOption key={product.id} value={product.id}>
+                        {product.name}
+                      </NativeSelectOption>
+                    ))}
+                </NativeSelect>
+                <Button disabled={isPending || productId === ""} type="submit" variant="outline">
+                  <Plus data-icon="inline-start" />
+                  {w.add}
+                </Button>
+              </div>
+            </Field>
+          </form>
+          {renderItems("product", w.emptyProducts)}
         </CardContent>
       </Card>
     </div>

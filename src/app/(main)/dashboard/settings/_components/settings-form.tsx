@@ -2,176 +2,155 @@
 
 import * as React from "react";
 
-import { Check, RotateCcw, Save } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { Switch } from "@/components/ui/switch";
-import { getSettings, putSettings, type SettingsPayload } from "@/lib/api/settings";
+import { Spinner } from "@/components/ui/spinner";
+import type { SettingsDefaults, SettingsView, UserSettings } from "@/lib/api/types";
+import { formatJpy } from "@/lib/format";
+import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
-import { getLocalStorageValue, setLocalStorageValue } from "@/lib/local-storage.client";
-import {
-  DEFAULT_SETTINGS,
-  type MonitorFrequency,
-  parseSettings,
-  SETTINGS_STORAGE_KEY,
-  type UserSettings,
-} from "@/lib/research/settings";
+import { DEFAULT_MIN_MARGIN, DEFAULT_MIN_SCORE, userSettingsSchema } from "@/lib/research";
+import { saveSettings } from "@/server/actions";
 
-type NumberKey = Exclude<keyof UserSettings, "emailAlerts" | "monitorFrequency">;
+type SettingKey = keyof UserSettings;
+type Draft = Record<SettingKey, string>;
 
-function toPayload(settings: UserSettings): SettingsPayload {
-  return {
-    exchangeRate: settings.exchangeRate,
-    intlShipping: settings.intlShipping,
-    domesticShipping: settings.domesticShipping,
-    importTaxRate: settings.importTaxRate,
-    platformFeeRate: settings.platformFeeRate,
-    minMargin: settings.minMargin,
-    minScore: settings.minScore,
-  };
+/** 標準値そのままの状態。空欄（null）は標準値に従うことを表す。 */
+const STANDARD: UserSettings = {
+  exchangeRate: null,
+  intlShipping: null,
+  domesticShipping: null,
+  importTaxRate: null,
+  platformFeeRate: null,
+  minMargin: DEFAULT_MIN_MARGIN,
+  minScore: DEFAULT_MIN_SCORE,
+};
+
+const SETTING_KEYS = Object.keys(STANDARD) as SettingKey[];
+
+function toDraft(settings: UserSettings): Draft {
+  return Object.fromEntries(SETTING_KEYS.map((key) => [key, settings[key]?.toString() ?? ""])) as Draft;
 }
 
-export function SettingsForm() {
+function fromDraft(draft: Draft): Record<SettingKey, number | null> {
+  return Object.fromEntries(
+    SETTING_KEYS.map((key) => [key, draft[key].trim() === "" ? null : Number(draft[key])]),
+  ) as Record<SettingKey, number | null>;
+}
+
+function shippingHint(rates: SettingsDefaults["intlShipping"], s: Messages["settings"]): string {
+  return s.standardBySize(formatJpy(rates.S), formatJpy(rates.M), formatJpy(rates.L));
+}
+
+export function SettingsForm({ view }: { view: SettingsView }) {
   const { m } = useI18n();
   const s = m.settings;
+  const { defaults } = view;
+  const [draft, setDraft] = React.useState<Draft>(() => toDraft(view.settings));
+  const [invalid, setInvalid] = React.useState<ReadonlySet<PropertyKey>>(new Set());
+  const [isPending, startTransition] = React.useTransition();
 
-  const [settings, setSettings] = React.useState<UserSettings>(DEFAULT_SETTINGS);
-  const [savedAt, setSavedAt] = React.useState<number | null>(null);
-
-  // 初回マウント: localStorage を基準にし、API があれば数値項目を上書きする。
-  React.useEffect(() => {
-    let cancelled = false;
-    const local = parseSettings(getLocalStorageValue(SETTINGS_STORAGE_KEY));
-    setSettings(local);
-    void getSettings().then((remote) => {
-      if (cancelled || remote === null) return;
-      setSettings((prev) => ({ ...prev, ...remote }));
+  function save(next: Draft) {
+    const parsed = userSettingsSchema.safeParse(fromDraft(next));
+    setInvalid(new Set(parsed.error?.issues.map((issue) => issue.path[0]) ?? []));
+    if (!parsed.success) return;
+    startTransition(async () => {
+      const result = await saveSettings(parsed.data);
+      if (result.ok) toast.success(m.common.saved);
+      else toast.error(m.errors[result.error]);
     });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  function updateNumber(key: NumberKey, raw: string) {
-    const value = Number(raw);
-    setSettings((prev) => ({ ...prev, [key]: Number.isFinite(value) && value >= 0 ? value : 0 }));
   }
 
-  function handleSave() {
-    setLocalStorageValue(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
-    // 認証済みなら DB のグローバル設定にも反映（計算に反映される）。
-    void putSettings(toPayload(settings));
-    setSavedAt(Date.now());
-  }
-
-  function handleReset() {
-    setSettings(DEFAULT_SETTINGS);
-    setLocalStorageValue(SETTINGS_STORAGE_KEY, JSON.stringify(DEFAULT_SETTINGS));
-    setSavedAt(Date.now());
-  }
-
-  const numberField = (key: NumberKey, label: string, hint?: string) => (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={`setting-${key}`}>{label}</Label>
-      <Input
-        className="tabular-nums"
-        id={`setting-${key}`}
-        inputMode="numeric"
-        min={0}
-        onChange={(event) => updateNumber(key, event.target.value)}
-        type="number"
-        value={settings[key]}
-      />
-      {hint ? <span className="text-muted-foreground text-xs">{hint}</span> : null}
-    </div>
-  );
+  const groups: {
+    title: string;
+    description: string;
+    fields: { key: SettingKey; label: string; hint?: string }[];
+  }[] = [
+    {
+      title: s.fxTitle,
+      description: s.exchangeRateHint,
+      fields: [{ key: "exchangeRate", label: s.exchangeRate, hint: s.standardValue(String(defaults.exchangeRate)) }],
+    },
+    {
+      title: s.costTitle,
+      description: s.costDescription,
+      fields: [
+        { key: "intlShipping", label: s.intlShipping, hint: shippingHint(defaults.intlShipping, s) },
+        { key: "domesticShipping", label: s.domesticShipping, hint: shippingHint(defaults.domesticShipping, s) },
+        { key: "importTaxRate", label: s.importTaxRate, hint: s.standardValue(`${defaults.importTaxRate}%`) },
+        { key: "platformFeeRate", label: s.platformFeeRate, hint: s.standardValue(`${defaults.platformFeeRate}%`) },
+      ],
+    },
+    {
+      title: s.thresholdTitle,
+      description: s.thresholdDescription,
+      fields: [
+        { key: "minMargin", label: s.minMargin },
+        { key: "minScore", label: s.minScore },
+      ],
+    },
+  ];
 
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
-      <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
-        <Card>
+    <form
+      className="flex max-w-3xl flex-col gap-4 md:gap-6"
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        save(draft);
+      }}
+    >
+      {groups.map((group) => (
+        <Card key={group.title}>
           <CardHeader>
-            <CardTitle className="text-base">{s.fxTitle}</CardTitle>
+            <CardTitle className="text-base">{group.title}</CardTitle>
+            <CardDescription>{group.description}</CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-4">
-            {numberField("exchangeRate", s.exchangeRate, s.exchangeRateHint)}
+          <CardContent>
+            <FieldGroup className="grid grid-cols-1 sm:grid-cols-2">
+              {group.fields.map((field) => (
+                <Field data-invalid={invalid.has(field.key)} key={field.key}>
+                  <FieldLabel htmlFor={field.key}>{field.label}</FieldLabel>
+                  <Input
+                    aria-invalid={invalid.has(field.key)}
+                    id={field.key}
+                    inputMode="decimal"
+                    onChange={(event) => setDraft((prev) => ({ ...prev, [field.key]: event.target.value }))}
+                    step="any"
+                    type="number"
+                    value={draft[field.key]}
+                  />
+                  {field.hint ? <FieldDescription>{field.hint}</FieldDescription> : null}
+                  {invalid.has(field.key) ? <FieldError>{s.invalidValue}</FieldError> : null}
+                </Field>
+              ))}
+            </FieldGroup>
           </CardContent>
         </Card>
+      ))}
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">{s.costTitle}</CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {numberField("intlShipping", s.intlShipping)}
-            {numberField("domesticShipping", s.domesticShipping)}
-            {numberField("importTaxRate", s.importTaxRate)}
-            {numberField("platformFeeRate", s.platformFeeRate)}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">{s.thresholdTitle}</CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {numberField("minMargin", s.minMargin)}
-            {numberField("minScore", s.minScore)}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">{s.notificationTitle}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="setting-emailAlerts">{s.emailAlerts}</Label>
-              <Switch
-                checked={settings.emailAlerts}
-                id="setting-emailAlerts"
-                onCheckedChange={(checked) => setSettings((prev) => ({ ...prev, emailAlerts: checked }))}
-              />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="setting-monitorFrequency">{s.monitorFrequency}</Label>
-              <NativeSelect
-                className="w-full"
-                id="setting-monitorFrequency"
-                onChange={(event) =>
-                  setSettings((prev) => ({ ...prev, monitorFrequency: event.target.value as MonitorFrequency }))
-                }
-                value={settings.monitorFrequency}
-              >
-                <NativeSelectOption value="daily">{s.frequency.daily}</NativeSelectOption>
-                <NativeSelectOption value="weekly">{s.frequency.weekly}</NativeSelectOption>
-                <NativeSelectOption value="monthly">{s.frequency.monthly}</NativeSelectOption>
-              </NativeSelect>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        {savedAt ? (
-          <span className="inline-flex items-center gap-1 text-green-700 text-sm dark:text-green-300">
-            <Check className="size-4" />
-            {s.saved}
-          </span>
-        ) : null}
-        <Button onClick={handleReset} type="button" variant="outline">
-          <RotateCcw />
-          {s.reset}
+      <div className="flex justify-end gap-2">
+        <Button
+          disabled={isPending}
+          onClick={() => {
+            const standard = toDraft(STANDARD);
+            setDraft(standard);
+            save(standard);
+          }}
+          type="button"
+          variant="outline"
+        >
+          {s.clear}
         </Button>
-        <Button onClick={handleSave} type="button">
-          <Save />
+        <Button disabled={isPending} type="submit">
+          {isPending ? <Spinner data-icon="inline-start" /> : null}
           {s.save}
         </Button>
       </div>
-    </div>
+    </form>
   );
 }

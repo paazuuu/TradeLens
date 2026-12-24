@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from .catalog import CatalogEntry
@@ -82,6 +83,10 @@ def derive_economics_for(
         + cost.other
     )
     estimated_profit = sell_price - total_cost
+    # 手数料などは売価に比例するため、売価によらないコストから逆算する。
+    proportional_rate = params.platform_fee_rate + params.other_rate
+    fixed_cost = total_cost - cost.platform_fee - cost.other
+    break_even = math.ceil(fixed_cost / (1 - proportional_rate)) if proportional_rate < 1 else None
     margin_rate = estimated_profit / sell_price if sell_price > 0 else 0.0
     roi = estimated_profit / total_cost if total_cost > 0 else 0.0
 
@@ -92,7 +97,10 @@ def derive_economics_for(
         estimated_profit=estimated_profit,
         margin_rate=margin_rate,
         roi=roi,
-        break_even_sell_price=total_cost,
+        break_even_sell_price=break_even,
+        import_tax_rate=params.import_tax_rate,
+        platform_fee_rate=params.platform_fee_rate,
+        other_rate=params.other_rate,
     )
 
 
