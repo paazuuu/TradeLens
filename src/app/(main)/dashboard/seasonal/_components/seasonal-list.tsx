@@ -58,13 +58,8 @@ export function SeasonalList({ items }: { items: SeasonalOpportunity[] }) {
                 <span className="tabular-nums">{m.seasonal.monthLabel(item.recommendedBuyMonth)}</span>
               </div>
               <div className="flex flex-col gap-0.5">
-                <span className="text-muted-foreground text-xs">
-                  {m.seasonal.currentScore} → {m.seasonal.predictedScore}
-                </span>
-                <span className="tabular-nums">
-                  {item.currentScore} →{" "}
-                  <span className="font-semibold text-green-700 dark:text-green-300">{item.predictedScore}</span>
-                </span>
+                <span className="text-muted-foreground text-xs">{m.seasonal.currentScore}</span>
+                <span className="font-medium tabular-nums">{item.currentScore}</span>
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-muted-foreground text-xs">{m.productDetail.estimatedProfit}</span>

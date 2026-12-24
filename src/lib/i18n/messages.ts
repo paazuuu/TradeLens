@@ -350,7 +350,6 @@ export interface Messages {
     peak: string;
     recommendedBuy: string;
     currentScore: string;
-    predictedScore: string;
     daysToPeak: (days: number) => string;
     monthLabel: (month: number) => string;
     empty: string;
@@ -762,7 +761,6 @@ const ja: Messages = {
     peak: "ピーク時期",
     recommendedBuy: "推奨仕入れ時期",
     currentScore: "現在スコア",
-    predictedScore: "ピーク時の見込み",
     daysToPeak: (days) => `ピークまで ${days}日`,
     monthLabel: (month) => `${month}月`,
     empty: "季節商品はありません。",
@@ -1164,7 +1162,6 @@ const zh: Messages = {
     peak: "需求高峰",
     recommendedBuy: "建议采购时期",
     currentScore: "当前得分",
-    predictedScore: "高峰期预估",
     daysToPeak: (days) => `距高峰 ${days}天`,
     monthLabel: (month) => `${month}月`,
     empty: "暂无季节商品。",

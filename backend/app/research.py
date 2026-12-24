@@ -54,7 +54,6 @@ from .schemas import (
 # 「有望」として数えるスコアの下限。
 PROMISING_SCORE = 60
 _TOP = 5
-_URGENCY_BOOST = {"hot": 12, "soon": 8, "watch": 4, "later": 0}
 
 
 @dataclass(frozen=True)
@@ -285,7 +284,6 @@ def seasonal(items: list[Evaluated], now: datetime) -> list[SeasonalOpportunity]
                 recommended_buy_month=seasonality.recommended_buy_month(entry.seasonality),
                 urgency=urgency,
                 current_score=best.score,
-                predicted_score=min(100, best.score + _URGENCY_BOOST[urgency]),
                 estimated_profit=best.economics.estimated_profit,
             )
         )

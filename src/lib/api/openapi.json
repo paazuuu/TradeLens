@@ -3496,10 +3496,6 @@
             "type": "integer",
             "title": "Currentscore"
           },
-          "predictedScore": {
-            "type": "integer",
-            "title": "Predictedscore"
-          },
           "estimatedProfit": {
             "type": "integer",
             "title": "Estimatedprofit"
@@ -3517,7 +3513,6 @@
           "recommendedBuyMonth",
           "urgency",
           "currentScore",
-          "predictedScore",
           "estimatedProfit"
         ],
         "title": "SeasonalOpportunity"

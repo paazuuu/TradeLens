@@ -4682,7 +4682,6 @@
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 67,
-        "predictedScore": 67,
         "estimatedProfit": 1126
       },
       {
@@ -4696,7 +4695,6 @@
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 48,
-        "predictedScore": 48,
         "estimatedProfit": 143
       },
       {
@@ -4710,7 +4708,6 @@
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 41,
-        "predictedScore": 41,
         "estimatedProfit": 1014
       },
       {
@@ -4724,7 +4721,6 @@
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 40,
-        "predictedScore": 40,
         "estimatedProfit": -306
       },
       {
@@ -4738,7 +4734,6 @@
         "recommendedBuyMonth": 8,
         "urgency": "later",
         "currentScore": 53,
-        "predictedScore": 53,
         "estimatedProfit": 414
       }
     ]
@@ -5041,7 +5036,6 @@
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 67,
-      "predictedScore": 67,
       "estimatedProfit": 1126
     },
     {
@@ -5055,7 +5049,6 @@
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 48,
-      "predictedScore": 48,
       "estimatedProfit": 143
     },
     {
@@ -5069,7 +5062,6 @@
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 41,
-      "predictedScore": 41,
       "estimatedProfit": 1014
     },
     {
@@ -5083,7 +5075,6 @@
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 40,
-      "predictedScore": 40,
       "estimatedProfit": -306
     },
     {
@@ -5097,7 +5088,6 @@
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
-      "predictedScore": 53,
       "estimatedProfit": 414
     },
     {
@@ -5111,7 +5101,6 @@
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
-      "predictedScore": 53,
       "estimatedProfit": 1944
     },
     {
@@ -5125,7 +5114,6 @@
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
-      "predictedScore": 53,
       "estimatedProfit": 1639
     }
   ],

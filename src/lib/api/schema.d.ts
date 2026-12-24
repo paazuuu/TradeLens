@@ -1314,8 +1314,6 @@ export interface components {
             urgency: "hot" | "soon" | "watch" | "later";
             /** Currentscore */
             currentScore: number;
-            /** Predictedscore */
-            predictedScore: number;
             /** Estimatedprofit */
             estimatedProfit: number;
         };

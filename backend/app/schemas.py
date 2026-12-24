@@ -448,7 +448,6 @@ class SeasonalOpportunity(CamelModel):
     recommended_buy_month: int
     urgency: Literal["hot", "soon", "watch", "later"]
     current_score: int
-    predicted_score: int
     estimated_profit: int
 
 
