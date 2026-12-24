@@ -1,5 +1,5 @@
 {
-  "name": "studio-admin",
+  "name": "tradelens",
   "version": "2.2.0",
   "private": true,
   "scripts": {
@@ -15,13 +15,12 @@
     "generate:presets": "ts-node -P tsconfig.scripts.json src/scripts/generate-theme-presets.ts"
   },
   "lint-staged": {
-    "*.{js,ts,jsx,tsx}": ["biome check --write --no-errors-on-unmatched"]
+    "*.{js,ts,jsx,tsx}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
-    "@dnd-kit/abstract": "^0.5.0",
-    "@dnd-kit/helpers": "^0.5.0",
-    "@dnd-kit/react": "^0.5.0",
     "@fullcalendar/react": "^7.0.2",
     "@hookform/resolvers": "^5.9.1",
     "@shadcn/react": "^0.3.0",
@@ -30,7 +29,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "d3-geo": "^3.1.1",
     "date-fns": "^4.4.0",
     "embla-carousel-react": "^8.6.0",
     "geist": "^1.7.2",
@@ -51,7 +49,6 @@
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.6.0",
     "temporal-polyfill": "^1.0.4",
-    "topojson-client": "^3.1.0",
     "vaul": "^1.1.2",
     "zod": "^4.4.3",
     "zustand": "^5.0.15"
@@ -59,11 +56,9 @@
   "devDependencies": {
     "@biomejs/biome": "^2.5.9",
     "@tailwindcss/postcss": "^4.3.3",
-    "@types/d3-geo": "^3.1.1",
     "@types/node": "^22.20.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
-    "@types/topojson-client": "^3.1.5",
     "babel-plugin-react-compiler": "^1.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
