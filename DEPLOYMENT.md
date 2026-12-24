@@ -1,79 +1,58 @@
-# デプロイ手順（STEP 20 本番環境）
-
-`docs/development_plan.md` セクション 87 の構成に対応する。
+# デプロイ手順
 
 ```text
-Frontend : Vercel（Next.js）
-Backend  : Docker（FastAPI）
-Database : PostgreSQL
+ブラウザ ──▶ Next.js（Vercel など）── API_URL ──▶ FastAPI（Docker）──▶ PostgreSQL
 ```
 
-## 全体構成
+ブラウザは API を直接呼びません。ログインの印（トークン）は httpOnly Cookie に入れ、Next.js のサーバーが API へ渡します。
 
-```text
-ブラウザ
-   │
-   ▼
-Vercel（Next.js フロント）  ── NEXT_PUBLIC_API_URL ──▶  Backend API（Docker）
-                                                          │
-                                                          ▼
-                                                     PostgreSQL
-```
-
-秘密情報（API キー・DB 認証情報・AUTH_SECRET）はフロントに置かず、バックエンド側の
-環境変数 / シークレットで管理する（原則: セクション 96）。
-
-## バックエンド（Docker + PostgreSQL）
-
-ローカルまたは VPS/クラウドで一括起動する。
+## バックエンド
 
 ```bash
-# ルートで
-export AUTH_SECRET="$(openssl rand -hex 32)"   # 本番は必ず設定
-# LLM を使う場合のみ:
-# export ANTHROPIC_API_KEY="sk-ant-..."
+export AUTH_SECRET="$(openssl rand -hex 32)"   # 必須。変えると全員がログインし直しになる
+export OPS_TOKEN="$(openssl rand -hex 32)"     # 取り込み・為替・監視 API を使う場合
 docker compose up --build
 ```
 
-- API: http://localhost:8000 （ヘルスチェック `/health`、Swagger `/docs`）
-- PostgreSQL: localhost:5432（ユーザー/パスワード/DB = crossborder）
-- 起動時にテーブル作成と初期シードが自動実行される（`app.main` の lifespan）。
-
-### 主な環境変数（backend）
+- 起動時にテーブルを作り、DB が空なら架空のデモ商品を入れます。実データだけで運用するなら `SEED_DEMO_DATA=false`。
+- API は HTTPS の内側に置いてください。`docker-compose.yml` の DB パスワードは手元用です。公開環境では変えてください。
 
 | 変数 | 説明 | 既定 |
 |---|---|---|
-| `DATABASE_URL` | 接続文字列（例 `postgresql+psycopg://user:pass@host:5432/db`） | `sqlite:///./dev.db` |
-| `CORS_ORIGINS` | 許可オリジン（カンマ区切り） | `http://localhost:3000` |
-| `AUTH_SECRET` | JWT 署名鍵（本番必須） | 開発用の既定値 |
-| `AUTH_TOKEN_TTL_HOURS` | トークン有効期間 | `72` |
-| `ANTHROPIC_API_KEY` | LLM 用（未設定ならルールベース） | 未設定 |
-| `ANTHROPIC_MODEL` | 使用モデル | `claude-opus-5` |
+| `DATABASE_URL` | 例 `postgresql+psycopg://user:pass@host:5432/db` | `sqlite:///./dev.db` |
+| `APP_ENV` | `production` では `AUTH_SECRET` を必須にする（Docker イメージでは設定済み） | なし |
+| `AUTH_SECRET` | JWT 署名鍵。32 文字以上 | なし（開発では起動ごとに乱数） |
+| `AUTH_TOKEN_TTL_HOURS` | ログインの有効時間 | `72` |
+| `OPS_TOKEN` | 運用 API のトークン。未設定なら運用 API は無効 | なし |
+| `SEED_DEMO_DATA` | 空の DB にデモ商品を入れる | `true` |
+| `MONITOR_INTERVAL_SECONDS` | 内蔵の定期監視の間隔。`0` で無効 | `0` |
+| `SEASON_ALERT_DAYS` | 季節アラートを出す残り日数 | `60` |
+| `CORS_ORIGINS` | ブラウザから API を直接呼ぶ場合だけ必要 | `http://localhost:3000` など |
+| `ANTHROPIC_API_KEY` | カテゴリー分解・商品候補の生成に使う。未設定なら固定リスト | なし |
+| `ANTHROPIC_MODEL` | 使用モデル | `backend/app/config.py` を参照 |
 
-単体の Docker イメージとしても動く:
+API を複数台で動かす場合は、内蔵の定期監視を切り、cron などから 1 か所だけ `/monitoring/run` を呼んでください。
 
 ```bash
-docker build -t crossborder-api ./backend
-docker run -p 8000:8000 -e DATABASE_URL=... -e AUTH_SECRET=... crossborder-api
+curl -X POST "$API/monitoring/run" -H "Authorization: Bearer $OPS_TOKEN"
 ```
 
 ## フロントエンド（Vercel）
 
-1. Vercel で本リポジトリをインポートする（フレームワークは Next.js が自動検出）。
-2. 環境変数に `NEXT_PUBLIC_API_URL` を設定する（デプロイ済みバックエンドの URL）。
-   - 未設定の場合はモックデータで動作し、認証はデモモードになる。
-3. デプロイ後、バックエンド側の `CORS_ORIGINS` に Vercel のドメインを追加する。
+1. リポジトリを読み込む（Next.js は自動で検出される）。
+2. 環境変数 `API_URL` にバックエンドの URL を設定する。未設定ならデモとして動く。
+3. ログインを必須にするなら `REQUIRE_AUTH=true`。
 
-ローカル開発:
+旧名の `NEXT_PUBLIC_API_URL`・`NEXT_PUBLIC_REQUIRE_AUTH` も読みますが、新しい名前を使ってください。
 
-```bash
-cp .env.example .env.local   # NEXT_PUBLIC_API_URL を設定
-npm install
-npm run dev                  # http://localhost:3000
-```
+## 以前の版から上げるとき
 
-## 今後（セクション 87 の残り）
+- 本番では `AUTH_SECRET`（32 文字以上）がないと起動しません。以前の公開済みの既定値は使わないでください。
+- 計算条件（為替・送料など）はユーザーごとの保存に変わりました。以前の全体共通の設定は引き継ぎません。
+- 使わなくなったテーブルは自動では削除しません。
+- ログイン画面の URL は `/auth/login`、登録は `/auth/register` です。
 
-- Scheduler / Worker（Watchlist 定期再調査、STEP 17）
-- Monitoring / Logs / Error Tracking
-- マイグレーション運用（Alembic 導入。現状は create_all）
+## 未対応
+
+- マイグレーション（Alembic）。今は足りないテーブルを作るだけで、既存の列は変更しません。
+- エラー監視とログの集約。

@@ -1,161 +1,67 @@
-# CrossBorder Opportunity AI（日中越境商品リサーチAI）
+# TradeLens（日中越境商品リサーチ）
 
-開発計画: [docs/development_plan.md](./docs/development_plan.md)
+日本と中国の価格・需要・競合を比べ、「どの商品を、どちらの国へ売ると利益が出そうか」を見つける Web アプリです。
+送料・税・手数料を引いた推定利益と商機スコアを、決まった計算式で出します。画面は日本語と中国語を切り替えられます。
 
-本プロジェクトは、日本⇄中国の越境ビジネス機会をAIが調査・スコアリングするBI SaaSです。
-UI土台として [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard)（MIT License）を採用しています。詳細は [NOTICE.md](./NOTICE.md) を参照してください。
+開発計画: [docs/development_plan.md](./docs/development_plan.md) ／ デプロイ: [DEPLOYMENT.md](./DEPLOYMENT.md) ／ API: [backend/README.md](./backend/README.md)
 
-## 現在の進捗（STEP 0-1）
+> **同梱の商品・価格・レビューはすべて架空です。** 実際の判断に使うには、利用を許可されたデータ源をつなぐ必要があります。
 
-- [x] STEP0: next-shadcn-admin-dashboard を導入し、ローカル起動を確認（`npm install` → `npm run dev`）
-- [x] STEP1: 不要な画面を削除し、越境商品リサーチ用ナビゲーション（Dashboard / AI Research / Opportunities / Products / Seasonal / Markets / Analytics / Watchlists / Settings）に変更
-- [ ] STEP2以降: ブランド/UI設計、Dashboardモック、AI Research UI 等（`docs/development_plan.md` 参照）
+## 動かす
 
----
+デモ（バックエンド不要）:
 
-## 元テンプレートについて
-
-**Studio Admin** - Includes multiple dashboards, authentication layouts, customizable theme presets, and more.
-
-<img src="https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/main/media/dashboard.png?version=5" alt="Dashboard Screenshot">
-
-Most admin templates I found, free or paid, felt cluttered, outdated, or too rigid. I built this as a cleaner alternative with features often missing in others, such as theme toggling and layout controls, while keeping the design modern, minimal, and flexible.
-
-> **View demo:** [studio admin](https://next-shadcn-admin-dashboard.vercel.app)
-
-> [!NOTE]
-> Looking for the Base UI version? Check out [next-shadcn-admin-dashboard-baseui](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui).
->
-> Looking for the React Aria version? Check out [arhamkhnz/next-shadcn-admin-dashboard-aria](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria).
->
-> Looking for the TanStack Start version? Check out [tanstack-shadcn-admin-dashboard](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard).
-
-> [!TIP]
-> I’m also working on Nuxt.js and Svelte versions of this dashboard. They’ll be live soon.
-
-## Features
-
-- Built with Next.js 16, TypeScript, Tailwind CSS v4, and Shadcn UI  
-- Responsive and mobile-friendly  
-- Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
-- Flexible layouts (collapsible sidebar, variable content widths)  
-- Authentication flows and screens  
-- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
-- Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
-
-> [!NOTE]
-> The default dashboard uses the **shadcn neutral** theme.  
-> It also includes additional color presets inspired by [Tweakcn](https://tweakcn.com):  
->
-> - Tangerine  
-> - Neo Brutalism  
-> - Soft Pop  
->
-> You can create more presets by following the same structure as the existing ones.
-
-> Looking for the **Next.js 15** version?  
-> Check out the [`archive/next15`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next15) branch.  
-> This branch contains the setup prior to upgrading to Next 16 and the React Compiler.
-
-> Looking for the **Next.js 14 + Tailwind CSS v3** version?  
-> Check out the [`archive/next14-tailwindv3`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next14-tailwindv3) branch.  
-> It has a different color theme and is not actively maintained, but I try to keep it updated with major changes.  
-
-## Tech Stack
-
-- **Framework**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4  
-- **UI Components**: Shadcn UI  
-- **Validation**: Zod  
-- **Forms & State Management**: React Hook Form, Zustand  
-- **Tables & Data Handling**: TanStack Table  
-- **Tooling & DX**: Biome, Husky  
-
-## Screens
-
-### Available
-- Default Dashboard  
-- CRM Dashboard  
-- Finance Dashboard  
-- Analytics Dashboard  
-- Productivity Dashboard  
-- E-commerce Dashboard  
-- Academy Dashboard  
-- Logistics Dashboard  
-- Infrastructure Dashboard  
-- File Manager  
-- Patient Monitoring  
-- Chat Page  
-- Email Page  
-- Profile  
-- Users Management  
-- Roles Management  
-- Kanban Board  
-- Tasks Page  
-- Invoice Page  
-- Calendar Page  
-- Authentication (4 screens)  
-- Legacy: Default v1, CRM v1, Finance v1, Analytics v1
-
-### Planned
-I’ve added all the planned screens. Feel free to open an issue for requesting something specific.
-
-## Colocation File System Architecture
-
-This project follows a **colocation-based architecture** each feature keeps its own pages, components, and logic inside its route folder.  
-Shared UI, hooks, and configuration live at the top level, making the codebase modular, scalable, and easier to maintain as the app grows.
-
-For a full breakdown of the structure with examples, see the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template).
-
-## Getting Started
-
-You can run this project locally, or deploy it instantly with Vercel.
-
-### Deploy with Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farhamkhnz%2Fnext-shadcn-admin-dashboard)
-
-_Deploy your own copy with one click._
-
-### Run locally
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git
-   ```
-   
-2. **Navigate into the project**
-   ```bash
-    cd next-shadcn-admin-dashboard
-   ```
-   
-3. **Install dependencies**
-   ```bash
-    npm install
-   ```
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-Your app will be running at [http://localhost:3000](http://localhost:3000)
-
-### Formatting and Linting
-
-Format, lint, and organize imports
 ```bash
-npx @biomejs/biome check --write
+npm install
+npm run dev        # http://localhost:3000
 ```
-> For more information on available rules, fixes, and CLI options, refer to the [Biome documentation](https://biomejs.dev/).
 
----
+API・ログイン・保存まで使う場合は、別のターミナルでバックエンドも起動します。
 
-> [!IMPORTANT]  
-> This project is updated frequently. If you’re working from a fork or an older clone, pull the latest changes before syncing. Some updates may include breaking changes.
+```bash
+cd backend
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
 
----
+```bash
+cp .env.example .env.local   # API_URL=http://localhost:8000
+npm run dev
+```
 
-Contributions are welcome. Feel free to open issues, feature requests, or start a discussion.
+`API_URL` を設定した状態で API に接続できないときは、エラーを表示します（デモデータには切り替えません）。
 
+## 構成
 
-**Happy Vibe Coding!**
+```text
+ブラウザ ── Next.js（画面・セッション Cookie）── FastAPI（計算・保存）── PostgreSQL / SQLite
+```
+
+| 場所 | 役割 |
+|---|---|
+| `backend/app/` | 利益・スコア・季節・予測などの計算はすべてここ。画面側に同じ計算を持たない |
+| `src/server/` | API 呼び出し、デモデータ、Server Actions。ブラウザへは配らない |
+| `src/app/(main)/dashboard/<画面>/` | 画面ごとの部品 |
+| `src/lib/i18n/messages.ts` | 日本語・中国語の文言 |
+| `src/lib/api/schema.d.ts`・`src/data/demo.json` | バックエンドから生成したファイル（手で編集しない） |
+
+例外は商品詳細の利益シミュレーターです。入力のたびに再計算するため、同じ式を画面側にも置いています。
+
+### API を変えたとき
+
+```bash
+cd backend && .venv/bin/python scripts/export_frontend.py && cd ..   # openapi.json と demo.json
+npm run generate:api                                                 # 型
+```
+
+## 確認
+
+```bash
+npx biome check . && npx tsc --noEmit && npm run build
+cd backend && .venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pytest && .venv/bin/ruff check . && .venv/bin/python scripts/export_frontend.py --check
+```
+
+## ライセンス
+
+UI の土台は [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard)（MIT License）です。詳しくは [NOTICE.md](./NOTICE.md)。
