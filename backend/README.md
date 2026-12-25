@@ -70,6 +70,19 @@ curl -X POST localhost:8000/ingest/fetch -H "$AUTH" -H "$JSON" -d '{"sourceName"
 `http` は JSON を返す API 用のひな形です。`DATA_SOURCE_URL`・`DATA_SOURCE_API_KEY`・`DATA_SOURCE_NAME` を設定し、
 相手の形式に合わせて `app/datasources/http_source.py` の変換を直します。実在のデータ源とはまだつないでいません。
 
+### 自動取得の候補（2026-12-25 調べ）
+
+つなぐ前に、取得した価格を保存して商売に使ってよいかを、必ず最新の規約で確かめてください。
+
+| 候補 | 状況 |
+|---|---|
+| Yahoo!ショッピング API | 使わない。[非商用のみ](https://support.yahoo-net.jp/PccDeveloper/s/article/H000011080)で、商用は法人が個別に相談する決まり |
+| 楽天市場 商品検索 API | 規約を未確認（開発環境から公式ページを開けなかった）。アプリの登録が必要 |
+| Amazon SP-API | 規約を未確認。Amazon の出品者アカウントが前提 |
+| Keepa（Amazon の価格履歴） | 規約を未確認。有料 |
+| 1688 | 公式ページで条件を確認できていない。企業開発者としての登録が必要とされる |
+| AliExpress API | 使わない。[規約](https://terms.alicdn.com/legal-agreement/terms/suit_bu1_aliexpress/suit_bu1_aliexpress202201220006_10755.html)が、取得した情報を保存して第三者に見せることを禁じている |
+
 ## データベース
 
 ```bash
