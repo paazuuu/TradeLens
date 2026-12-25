@@ -81,7 +81,7 @@ def test_production_refuses_to_start_without_a_strong_secret():
     for secret, ok in (("", False), ("dev-insecure-secret-change-me", False), ("x" * 32, True)):
         run = subprocess.run(
             [sys.executable, "-c", "import app.config"],
-            env={"APP_ENV": "production", "AUTH_SECRET": secret, "PATH": ""},
+            env={"APP_ENV": "production", "AUTH_SECRET": secret, "OWNER_EMAIL": "*", "PATH": ""},
             capture_output=True,
         )
         assert (run.returncode == 0) is ok

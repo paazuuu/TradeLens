@@ -20,13 +20,14 @@ from ..models import User
 from ..repository import Assumptions
 
 DbSession = Annotated[Session, Depends(get_session)]
-_Bearer = Annotated[HTTPAuthorizationCredentials | None, Depends(HTTPBearer(auto_error=False))]
+BearerCredentials = Annotated[HTTPAuthorizationCredentials | None, Depends(HTTPBearer(auto_error=False))]
 
 
-def _optional_user(credentials: _Bearer, session: DbSession) -> User | None:
-    """有効なトークンがあればユーザー。無効・期限切れは未ログインと同じに扱う。"""
+def _optional_user(credentials: BearerCredentials, session: DbSession) -> User | None:
+    """有効なトークンがあればユーザー。無効・期限切れ・所有者以外は未ログインと同じに扱う。"""
     user_id = auth.decode_token(credentials.credentials) if credentials else None
-    return session.get(User, user_id) if user_id else None
+    user = session.get(User, user_id) if user_id else None
+    return user if user and config.admits(user.email) else None
 
 
 OptionalUser = Annotated[User | None, Depends(_optional_user)]
@@ -41,7 +42,13 @@ def _current_user(user: OptionalUser) -> User:
 CurrentUser = Annotated[User, Depends(_current_user)]
 
 
-def require_operator(credentials: _Bearer) -> None:
+def require_access(user: OptionalUser) -> None:
+    """所有者だけが使う設定なら、データを返す API のすべてにログインを求める。"""
+    if config.is_private:
+        _current_user(user)
+
+
+def require_operator(credentials: BearerCredentials) -> None:
     """運用 API（取り込み・為替・監視）は OPS_TOKEN を持つ呼び出しだけに許す。"""
     if not config.ops_token:
         raise HTTPException(status_code=503, detail="operator API is disabled; set OPS_TOKEN to enable it")

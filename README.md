@@ -29,6 +29,8 @@ cp .env.example .env.local   # API_URL=http://localhost:8000
 npm run dev
 ```
 
+インターネットに公開するときは、`OWNER_EMAIL` で見られる人を自分だけに限れます（[DEPLOYMENT.md](./DEPLOYMENT.md#見られる人を限る)）。
+
 `API_URL` を設定した状態で API に接続できないときは、エラーを表示します（デモデータには切り替えません）。
 
 ## 実データを使う

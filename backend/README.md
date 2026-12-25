@@ -18,6 +18,8 @@ FastAPI のバックエンド。計算・保存・データ取り込みを受け
 | ログイン中 | `/watchlists` `/alerts` `/settings` |
 | 運用者（`OPS_TOKEN`） | `/ingest/*` `/exchange-rates` `/exchange-rates/refresh` `/monitoring/run` |
 
+`OWNER_EMAIL` を設定すると、`/auth/*` と `/health` 以外の「誰でも」の API にも所有者のログインが必要になります。
+
 「誰でも」の API も、ログイン中ならその人の計算条件で計算します。AI を使うのはログイン中だけです。
 
 ## 計算

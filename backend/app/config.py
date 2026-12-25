@@ -28,10 +28,29 @@ def _auth_secret() -> str:
     return secrets.token_urlsafe(48)
 
 
+_OPEN_TO_EVERYONE = "*"
+
+
+def _owner_email() -> str:
+    """このサイトを使える人のメールアドレス。"*" なら誰でも見られる。
+
+    設定し忘れると価格が公開されるため、本番では未設定を起動エラーにする。開発では "*" とみなす。
+    """
+    owner = os.getenv("OWNER_EMAIL", "").strip().lower()
+    if not owner:
+        if os.getenv("APP_ENV") == "production":
+            raise RuntimeError('OWNER_EMAIL must be set in production ("*" opens the site to everyone)')
+        return _OPEN_TO_EVERYONE
+    if owner != _OPEN_TO_EVERYONE and "@" not in owner:
+        raise RuntimeError('OWNER_EMAIL must be an email address or "*"')
+    return owner
+
+
 @dataclass(frozen=True)
 class Config:
     auth_secret: str = field(default_factory=_auth_secret, repr=False)
     token_ttl_hours: int = field(default_factory=lambda: int(os.getenv("AUTH_TOKEN_TTL_HOURS", "72")))
+    owner_email: str = field(default_factory=_owner_email, repr=False)
     # 取り込み・為替・監視など運用 API 用の共有トークン。未設定なら運用 API は無効。
     ops_token: str = field(default_factory=lambda: os.getenv("OPS_TOKEN", ""), repr=False)
     cors_origins: tuple[str, ...] = field(
@@ -47,6 +66,14 @@ class Config:
     # 為替の自動更新。"ecb" は欧州中央銀行の参考レート、"off" は手動登録だけを使う。
     exchange_rate_source: str = field(default_factory=lambda: os.getenv("EXCHANGE_RATE_SOURCE", "ecb").strip().lower())
     season_alert_days: int = field(default_factory=lambda: int(os.getenv("SEASON_ALERT_DAYS", "60")))
+
+    @property
+    def is_private(self) -> bool:
+        """所有者だけが使える設定か。"""
+        return self.owner_email != _OPEN_TO_EVERYONE
+
+    def admits(self, email: str) -> bool:
+        return not self.is_private or email.strip().lower() == self.owner_email
 
     def __post_init__(self) -> None:
         if self.exchange_rate_source not in ("ecb", "off"):

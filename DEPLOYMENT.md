@@ -10,7 +10,8 @@
 
 ```bash
 export AUTH_SECRET="$(openssl rand -hex 32)"   # 必須。変えると全員がログインし直しになる
-export OPS_TOKEN="$(openssl rand -hex 32)"     # 取り込み・為替・監視 API を使う場合
+export OWNER_EMAIL="you@example.com"           # 必須。使える人のメールアドレス
+export OPS_TOKEN="$(openssl rand -hex 32)"     # アカウント登録と、取り込み・為替・監視 API に使う
 docker compose up --build
 ```
 
@@ -20,10 +21,11 @@ docker compose up --build
 | 変数 | 説明 | 既定 |
 |---|---|---|
 | `DATABASE_URL` | 例 `postgresql+psycopg://user:pass@host:5432/db` | `sqlite:///./dev.db` |
-| `APP_ENV` | `production` では `AUTH_SECRET` を必須にする（Docker イメージでは設定済み） | なし |
+| `APP_ENV` | `production` では `AUTH_SECRET` と `OWNER_EMAIL` を必須にする（Docker イメージでは設定済み） | なし |
 | `AUTH_SECRET` | JWT 署名鍵。32 文字以上 | なし（開発では起動ごとに乱数） |
+| `OWNER_EMAIL` | 使える人のメールアドレス。`*` なら誰でも閲覧・登録できる（[見られる人を限る](#見られる人を限る)） | なし（本番では必須、開発では `*` と同じ） |
 | `AUTH_TOKEN_TTL_HOURS` | ログインの有効時間 | `72` |
-| `OPS_TOKEN` | 運用 API のトークン。未設定なら運用 API は無効 | なし |
+| `OPS_TOKEN` | 運用 API と所有者のアカウント登録に使うトークン。未設定ならどちらもできない | なし |
 | `SEED_DEMO_DATA` | 空の DB にデモ商品を入れる | `true` |
 | `EXCHANGE_RATE_SOURCE` | `ecb` は欧州中央銀行の参考レートを起動時と 6 時間ごとに取得。`off` は手動登録だけを使う | `ecb` |
 | `MONITOR_INTERVAL_SECONDS` | 内蔵の定期監視の間隔。`0` で無効 | `0` |
@@ -40,17 +42,30 @@ curl -X POST "$API/monitoring/run" -H "Authorization: Bearer $OPS_TOKEN"
 
 為替の取得先は `https://api.frankfurter.dev` です。外向き通信を制限している場合は許可してください。取得できないときは、最後に保存したレートを使い続けます。
 
+### 見られる人を限る
+
+`OWNER_EMAIL` にメールアドレスを設定すると、その人がログインしたときだけ API が商品や価格を返します。画面だけでなく、
+API に直接アクセスした場合も同じです。
+
+1. `OWNER_EMAIL` と `OPS_TOKEN` を設定して起動する。
+2. `/auth/register` で、そのメールアドレスと `OPS_TOKEN` の値を入力して登録する。登録できるのは 1 人だけ。
+3. 次からはメールアドレスとパスワードでログインする。
+
+それ以外の人のアカウントは、以前に登録したものも使えなくなります（データは消えません）。
+パスワードの再設定機能はないので、忘れないように保管してください。
+
 ## フロントエンド（Vercel）
 
 1. リポジトリを読み込む（Next.js は自動で検出される）。
 2. 環境変数 `API_URL` にバックエンドの URL を設定する。未設定ならデモとして動く。
-3. ログインを必須にするなら `REQUIRE_AUTH=true`。
 
-旧名の `NEXT_PUBLIC_API_URL`・`NEXT_PUBLIC_REQUIRE_AUTH` も読みますが、新しい名前を使ってください。
+旧名の `NEXT_PUBLIC_API_URL` も読みますが、新しい名前を使ってください。
 
 ## 以前の版から上げるとき
 
 - 本番では `AUTH_SECRET`（32 文字以上）がないと起動しません。以前の公開済みの既定値は使わないでください。
+- 本番では `OWNER_EMAIL` も必須になりました。今までどおり誰でも見られるようにするなら `*` を設定します。
+- 画面側の `REQUIRE_AUTH` は廃止しました。API を守れないためです。代わりに `OWNER_EMAIL` を使ってください。
 - 計算条件（為替・送料など）はユーザーごとの保存に変わりました。以前の全体共通の設定は引き継ぎません。
 - 為替は自動で更新されます。手動で登録したレートを使い続けるなら `EXCHANGE_RATE_SOURCE=off` にしてください。
 - `/settings` の応答で、`defaults.exchangeRate` が数値から `{rate, source, asOf}` に変わりました。

@@ -505,6 +505,14 @@ class LoginRequest(CamelModel):
     password: str = Field(max_length=200)
 
 
+class AuthPolicy(CamelModel):
+    """ログイン画面の出し分けに使う。"""
+
+    # true なら所有者だけが使える。登録には運用トークンも必要。
+    login_required: bool
+    can_register: bool
+
+
 class UserOut(CamelModel):
     id: str
     email: str

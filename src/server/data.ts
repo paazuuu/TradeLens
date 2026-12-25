@@ -2,9 +2,12 @@ import "server-only";
 
 import { cache } from "react";
 
+import { redirect } from "next/navigation";
+
 import type {
   Alert,
   Analytics,
+  AuthPolicy,
   BrandStat,
   Dashboard,
   KeywordGap,
@@ -33,27 +36,45 @@ export const getUser = cache(async (): Promise<User | null> => {
   }
 });
 
+/** 誰が使えるか。所有者だけに限る設定はバックエンドが持つ。 */
+export const getAuthPolicy = cache(async (): Promise<AuthPolicy> => {
+  return isDemoMode ? { loginRequired: false, canRegister: false } : api("/auth/policy");
+});
+
+/** データの取得。ログインが必要なのに未ログイン・期限切れなら、ログイン画面へ送る。 */
+async function read<T>(path: string): Promise<T> {
+  try {
+    return await api<T>(path);
+  } catch (error) {
+    if (!(error instanceof ApiError && error.status === 401)) throw error;
+  }
+  redirect("/auth/login");
+}
+
 export async function getDashboard(): Promise<Dashboard> {
-  return isDemoMode ? demo.dashboard : api("/dashboard");
+  return isDemoMode ? demo.dashboard : read("/dashboard");
 }
 
 export const getOpportunities = cache(async (): Promise<Opportunity[]> => {
-  return isDemoMode ? demo.opportunities : api("/opportunities");
+  return isDemoMode ? demo.opportunities : read("/opportunities");
 });
 
 export async function getSeasonal(): Promise<SeasonalOpportunity[]> {
-  return isDemoMode ? demo.seasonal : api("/seasonal");
+  return isDemoMode ? demo.seasonal : read("/seasonal");
 }
 
 export async function getMarkets(): Promise<{ markets: Markets; keywords: KeywordGap[] }> {
   if (isDemoMode) return { markets: demo.markets, keywords: demo.keywords };
-  const [markets, keywords] = await Promise.all([api<Markets>("/markets"), api<KeywordGap[]>("/markets/keywords")]);
+  const [markets, keywords] = await Promise.all([read<Markets>("/markets"), read<KeywordGap[]>("/markets/keywords")]);
   return { markets, keywords };
 }
 
 export async function getAnalytics(): Promise<{ analytics: Analytics; brands: BrandStat[] }> {
   if (isDemoMode) return { analytics: demo.analytics, brands: demo.brands };
-  const [analytics, brands] = await Promise.all([api<Analytics>("/analytics"), api<BrandStat[]>("/analytics/brands")]);
+  const [analytics, brands] = await Promise.all([
+    read<Analytics>("/analytics"),
+    read<BrandStat[]>("/analytics/brands"),
+  ]);
   return { analytics, brands };
 }
 
@@ -63,12 +84,12 @@ export async function getProduct(id: string): Promise<ProductBundle | null> {
   const path = `/products/${encodeURIComponent(id)}`;
   try {
     const [detail, history, forecast, oem, similar, reviews] = await Promise.all([
-      api<ProductBundle["detail"]>(path),
-      api<ProductBundle["history"]>(`${path}/price-history`),
-      api<ProductBundle["forecast"]>(`${path}/forecast`),
-      api<ProductBundle["oem"]>(`${path}/oem-analysis`),
-      api<ProductBundle["similar"]>(`${path}/similar`),
-      api<ProductBundle["reviews"]>(`${path}/reviews`),
+      read<ProductBundle["detail"]>(path),
+      read<ProductBundle["history"]>(`${path}/price-history`),
+      read<ProductBundle["forecast"]>(`${path}/forecast`),
+      read<ProductBundle["oem"]>(`${path}/oem-analysis`),
+      read<ProductBundle["similar"]>(`${path}/similar`),
+      read<ProductBundle["reviews"]>(`${path}/reviews`),
     ]);
     return { detail, history, forecast, oem, similar, reviews };
   } catch (error) {
@@ -78,14 +99,14 @@ export async function getProduct(id: string): Promise<ProductBundle | null> {
 }
 
 export async function getWatchlist(): Promise<WatchItem[]> {
-  return isDemoMode ? readDemoWatchlist() : api("/watchlists");
+  return isDemoMode ? readDemoWatchlist() : read("/watchlists");
 }
 
 export async function getAlerts(): Promise<Alert[]> {
-  return isDemoMode ? demo.alerts : api("/alerts");
+  return isDemoMode ? demo.alerts : read("/alerts");
 }
 
 /** 計算条件。デモには保存先も再計算する仕組みもないため、ログイン中だけ使う。 */
 export async function getSettings(): Promise<SettingsView> {
-  return api("/settings");
+  return read("/settings");
 }
