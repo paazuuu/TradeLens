@@ -25,6 +25,7 @@ export type ActionError =
   | "invalid"
   | "operatorToken"
   | "operatorDisabled"
+  | "ownerOnly"
   | "unavailable";
 export type ActionResult<T = undefined> = { ok: true; data: T } | { ok: false; error: ActionError };
 
@@ -36,10 +37,11 @@ const ERROR_BY_STATUS: Record<number, ActionError> = {
   429: "rateLimited",
 };
 
-/** 運用 API は、ログインではなく運用トークンで判定する。 */
+/** 登録と運用 API は、ログインではなく運用トークンで判定する。 */
 const OPERATOR_ERROR_BY_STATUS: Record<number, ActionError> = {
   ...ERROR_BY_STATUS,
   401: "operatorToken",
+  403: "ownerOnly",
   503: "operatorDisabled",
 };
 
@@ -58,27 +60,41 @@ async function run<T>(operation: () => Promise<T>, errorByStatus = ERROR_BY_STAT
 
 const credentialsSchema = z.object({ email: z.email().max(320), password: z.string().min(1).max(200) });
 
-async function signIn(path: "/auth/login" | "/auth/register", input: unknown): Promise<ActionResult> {
+async function startSession(token: AuthToken): Promise<void> {
+  (await cookies()).set(SESSION_COOKIE, token.accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: token.expiresIn,
+  });
+  revalidatePath("/", "layout");
+}
+
+export async function login(input: { email: string; password: string }): Promise<ActionResult> {
   return run(async () => {
-    const token = await api<AuthToken>(path, { method: "POST", body: credentialsSchema.parse(input) });
-    (await cookies()).set(SESSION_COOKIE, token.accessToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: token.expiresIn,
-    });
-    revalidatePath("/", "layout");
+    const body = credentialsSchema.parse(input);
+    await startSession(await api<AuthToken>("/auth/login", { method: "POST", body }));
     return undefined;
   });
 }
 
-export async function login(input: { email: string; password: string }): Promise<ActionResult> {
-  return signIn("/auth/login", input);
-}
+// ヘッダーに入れるため、印字できる ASCII だけを通す。
+const operatorTokenSchema = z.string().regex(/^[\x21-\x7e]{1,500}$/);
 
-export async function register(input: { email: string; password: string }): Promise<ActionResult> {
-  return signIn("/auth/register", input);
+/** 所有者だけが使う設定では、運用トークンも必要。トークンは保存せず、この 1 回の呼び出しにだけ使う。 */
+export async function register(input: {
+  email: string;
+  password: string;
+  operatorToken?: string;
+}): Promise<ActionResult> {
+  return run(async () => {
+    const { operatorToken, ...body } = credentialsSchema
+      .extend({ operatorToken: operatorTokenSchema.optional() })
+      .parse(input);
+    await startSession(await api<AuthToken>("/auth/register", { method: "POST", body, token: operatorToken }));
+    return undefined;
+  }, OPERATOR_ERROR_BY_STATUS);
 }
 
 export async function logout(): Promise<void> {
@@ -142,8 +158,7 @@ export async function saveSettings(input: unknown): Promise<ActionResult> {
 
 const csvImportSchema = z.object({
   file: z.instanceof(File).refine((file) => file.size <= MAX_CSV_BYTES),
-  // ヘッダーに入れるため、印字できる ASCII だけを通す。
-  token: z.string().regex(/^[\x21-\x7e]{1,500}$/),
+  token: operatorTokenSchema,
   dryRun: z.enum(["true", "false"]),
   removeDemo: z.enum(["true", "false"]),
 });

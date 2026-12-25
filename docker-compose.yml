@@ -1,5 +1,5 @@
 # バックエンド本番スタック（PostgreSQL + FastAPI）。フロントエンドは DEPLOYMENT.md を参照。
-# 起動: AUTH_SECRET="$(openssl rand -hex 32)" docker compose up --build
+# 起動に必要な環境変数（AUTH_SECRET・OWNER_EMAIL・OPS_TOKEN）は DEPLOYMENT.md を参照。
 services:
   db:
     image: postgres:16-alpine
@@ -24,7 +24,9 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       # JWT 署名鍵。32 文字以上のランダムな値。未設定なら起動しない。
       AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET to a random string of at least 32 characters}
-      # 取り込み・為替・監視 API 用のトークン。未設定ならそれらの API は無効。
+      # 使える人のメールアドレス。"*" なら誰でも閲覧できる。未設定なら起動しない。
+      OWNER_EMAIL: ${OWNER_EMAIL:?Set OWNER_EMAIL to your email address, or * to open the site to everyone}
+      # 取り込み・為替・監視 API 用のトークン。所有者のアカウント登録にも使う。未設定ならどちらもできない。
       OPS_TOKEN: ${OPS_TOKEN:-}
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
       EXCHANGE_RATE_SOURCE: ${EXCHANGE_RATE_SOURCE:-ecb}

@@ -55,6 +55,10 @@ export interface Messages {
     passwordTooShort: string;
     passwordMismatch: string;
     wrongCredentials: string;
+    privateLoginDescription: string;
+    privateRegisterDescription: string;
+    operatorToken: string;
+    operatorTokenRequired: string;
     noAccount: string;
     haveAccount: string;
     demoNotice: string;
@@ -492,6 +496,11 @@ const ja: Messages = {
     passwordTooShort: "8文字以上で入力してください。",
     passwordMismatch: "パスワードが一致しません。",
     wrongCredentials: "メールアドレスまたはパスワードが正しくありません。",
+    privateLoginDescription: "この TradeLens は所有者だけが使えます。",
+    privateRegisterDescription:
+      "サーバーに所有者として設定したメールアドレスで登録します。登録できるのは 1 人だけです。",
+    operatorToken: "運用トークン（サーバーの OPS_TOKEN）",
+    operatorTokenRequired: "運用トークンを入力してください。",
     noAccount: "アカウントをお持ちでない場合は",
     haveAccount: "登録済みの場合は",
     demoNotice: "デモ版にはログイン機能がありません。そのままお使いいただけます。",
@@ -538,7 +547,8 @@ const ja: Messages = {
     rateLimited: "操作が多すぎます。しばらく待ってからお試しください。",
     invalid: "入力内容を確認してください。",
     operatorToken: "運用トークンが正しくありません。",
-    operatorDisabled: "サーバーで運用トークン（OPS_TOKEN）が設定されていないため、取り込めません。",
+    operatorDisabled: "サーバーで運用トークン（OPS_TOKEN）が設定されていません。",
+    ownerOnly: "所有者として設定されたメールアドレスではありません。",
     unavailable: "サーバーに接続できませんでした。時間をおいてお試しください。",
     pageTitle: "データを取得できませんでした",
     pageDescription: "サーバーに接続できないか、処理に失敗しました。",
@@ -1016,6 +1026,10 @@ const zh: Messages = {
     passwordTooShort: "请输入至少 8 个字符。",
     passwordMismatch: "两次输入的密码不一致。",
     wrongCredentials: "邮箱或密码不正确。",
+    privateLoginDescription: "此 TradeLens 仅限所有者使用。",
+    privateRegisterDescription: "请使用服务器上设置的所有者邮箱注册，仅限一人。",
+    operatorToken: "运维令牌（服务器的 OPS_TOKEN）",
+    operatorTokenRequired: "请输入运维令牌。",
     noAccount: "还没有账号？",
     haveAccount: "已有账号？",
     demoNotice: "演示版没有登录功能，可直接使用。",
@@ -1062,7 +1076,8 @@ const zh: Messages = {
     rateLimited: "操作过于频繁，请稍后再试。",
     invalid: "请检查输入内容。",
     operatorToken: "运维令牌不正确。",
-    operatorDisabled: "服务器未设置运维令牌（OPS_TOKEN），无法导入。",
+    operatorDisabled: "服务器未设置运维令牌（OPS_TOKEN）。",
+    ownerOnly: "该邮箱不是所设置的所有者邮箱。",
     unavailable: "无法连接服务器，请稍后再试。",
     pageTitle: "无法获取数据",
     pageDescription: "无法连接服务器，或处理失败。",

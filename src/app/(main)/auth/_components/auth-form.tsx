@@ -14,6 +14,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import type { AuthPolicy } from "@/lib/api/types";
 import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
 import { type ActionError, login, register } from "@/server/actions";
@@ -24,16 +25,18 @@ interface AuthValues {
   email: string;
   password: string;
   confirmPassword: string;
+  operatorToken: string;
 }
 
 const MIN_PASSWORD_LENGTH = 8;
 
-function buildSchema(mode: AuthMode, a: Messages["account"]): z.ZodType<AuthValues, AuthValues> {
+function buildSchema(mode: AuthMode, needsToken: boolean, a: Messages["account"]): z.ZodType<AuthValues, AuthValues> {
   const base = z.object({
     email: z.email({ message: a.invalidEmail }),
     // ログイン時は長さを問わない（既存の短いパスワードでも入れるように）。
     password: z.string().min(mode === "register" ? MIN_PASSWORD_LENGTH : 1, { message: a.passwordTooShort }),
     confirmPassword: z.string(),
+    operatorToken: z.string().min(needsToken ? 1 : 0, { message: a.operatorTokenRequired }),
   });
   return base.refine((values) => mode === "login" || values.password === values.confirmPassword, {
     message: a.passwordMismatch,
@@ -45,21 +48,29 @@ function errorText(mode: AuthMode, error: ActionError, m: Messages): string {
   return mode === "login" && error === "unauthorized" ? m.account.wrongCredentials : m.errors[error];
 }
 
-/** ログインと登録で共通のフォーム。 */
-export function AuthForm({ mode }: { mode: AuthMode }) {
+function descriptionText(mode: AuthMode, isPrivate: boolean, a: Messages["account"]): string {
+  if (mode === "login") return isPrivate ? a.privateLoginDescription : a.loginDescription;
+  return isPrivate ? a.privateRegisterDescription : a.registerDescription;
+}
+
+/** ログインと登録で共通のフォーム。所有者だけが使う設定では、登録に運用トークンも求める。 */
+export function AuthForm({ mode, policy }: { mode: AuthMode; policy: AuthPolicy }) {
   const { m } = useI18n();
   const a = m.account;
   const router = useRouter();
+  const needsToken = mode === "register" && policy.loginRequired;
   const [submitError, setSubmitError] = React.useState<ActionError | null>(null);
   const form = useForm<AuthValues>({
-    resolver: zodResolver(buildSchema(mode, a)),
-    defaultValues: { email: "", password: "", confirmPassword: "" },
+    resolver: zodResolver(buildSchema(mode, needsToken, a)),
+    defaultValues: { email: "", password: "", confirmPassword: "", operatorToken: "" },
   });
   const { isSubmitting } = form.formState;
 
-  async function onSubmit({ email, password }: AuthValues) {
+  async function onSubmit({ email, password, operatorToken }: AuthValues) {
     setSubmitError(null);
-    const result = await (mode === "login" ? login : register)({ email, password });
+    const result = await (mode === "login"
+      ? login({ email, password })
+      : register({ email, password, operatorToken: needsToken ? operatorToken : undefined }));
     if (result.ok) router.push("/dashboard/default");
     else setSubmitError(result.error);
   }
@@ -77,6 +88,9 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           { name: "confirmPassword", label: a.confirmPassword, type: "password", autoComplete: "new-password" },
         ] as const)
       : []),
+    ...(needsToken
+      ? ([{ name: "operatorToken", label: a.operatorToken, type: "password", autoComplete: "off" }] as const)
+      : []),
   ] as const;
 
   return (
@@ -85,7 +99,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         <CardTitle>
           <h1>{mode === "login" ? a.loginTitle : a.registerTitle}</h1>
         </CardTitle>
-        <CardDescription>{mode === "login" ? a.loginDescription : a.registerDescription}</CardDescription>
+        <CardDescription>{descriptionText(mode, policy.loginRequired, a)}</CardDescription>
       </CardHeader>
       <CardContent>
         <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
@@ -118,17 +132,19 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           </FieldGroup>
         </form>
       </CardContent>
-      <CardFooter>
-        <p className="text-muted-foreground text-sm">
-          {mode === "login" ? a.noAccount : a.haveAccount}{" "}
-          <Link
-            className="text-foreground underline underline-offset-4"
-            href={mode === "login" ? "/auth/register" : "/auth/login"}
-          >
-            {mode === "login" ? a.register : a.login}
-          </Link>
-        </p>
-      </CardFooter>
+      {mode === "register" || policy.canRegister ? (
+        <CardFooter>
+          <p className="text-muted-foreground text-sm">
+            {mode === "login" ? a.noAccount : a.haveAccount}{" "}
+            <Link
+              className="text-foreground underline underline-offset-4"
+              href={mode === "login" ? "/auth/register" : "/auth/login"}
+            >
+              {mode === "login" ? a.register : a.login}
+            </Link>
+          </p>
+        </CardFooter>
+      ) : null}
     </Card>
   );
 }

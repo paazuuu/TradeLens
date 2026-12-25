@@ -15,6 +15,7 @@ export type ReasonCode = Schemas["ReasonCode"];
 export type SizeTier = Schemas["SizeTier"];
 
 export type User = Schemas["UserOut"];
+export type AuthPolicy = Schemas["AuthPolicy"];
 export type AuthToken = Schemas["TokenResponse"];
 
 export type Opportunity = Schemas["Opportunity"];
