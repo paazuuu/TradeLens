@@ -1,7 +1,7 @@
 """商品データの取り込み。ProductImport を products / market_prices / price_history へ反映する。
 
-価格は原通貨のまま保存し、円換算は読み取り時に行う（repository）。price_history だけは
-「その時点で何円だったか」の記録なので、取り込み時のレートで換算した円を残す。
+価格は原通貨のまま保存し、円換算は読み取り時に行う（repository）。price_history には、
+現地通貨の価格と、その時点のレートで換算した円の両方を残す。
 """
 
 from __future__ import annotations
@@ -80,6 +80,8 @@ def _store_price(
             product_id=product_id,
             market=price.market,
             price=yen,
+            original_price=price.price,
+            currency=price.currency,
             demand_index=price.demand_index,
             source=source,
             recorded_at=month,

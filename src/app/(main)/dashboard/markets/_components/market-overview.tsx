@@ -3,24 +3,35 @@
 import { Coins, TrendingUp, Users } from "lucide-react";
 
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { MarketOverview as MarketOverviewData } from "@/lib/api/types";
-import { formatCount, formatJpy } from "@/lib/format";
+import type { ExchangeRateInfo, MarketOverview as MarketOverviewData } from "@/lib/api/types";
+import { describeRate } from "@/lib/exchange-rate";
+import { formatCny, formatCount, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
-export function MarketOverview({ overview }: { overview: MarketOverviewData }) {
+export function MarketOverview({
+  overview,
+  exchangeRate,
+}: {
+  overview: MarketOverviewData;
+  exchangeRate: ExchangeRateInfo;
+}) {
   const { m } = useI18n();
+
+  // 現地通貨を主に見せ、円は換算した目安として添える。
+  const chinaYen = formatJpy(overview.chinaAvgPrice);
+  const chinaCny = overview.chinaAvgPriceCny === null ? null : formatCny(overview.chinaAvgPriceCny);
 
   const cards = [
     {
       title: m.markets.japanAvgPrice,
       value: formatJpy(overview.japanAvgPrice),
-      hint: `${m.markets.chinaAvgPrice}: ${formatJpy(overview.chinaAvgPrice)}`,
+      hint: `${m.markets.chinaAvgPrice}: ${chinaCny ?? chinaYen}`,
       icon: Coins,
     },
     {
       title: m.markets.chinaAvgPrice,
-      value: formatJpy(overview.chinaAvgPrice),
-      hint: `${m.markets.japanAvgPrice}: ${formatJpy(overview.japanAvgPrice)}`,
+      value: chinaCny ?? chinaYen,
+      hint: chinaCny ? `≈${chinaYen} ・ ${m.fx.oneYuan}: ${describeRate(exchangeRate, m)}` : m.fx.convertedOnly,
       icon: Coins,
     },
     {

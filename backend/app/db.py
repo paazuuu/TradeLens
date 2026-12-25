@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import os
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 # 例: postgresql+psycopg://user:pass@localhost:5432/crossborder
@@ -35,7 +36,27 @@ def get_session():
 
 
 def init_db() -> None:
-    """全テーブルを作成する（MVP。将来的には Alembic マイグレーションへ移行）。"""
+    """足りないテーブルと、後から加えた任意の列を作る。既存の列とデータは変更しない。"""
     from . import models  # noqa: F401  モデル登録のため
 
     Base.metadata.create_all(bind=engine)
+    _add_missing_columns()
+
+
+def _add_missing_columns() -> None:
+    """以前の版で作った DB に、NULL を許す列だけを追加する。"""
+    existing = {name: {column["name"] for column in inspect(engine).get_columns(name)} for name in Base.metadata.tables}
+    quote = engine.dialect.identifier_preparer
+    for table in Base.metadata.sorted_tables:
+        for column in table.columns:
+            if column.name in existing[table.name] or not column.nullable:
+                continue
+            kind = column.type.compile(engine.dialect)
+            statement = f"ALTER TABLE {quote.format_table(table)} ADD COLUMN {quote.format_column(column)} {kind}"
+            try:
+                with engine.begin() as connection:
+                    connection.exec_driver_sql(statement)
+            except DBAPIError:
+                # 複数台が同時に起動すると、先に別のプロセスが追加していることがある。
+                if column.name not in {c["name"] for c in inspect(engine).get_columns(table.name)}:
+                    raise

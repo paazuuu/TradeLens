@@ -7,9 +7,9 @@ export function formatJpy(value: number): string {
 
 const cnyFormatter = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
 
-/** 人民元の金額を「18.5 CNY」形式にする。円記号と紛れないよう通貨コードで示す。 */
+/** 人民元の金額を「18.5元」形式にする。 */
 export function formatCny(value: number): string {
-  return `${cnyFormatter.format(value)} CNY`;
+  return `${cnyFormatter.format(value)}元`;
 }
 
 /** 比率（0.38）を「38%」形式にする。 */

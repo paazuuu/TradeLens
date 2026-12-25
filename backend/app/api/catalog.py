@@ -60,14 +60,14 @@ def get_opportunities(
 
 @router.get("/products/{product_id}", tags=["products"])
 def get_product(entry: ProductEntry, assumptions: UserAssumptions) -> ProductDetail:
-    return research.product_detail(entry, assumptions.costs, datetime.now(UTC))
+    return research.product_detail(entry, assumptions.costs, assumptions.fx, datetime.now(UTC))
 
 
 @router.get("/products/{product_id}/price-history", tags=["products"])
-def get_price_history(entry: ProductEntry, session: DbSession) -> PriceHistoryResponse:
+def get_price_history(entry: ProductEntry, assumptions: UserAssumptions, session: DbSession) -> PriceHistoryResponse:
     japan = repository.load_price_history(session, entry.id, "JP")
     china = repository.load_price_history(session, entry.id, "CN")
-    return research.price_history(entry.id, japan, china)
+    return research.price_history(entry.id, japan, china, assumptions.exchange_rate)
 
 
 @router.get("/products/{product_id}/forecast", tags=["products"])
@@ -102,8 +102,8 @@ def get_reviews(entry: ProductEntry, assumptions: UserAssumptions) -> ReviewAnal
 
 
 @router.get("/markets", tags=["catalog"])
-def get_markets(items: EvaluatedCatalog) -> MarketsResponse:
-    return research.markets(items)
+def get_markets(items: EvaluatedCatalog, assumptions: UserAssumptions) -> MarketsResponse:
+    return research.markets(items, assumptions.fx)
 
 
 @router.get("/markets/keywords", tags=["catalog"])

@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 
 import { getProduct } from "@/server/data";
 
+import { FxImpact } from "./_components/fx-impact";
 import { MarketComparison } from "./_components/market-comparison";
 import { OemAnalysis } from "./_components/oem-analysis";
 import { PriceForecast } from "./_components/price-forecast";
@@ -38,7 +39,10 @@ export default async function Page({ params }: PageProps) {
       <MarketComparison detail={detail} />
       <div className="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-2">
         <ProfitSimulator detail={detail} key={detail.id} />
-        <Rationale detail={detail} />
+        <div className="flex flex-col gap-4 md:gap-6">
+          <FxImpact detail={detail} />
+          <Rationale detail={detail} />
+        </div>
       </div>
       <PriceHistoryChart history={history} />
       <PriceForecast forecast={forecast} history={history} />

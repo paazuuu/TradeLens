@@ -7,10 +7,11 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import type { ForecastSeries, PriceHistory, ProductForecast } from "@/lib/api/types";
-import { formatJpy } from "@/lib/format";
+import { formatCny, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
 import { StateMessage } from "../../../_components/state-message";
+import { ChartValue } from "./chart-value";
 import { MARKET_COLORS } from "./market-colors";
 
 interface Observation {
@@ -82,7 +83,19 @@ function ForecastCard({ title, market, actual, series, synthetic, flatWithin, fo
               tickMargin={8}
             />
             <YAxis axisLine={false} domain={["auto", "auto"]} tickFormatter={formatValue} tickLine={false} width={64} />
-            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  formatter={(value, name, item) => (
+                    <ChartValue
+                      color={item.color}
+                      label={config[name as keyof typeof config].label}
+                      value={formatValue(Number(value))}
+                    />
+                  )}
+                />
+              }
+            />
             <ReferenceLine
               label={{ value: `${f.forecastLabel} →`, position: "insideTopLeft", dy: -20, fontSize: 11 }}
               stroke="var(--border)"
@@ -118,6 +131,7 @@ export function PriceForecast({ history, forecast }: { history: PriceHistory; fo
   const { m } = useI18n();
   const f = m.forecast;
   const { priceForecast, demandForecast, market, synthetic } = forecast;
+  const inCny = forecast.priceCurrency === "CNY";
   const observations = market === "JP" ? history.japan : history.china;
 
   if (!priceForecast && !demandForecast) {
@@ -141,9 +155,12 @@ export function PriceForecast({ history, forecast }: { history: PriceHistory; fo
     <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
       {priceForecast ? (
         <ForecastCard
-          actual={observations.map((point) => ({ date: point.date, value: point.price }))}
-          flatWithin={1}
-          formatValue={formatJpy}
+          actual={observations.map((point) => ({
+            date: point.date,
+            value: inCny ? (point.priceCny ?? null) : point.price,
+          }))}
+          flatWithin={inCny ? 0.05 : 1}
+          formatValue={inCny ? formatCny : formatJpy}
           market={market}
           series={priceForecast}
           synthetic={synthetic}

@@ -2173,7 +2173,8 @@
             "enum": [
               "ecb",
               "manual",
-              "default"
+              "default",
+              "user"
             ],
             "title": "Source"
           },
@@ -2197,7 +2198,7 @@
           "asOf"
         ],
         "title": "ExchangeRateInfo",
-        "description": "現在の標準レート。default は一度も取得・登録していないときの仮の値。"
+        "description": "円換算に使っているレート（1 元あたりの円）。\n\necb = 参考レート、manual = 運用者の登録、user = 本人の計算条件、default = 未取得のときの仮の値。"
       },
       "ExchangeRateInput": {
         "properties": {
@@ -2249,7 +2250,7 @@
             "title": "Date"
           },
           "value": {
-            "type": "integer",
+            "type": "number",
             "title": "Value"
           }
         },
@@ -2289,6 +2290,35 @@
         ],
         "title": "ForecastSeries",
         "description": "1 系列の外挿結果。"
+      },
+      "FxScenario": {
+        "properties": {
+          "changeRate": {
+            "type": "number",
+            "title": "Changerate"
+          },
+          "exchangeRate": {
+            "type": "number",
+            "title": "Exchangerate"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          },
+          "marginRate": {
+            "type": "number",
+            "title": "Marginrate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "changeRate",
+          "exchangeRate",
+          "estimatedProfit",
+          "marginRate"
+        ],
+        "title": "FxScenario",
+        "description": "為替が change_rate だけ動いたときの利益。"
       },
       "HTTPValidationError": {
         "properties": {
@@ -2429,6 +2459,17 @@
             "type": "integer",
             "title": "Avgprice"
           },
+          "avgPriceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgpricecny"
+          },
           "medianPrice": {
             "type": "integer",
             "title": "Medianprice"
@@ -2516,6 +2557,17 @@
             "type": "integer",
             "title": "Chinaavgprice"
           },
+          "chinaAvgPriceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinaavgpricecny"
+          },
           "japanAvgCompetitors": {
             "anyOf": [
               {
@@ -2565,6 +2617,7 @@
         "required": [
           "japanAvgPrice",
           "chinaAvgPrice",
+          "chinaAvgPriceCny",
           "japanAvgCompetitors",
           "chinaAvgCompetitors",
           "japanAvgDemand",
@@ -2764,6 +2817,9 @@
       },
       "MarketsResponse": {
         "properties": {
+          "exchangeRate": {
+            "$ref": "#/components/schemas/ExchangeRateInfo"
+          },
           "overview": {
             "$ref": "#/components/schemas/MarketOverview"
           },
@@ -2777,6 +2833,7 @@
         },
         "type": "object",
         "required": [
+          "exchangeRate",
           "overview",
           "comparison"
         ],
@@ -3021,6 +3078,17 @@
             "type": "integer",
             "title": "Chinaprice"
           },
+          "chinaPriceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinapricecny"
+          },
           "priceGapRate": {
             "type": "number",
             "title": "Pricegaprate"
@@ -3072,6 +3140,7 @@
           "bestDirection",
           "japanPrice",
           "chinaPrice",
+          "chinaPriceCny",
           "priceGapRate",
           "estimatedProfit",
           "marginRate",
@@ -3245,6 +3314,27 @@
           "economics": {
             "$ref": "#/components/schemas/Economics"
           },
+          "exchangeRate": {
+            "$ref": "#/components/schemas/ExchangeRateInfo"
+          },
+          "fxScenarios": {
+            "items": {
+              "$ref": "#/components/schemas/FxScenario"
+            },
+            "type": "array",
+            "title": "Fxscenarios"
+          },
+          "breakEvenExchangeRate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breakevenexchangerate"
+          },
           "reasons": {
             "items": {
               "$ref": "#/components/schemas/ReasonCode"
@@ -3291,6 +3381,9 @@
           "china",
           "priceGapRate",
           "economics",
+          "exchangeRate",
+          "fxScenarios",
+          "breakEvenExchangeRate",
           "reasons",
           "isDemo",
           "source",
@@ -3327,6 +3420,14 @@
             "type": "integer",
             "title": "Availablemonths"
           },
+          "priceCurrency": {
+            "type": "string",
+            "enum": [
+              "JPY",
+              "CNY"
+            ],
+            "title": "Pricecurrency"
+          },
           "priceForecast": {
             "anyOf": [
               {
@@ -3356,6 +3457,7 @@
           "synthetic",
           "requiredMonths",
           "availableMonths",
+          "priceCurrency",
           "priceForecast",
           "demandForecast"
         ],
@@ -4015,6 +4117,17 @@
           "price": {
             "type": "integer",
             "title": "Price"
+          },
+          "priceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricecny"
           },
           "demand": {
             "anyOf": [

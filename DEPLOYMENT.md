@@ -59,5 +59,5 @@ curl -X POST "$API/monitoring/run" -H "Authorization: Bearer $OPS_TOKEN"
 
 ## 未対応
 
-- マイグレーション（Alembic）。今は足りないテーブルを作るだけで、既存の列は変更しません。
+- マイグレーション（Alembic）。今は足りないテーブルと任意の列を起動時に追加するだけで、既存の列は変更しません。
 - エラー監視とログの集約。

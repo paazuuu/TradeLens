@@ -18,8 +18,13 @@ function MarketCard({
   const { m } = useI18n();
   const p = m.productDetail;
   const rows = [
-    { label: p.salesPrice, value: formatJpy(snapshot.price) },
-    ...(snapshot.originalCny ? [{ label: p.originalPrice, value: formatCny(snapshot.originalCny) }] : []),
+    // 現地通貨を主に見せ、円は換算した目安として添える。
+    ...(snapshot.originalCny
+      ? [
+          { label: p.salesPrice, value: formatCny(snapshot.originalCny) },
+          { label: p.yenEquivalent, value: `≈${formatJpy(snapshot.price)}` },
+        ]
+      : [{ label: p.salesPrice, value: formatJpy(snapshot.price) }]),
     { label: p.competitors, value: formatCount(snapshot.competitors) },
     { label: p.demand, value: snapshot.demandIndex === null ? "—" : `${snapshot.demandIndex}/100` },
     { label: p.reviews, value: formatCount(snapshot.reviewCount) },

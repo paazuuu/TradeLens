@@ -9,7 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import type { ExchangeRateInfo, SettingsDefaults, SettingsView, UserSettings } from "@/lib/api/types";
+import type { SettingsDefaults, SettingsView, UserSettings } from "@/lib/api/types";
+import { describeRate } from "@/lib/exchange-rate";
 import { formatJpy } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
@@ -46,12 +47,6 @@ function shippingHint(rates: SettingsDefaults["intlShipping"], s: Messages["sett
   return s.standardBySize(formatJpy(rates.S), formatJpy(rates.M), formatJpy(rates.L));
 }
 
-/** 標準レートは、いつ・どこの値かまで示す。 */
-function exchangeRateHint({ rate, source, asOf }: ExchangeRateInfo, s: Messages["settings"]): string {
-  const origin = s.exchangeRateSource[source];
-  return s.standardValue(`${rate}（${asOf ? `${origin}, ${asOf}` : origin}）`);
-}
-
 export function SettingsForm({ view }: { view: SettingsView }) {
   const { m } = useI18n();
   const s = m.settings;
@@ -79,7 +74,9 @@ export function SettingsForm({ view }: { view: SettingsView }) {
     {
       title: s.fxTitle,
       description: s.exchangeRateHint,
-      fields: [{ key: "exchangeRate", label: s.exchangeRate, hint: exchangeRateHint(defaults.exchangeRate, s) }],
+      fields: [
+        { key: "exchangeRate", label: s.exchangeRate, hint: s.standardValue(describeRate(defaults.exchangeRate, m)) },
+      ],
     },
     {
       title: s.costTitle,

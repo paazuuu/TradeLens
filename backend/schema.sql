@@ -144,6 +144,8 @@ CREATE TABLE price_history (
 	product_id VARCHAR(64) NOT NULL, 
 	market VARCHAR(2) NOT NULL, 
 	price INTEGER NOT NULL, 
+	original_price FLOAT, 
+	currency VARCHAR(8), 
 	demand_index INTEGER, 
 	source VARCHAR(200), 
 	recorded_at TIMESTAMP WITH TIME ZONE NOT NULL, 

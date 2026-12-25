@@ -75,8 +75,9 @@ class MarketSnapshot(CamelModel):
     competitors: int | None
     demand_index: int | None
     review_count: int | None
-    # どこの・いつの価格か。架空の商品では None。
+    # 人民元で取得した価格。円の price はこれを為替で換算したもの。
     original_cny: float | None = None
+    # どこの・いつの価格か。架空の商品では None。
     source: str | None = None
     source_url: str | None = None
     checked_at: datetime | None = None
@@ -107,6 +108,29 @@ class Economics(CamelModel):
     other_rate: float
 
 
+ExchangeRateSource = Literal["ecb", "manual", "default", "user"]
+
+
+class ExchangeRateInfo(CamelModel):
+    """円換算に使っているレート（1 元あたりの円）。
+
+    ecb = 参考レート、manual = 運用者の登録、user = 本人の計算条件、default = 未取得のときの仮の値。
+    """
+
+    rate: float
+    source: ExchangeRateSource
+    as_of: date | None
+
+
+class FxScenario(CamelModel):
+    """為替が change_rate だけ動いたときの利益。"""
+
+    change_rate: float
+    exchange_rate: float
+    estimated_profit: int
+    margin_rate: float
+
+
 class Opportunity(CamelModel):
     id: str
     name: str
@@ -117,6 +141,7 @@ class Opportunity(CamelModel):
     best_direction: TradeDirection
     japan_price: int
     china_price: int
+    china_price_cny: float | None
     price_gap_rate: float
     estimated_profit: int
     margin_rate: float
@@ -146,6 +171,10 @@ class ProductDetail(CamelModel):
     china: MarketSnapshot
     price_gap_rate: float
     economics: Economics
+    exchange_rate: ExchangeRateInfo
+    fx_scenarios: list[FxScenario]
+    # 利益が 0 になるレート。中国から仕入れるなら上限、中国で売るなら下限にあたる。
+    break_even_exchange_rate: float | None
     reasons: list[ReasonCode]
     is_demo: bool
     source: str
@@ -191,6 +220,7 @@ class ResearchRun(ResearchJob):
 
 class MarketAggregate(CamelModel):
     avg_price: int
+    avg_price_cny: float | None = None
     median_price: int
     avg_competitors: int | None
     avg_demand: int | None
@@ -208,6 +238,7 @@ class MarketComparisonRow(CamelModel):
 class MarketOverview(CamelModel):
     japan_avg_price: int
     china_avg_price: int
+    china_avg_price_cny: float | None
     japan_avg_competitors: int | None
     china_avg_competitors: int | None
     japan_avg_demand: int | None
@@ -215,6 +246,7 @@ class MarketOverview(CamelModel):
 
 
 class MarketsResponse(CamelModel):
+    exchange_rate: ExchangeRateInfo
     overview: MarketOverview
     comparison: list[MarketComparisonRow]
 
@@ -400,17 +432,6 @@ class ExchangeRateInput(CamelModel):
     rate: float = Field(gt=0, le=1000)
 
 
-ExchangeRateSource = Literal["ecb", "manual", "default"]
-
-
-class ExchangeRateInfo(CamelModel):
-    """現在の標準レート。default は一度も取得・登録していないときの仮の値。"""
-
-    rate: float
-    source: ExchangeRateSource
-    as_of: date | None
-
-
 class UserSettingsIn(CamelModel):
     """ユーザーごとの計算条件。None は「標準値に従う」を表す（送料はサイズ帯別の標準額になる）。"""
 
@@ -519,6 +540,8 @@ class TimeSeriesPoint(CamelModel):
 
     date: str
     price: int
+    # 人民元での価格。price はこれを現在のレートで換算した円で、為替の変動を含まない。
+    price_cny: float | None = None
     demand: int | None
 
 
@@ -526,7 +549,7 @@ class ForecastPoint(CamelModel):
     """予測時系列の 1 点。date は "YYYY-MM"。"""
 
     date: str
-    value: int
+    value: float
 
 
 class PriceHistoryResponse(CamelModel):
@@ -558,6 +581,8 @@ class ProductForecastResponse(CamelModel):
     # 外挿に必要な月数と、実際にある月数。
     required_months: int
     available_months: int
+    # 見通しは現地通貨で出す。円に直すと、将来の為替まで予測したことになるため。
+    price_currency: Literal["JPY", "CNY"]
     price_forecast: ForecastSeries | None
     demand_forecast: ForecastSeries | None
 

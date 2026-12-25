@@ -11,6 +11,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 4980,
       "chinaPrice": 1720,
+      "chinaPriceCny": 81.9,
       "priceGapRate": 1.8953488372093024,
       "estimatedProfit": 1126,
       "marginRate": 0.22610441767068273,
@@ -31,6 +32,7 @@
       "bestDirection": "JP_TO_CN",
       "japanPrice": 7200,
       "chinaPrice": 13400,
+      "chinaPriceCny": 638.1,
       "priceGapRate": 0.8611111111111112,
       "estimatedProfit": 2782,
       "marginRate": 0.20761194029850746,
@@ -51,6 +53,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 3980,
       "chinaPrice": 1560,
+      "chinaPriceCny": 74.29,
       "priceGapRate": 1.5512820512820513,
       "estimatedProfit": 414,
       "marginRate": 0.10402010050251256,
@@ -71,6 +74,7 @@
       "bestDirection": "JP_TO_CN",
       "japanPrice": 9800,
       "chinaPrice": 16800,
+      "chinaPriceCny": 800.0,
       "priceGapRate": 0.7142857142857143,
       "estimatedProfit": 1944,
       "marginRate": 0.11571428571428571,
@@ -91,6 +95,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 11800,
       "chinaPrice": 5900,
+      "chinaPriceCny": 280.95,
       "priceGapRate": 1.0,
       "estimatedProfit": 1639,
       "marginRate": 0.13889830508474577,
@@ -111,6 +116,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 2980,
       "chinaPrice": 980,
+      "chinaPriceCny": 46.67,
       "priceGapRate": 2.0408163265306123,
       "estimatedProfit": 143,
       "marginRate": 0.04798657718120805,
@@ -131,6 +137,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 6800,
       "chinaPrice": 2950,
+      "chinaPriceCny": 140.48,
       "priceGapRate": 1.305084745762712,
       "estimatedProfit": 336,
       "marginRate": 0.04941176470588235,
@@ -151,6 +158,7 @@
       "bestDirection": "JP_TO_CN",
       "japanPrice": 3400,
       "chinaPrice": 6200,
+      "chinaPriceCny": 295.24,
       "priceGapRate": 0.8235294117647058,
       "estimatedProfit": 436,
       "marginRate": 0.0703225806451613,
@@ -171,6 +179,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 24800,
       "chinaPrice": 15200,
+      "chinaPriceCny": 723.81,
       "priceGapRate": 0.631578947368421,
       "estimatedProfit": 1014,
       "marginRate": 0.04088709677419355,
@@ -191,6 +200,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 12800,
       "chinaPrice": 6400,
+      "chinaPriceCny": 304.76,
       "priceGapRate": 1.0,
       "estimatedProfit": -306,
       "marginRate": -0.02390625,
@@ -211,6 +221,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 5480,
       "chinaPrice": 2380,
+      "chinaPriceCny": 113.33,
       "priceGapRate": 1.3025210084033614,
       "estimatedProfit": -227,
       "marginRate": -0.04142335766423358,
@@ -231,6 +242,7 @@
       "bestDirection": "CN_TO_JP",
       "japanPrice": 8900,
       "chinaPrice": 4600,
+      "chinaPriceCny": 219.05,
       "priceGapRate": 0.9347826086956522,
       "estimatedProfit": -1848,
       "marginRate": -0.20764044943820226,
@@ -273,7 +285,7 @@
           "competitors": 140,
           "demandIndex": 55,
           "reviewCount": 320,
-          "originalCny": null,
+          "originalCny": 81.9,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -299,6 +311,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 1307,
+            "marginRate": 0.2624497991967871
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 1216,
+            "marginRate": 0.24417670682730924
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 1126,
+            "marginRate": 0.22610441767068273
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 1036,
+            "marginRate": 0.20803212851405622
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 945,
+            "marginRate": 0.1897590361445783
+          }
+        ],
+        "breakEvenExchangeRate": 34.1,
         "reasons": [
           "priceGap",
           "lowCompetition",
@@ -315,61 +365,73 @@
           {
             "date": "2026-01",
             "price": 4503,
+            "priceCny": null,
             "demand": 80
           },
           {
             "date": "2026-02",
             "price": 4657,
+            "priceCny": null,
             "demand": 85
           },
           {
             "date": "2026-03",
             "price": 4748,
+            "priceCny": null,
             "demand": 87
           },
           {
             "date": "2026-04",
             "price": 4872,
+            "priceCny": null,
             "demand": 90
           },
           {
             "date": "2026-05",
             "price": 4932,
+            "priceCny": null,
             "demand": 92
           },
           {
             "date": "2026-06",
             "price": 5146,
+            "priceCny": null,
             "demand": 98
           },
           {
             "date": "2026-07",
             "price": 5235,
+            "priceCny": null,
             "demand": 100
           },
           {
             "date": "2026-08",
             "price": 5198,
+            "priceCny": null,
             "demand": 97
           },
           {
             "date": "2026-09",
             "price": 5166,
+            "priceCny": null,
             "demand": 94
           },
           {
             "date": "2026-10",
             "price": 5013,
+            "priceCny": null,
             "demand": 87
           },
           {
             "date": "2026-11",
             "price": 5076,
+            "priceCny": null,
             "demand": 87
           },
           {
             "date": "2026-12",
             "price": 4980,
+            "priceCny": null,
             "demand": 82
           }
         ],
@@ -377,61 +439,73 @@
           {
             "date": "2026-01",
             "price": 1531,
+            "priceCny": 72.91,
             "demand": 51
           },
           {
             "date": "2026-02",
             "price": 1565,
+            "priceCny": 74.51,
             "demand": 54
           },
           {
             "date": "2026-03",
-            "price": 1618,
+            "price": 1617,
+            "priceCny": 77.02,
             "demand": 58
           },
           {
             "date": "2026-04",
             "price": 1653,
+            "priceCny": 78.7,
             "demand": 61
           },
           {
             "date": "2026-05",
             "price": 1677,
+            "priceCny": 79.84,
             "demand": 62
           },
           {
             "date": "2026-06",
             "price": 1755,
+            "priceCny": 83.59,
             "demand": 69
           },
           {
             "date": "2026-07",
             "price": 1760,
+            "priceCny": 83.82,
             "demand": 69
           },
           {
             "date": "2026-08",
             "price": 1752,
+            "priceCny": 83.41,
             "demand": 66
           },
           {
             "date": "2026-09",
             "price": 1786,
+            "priceCny": 85.04,
             "demand": 67
           },
           {
             "date": "2026-10",
             "price": 1743,
+            "priceCny": 82.99,
             "demand": 61
           },
           {
             "date": "2026-11",
             "price": 1720,
+            "priceCny": 81.92,
             "demand": 57
           },
           {
             "date": "2026-12",
             "price": 1720,
+            "priceCny": 81.9,
             "demand": 55
           }
         ]
@@ -443,31 +517,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 4935
+              "value": 4935.0
             },
             {
               "date": "2027-02",
-              "value": 5056
+              "value": 5056.0
             },
             {
               "date": "2027-03",
-              "value": 5177
+              "value": 5177.0
             },
             {
               "date": "2027-04",
-              "value": 5298
+              "value": 5298.0
             },
             {
               "date": "2027-05",
-              "value": 5419
+              "value": 5419.0
             },
             {
               "date": "2027-06",
-              "value": 5540
+              "value": 5540.0
             }
           ],
           "slopePerMonth": 35.51,
@@ -477,27 +552,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 79
+              "value": 79.0
             },
             {
               "date": "2027-02",
-              "value": 82
+              "value": 82.0
             },
             {
               "date": "2027-03",
-              "value": 85
+              "value": 85.0
             },
             {
               "date": "2027-04",
-              "value": 88
+              "value": 88.0
             },
             {
               "date": "2027-05",
-              "value": 92
+              "value": 92.0
             },
             {
               "date": "2027-06",
-              "value": 95
+              "value": 95.0
             }
           ],
           "slopePerMonth": -0.16,
@@ -639,7 +714,7 @@
           "competitors": 30,
           "demandIndex": 80,
           "reviewCount": 210,
-          "originalCny": null,
+          "originalCny": 638.1,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -665,6 +740,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 1603,
+            "marginRate": 0.13291873963515755
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 2192,
+            "marginRate": 0.17219167321288295
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 2782,
+            "marginRate": 0.20761194029850746
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 3372,
+            "marginRate": 0.2396588486140725
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 3961,
+            "marginRate": 0.26872455902306647
+          }
+        ],
+        "breakEvenExchangeRate": 16.046,
         "reasons": [
           "lowCompetition",
           "highDemand",
@@ -682,61 +795,73 @@
           {
             "date": "2026-01",
             "price": 6586,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-02",
             "price": 6491,
+            "priceCny": null,
             "demand": 61
           },
           {
             "date": "2026-03",
             "price": 6636,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-04",
             "price": 6874,
+            "priceCny": null,
             "demand": 67
           },
           {
             "date": "2026-05",
             "price": 6819,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-06",
             "price": 6713,
+            "priceCny": null,
             "demand": 61
           },
           {
             "date": "2026-07",
             "price": 6868,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-08",
             "price": 6863,
+            "priceCny": null,
             "demand": 62
           },
           {
             "date": "2026-09",
             "price": 7103,
+            "priceCny": null,
             "demand": 66
           },
           {
             "date": "2026-10",
             "price": 7105,
+            "priceCny": null,
             "demand": 64
           },
           {
             "date": "2026-11",
             "price": 7004,
+            "priceCny": null,
             "demand": 61
           },
           {
             "date": "2026-12",
             "price": 7200,
+            "priceCny": null,
             "demand": 64
           }
         ],
@@ -744,61 +869,73 @@
           {
             "date": "2026-01",
             "price": 12361,
+            "priceCny": 588.62,
             "demand": 82
           },
           {
             "date": "2026-02",
             "price": 12260,
+            "priceCny": 583.81,
             "demand": 79
           },
           {
             "date": "2026-03",
             "price": 12620,
+            "priceCny": 600.96,
             "demand": 82
           },
           {
             "date": "2026-04",
             "price": 12436,
+            "priceCny": 592.19,
             "demand": 79
           },
           {
             "date": "2026-05",
             "price": 12458,
+            "priceCny": 593.25,
             "demand": 78
           },
           {
             "date": "2026-06",
             "price": 12789,
+            "priceCny": 609.02,
             "demand": 80
           },
           {
             "date": "2026-07",
             "price": 12789,
+            "priceCny": 609.0,
             "demand": 79
           },
           {
             "date": "2026-08",
             "price": 12946,
+            "priceCny": 616.47,
             "demand": 80
           },
           {
             "date": "2026-09",
             "price": 13187,
+            "priceCny": 627.97,
             "demand": 81
           },
           {
             "date": "2026-10",
             "price": 13432,
+            "priceCny": 639.64,
             "demand": 83
           },
           {
             "date": "2026-11",
             "price": 13105,
+            "priceCny": 624.06,
             "demand": 78
           },
           {
             "date": "2026-12",
             "price": 13400,
+            "priceCny": 638.1,
             "demand": 80
           }
         ]
@@ -810,61 +947,62 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "CNY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 13496
+              "value": 642.66
             },
             {
               "date": "2027-02",
-              "value": 13600
+              "value": 647.65
             },
             {
               "date": "2027-03",
-              "value": 13705
+              "value": 652.63
             },
             {
               "date": "2027-04",
-              "value": 13810
+              "value": 657.62
             },
             {
               "date": "2027-05",
-              "value": 13914
+              "value": 662.6
             },
             {
               "date": "2027-06",
-              "value": 14019
+              "value": 667.59
             }
           ],
-          "slopePerMonth": 104.67,
+          "slopePerMonth": 4.99,
           "fit": 88
         },
         "demandForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 80
+              "value": 80.0
             },
             {
               "date": "2027-02",
-              "value": 80
+              "value": 80.0
             },
             {
               "date": "2027-03",
-              "value": 80
+              "value": 80.0
             },
             {
               "date": "2027-04",
-              "value": 80
+              "value": 80.0
             },
             {
               "date": "2027-05",
-              "value": 80
+              "value": 80.0
             },
             {
               "date": "2027-06",
-              "value": 80
+              "value": 80.0
             }
           ],
           "slopePerMonth": -0.03,
@@ -1001,7 +1139,7 @@
           "competitors": 130,
           "demandIndex": 52,
           "reviewCount": 240,
-          "originalCny": null,
+          "originalCny": 74.29,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -1027,6 +1165,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 578,
+            "marginRate": 0.14522613065326634
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 496,
+            "marginRate": 0.12462311557788945
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 414,
+            "marginRate": 0.10402010050251256
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 332,
+            "marginRate": 0.08341708542713568
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 250,
+            "marginRate": 0.06281407035175879
+          }
+        ],
+        "breakEvenExchangeRate": 26.311,
         "reasons": [
           "priceGap",
           "lowCompetition",
@@ -1043,61 +1219,73 @@
           {
             "date": "2026-01",
             "price": 3353,
+            "priceCny": null,
             "demand": 66
           },
           {
             "date": "2026-02",
             "price": 3395,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-03",
             "price": 3450,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-04",
             "price": 3321,
+            "priceCny": null,
             "demand": 57
           },
           {
             "date": "2026-05",
             "price": 3445,
+            "priceCny": null,
             "demand": 61
           },
           {
             "date": "2026-06",
             "price": 3528,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-07",
             "price": 3735,
+            "priceCny": null,
             "demand": 70
           },
           {
             "date": "2026-08",
             "price": 3774,
+            "priceCny": null,
             "demand": 71
           },
           {
             "date": "2026-09",
             "price": 3858,
+            "priceCny": null,
             "demand": 73
           },
           {
             "date": "2026-10",
             "price": 4054,
+            "priceCny": null,
             "demand": 80
           },
           {
             "date": "2026-11",
             "price": 4044,
+            "priceCny": null,
             "demand": 77
           },
           {
             "date": "2026-12",
             "price": 3980,
+            "priceCny": null,
             "demand": 72
           }
         ],
@@ -1105,61 +1293,73 @@
           {
             "date": "2026-01",
             "price": 1369,
+            "priceCny": 65.2,
             "demand": 51
           },
           {
             "date": "2026-02",
             "price": 1349,
+            "priceCny": 64.25,
             "demand": 47
           },
           {
             "date": "2026-03",
             "price": 1319,
+            "priceCny": 62.79,
             "demand": 41
           },
           {
             "date": "2026-04",
             "price": 1309,
+            "priceCny": 62.32,
             "demand": 38
           },
           {
             "date": "2026-05",
             "price": 1340,
+            "priceCny": 63.8,
             "demand": 40
           },
           {
             "date": "2026-06",
             "price": 1396,
+            "priceCny": 66.46,
             "demand": 45
           },
           {
             "date": "2026-07",
             "price": 1447,
+            "priceCny": 68.91,
             "demand": 49
           },
           {
             "date": "2026-08",
             "price": 1503,
+            "priceCny": 71.56,
             "demand": 53
           },
           {
             "date": "2026-09",
             "price": 1529,
+            "priceCny": 72.81,
             "demand": 55
           },
           {
             "date": "2026-10",
             "price": 1550,
+            "priceCny": 73.82,
             "demand": 56
           },
           {
             "date": "2026-11",
             "price": 1580,
+            "priceCny": 75.26,
             "demand": 56
           },
           {
             "date": "2026-12",
             "price": 1560,
+            "priceCny": 74.29,
             "demand": 52
           }
         ]
@@ -1171,31 +1371,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 3981
+              "value": 3981.0
             },
             {
               "date": "2027-02",
-              "value": 3967
+              "value": 3967.0
             },
             {
               "date": "2027-03",
-              "value": 3953
+              "value": 3953.0
             },
             {
               "date": "2027-04",
-              "value": 3939
+              "value": 3939.0
             },
             {
               "date": "2027-05",
-              "value": 4051
+              "value": 4051.0
             },
             {
               "date": "2027-06",
-              "value": 4163
+              "value": 4163.0
             }
           ],
           "slopePerMonth": 49.12,
@@ -1205,27 +1406,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 69
+              "value": 69.0
             },
             {
               "date": "2027-02",
-              "value": 66
+              "value": 66.0
             },
             {
               "date": "2027-03",
-              "value": 63
+              "value": 63.0
             },
             {
               "date": "2027-04",
-              "value": 60
+              "value": 60.0
             },
             {
               "date": "2027-05",
-              "value": 63
+              "value": 63.0
             },
             {
               "date": "2027-06",
-              "value": 67
+              "value": 67.0
             }
           ],
           "slopePerMonth": 0.16,
@@ -1368,7 +1569,7 @@
           "competitors": 36,
           "demandIndex": 78,
           "reviewCount": 160,
-          "originalCny": null,
+          "originalCny": 800.0,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -1394,6 +1595,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 466,
+            "marginRate": 0.03082010582010582
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 1205,
+            "marginRate": 0.07550125313283208
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 1944,
+            "marginRate": 0.11571428571428571
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 2683,
+            "marginRate": 0.15209750566893424
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 3422,
+            "marginRate": 0.18517316017316018
+          }
+        ],
+        "breakEvenExchangeRate": 18.239,
         "reasons": [
           "lowCompetition",
           "highDemand",
@@ -1410,61 +1649,73 @@
           {
             "date": "2026-01",
             "price": 9795,
+            "priceCny": null,
             "demand": 55
           },
           {
             "date": "2026-02",
             "price": 9486,
+            "priceCny": null,
             "demand": 49
           },
           {
             "date": "2026-03",
             "price": 9437,
+            "priceCny": null,
             "demand": 48
           },
           {
             "date": "2026-04",
             "price": 9325,
+            "priceCny": null,
             "demand": 46
           },
           {
             "date": "2026-05",
             "price": 9508,
+            "priceCny": null,
             "demand": 50
           },
           {
             "date": "2026-06",
             "price": 9503,
+            "priceCny": null,
             "demand": 51
           },
           {
             "date": "2026-07",
             "price": 9851,
+            "priceCny": null,
             "demand": 57
           },
           {
             "date": "2026-08",
             "price": 10003,
+            "priceCny": null,
             "demand": 60
           },
           {
             "date": "2026-09",
             "price": 10147,
+            "priceCny": null,
             "demand": 64
           },
           {
             "date": "2026-10",
             "price": 10130,
+            "priceCny": null,
             "demand": 64
           },
           {
             "date": "2026-11",
             "price": 9875,
+            "priceCny": null,
             "demand": 60
           },
           {
             "date": "2026-12",
             "price": 9800,
+            "priceCny": null,
             "demand": 58
           }
         ],
@@ -1472,61 +1723,73 @@
           {
             "date": "2026-01",
             "price": 17067,
+            "priceCny": 812.71,
             "demand": 77
           },
           {
             "date": "2026-02",
             "price": 16489,
+            "priceCny": 785.21,
             "demand": 71
           },
           {
             "date": "2026-03",
             "price": 16000,
+            "priceCny": 761.89,
             "demand": 66
           },
           {
             "date": "2026-04",
             "price": 15646,
+            "priceCny": 745.06,
             "demand": 63
           },
           {
             "date": "2026-05",
             "price": 15896,
+            "priceCny": 756.97,
             "demand": 66
           },
           {
             "date": "2026-06",
             "price": 16317,
+            "priceCny": 777.02,
             "demand": 71
           },
           {
             "date": "2026-07",
             "price": 16971,
+            "priceCny": 808.13,
             "demand": 78
           },
           {
             "date": "2026-08",
             "price": 16853,
+            "priceCny": 802.52,
             "demand": 78
           },
           {
             "date": "2026-09",
             "price": 17146,
+            "priceCny": 816.49,
             "demand": 81
           },
           {
             "date": "2026-10",
             "price": 17558,
+            "priceCny": 836.1,
             "demand": 86
           },
           {
             "date": "2026-11",
             "price": 16839,
+            "priceCny": 801.86,
             "demand": 79
           },
           {
             "date": "2026-12",
             "price": 16800,
+            "priceCny": 800.0,
             "demand": 78
           }
         ]
@@ -1538,61 +1801,62 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "CNY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 16218
+              "value": 772.29
             },
             {
               "date": "2027-02",
-              "value": 15781
+              "value": 751.46
             },
             {
               "date": "2027-03",
-              "value": 15343
+              "value": 730.64
             },
             {
               "date": "2027-04",
-              "value": 14906
+              "value": 709.81
             },
             {
               "date": "2027-05",
-              "value": 15216
+              "value": 724.57
             },
             {
               "date": "2027-06",
-              "value": 15526
+              "value": 739.33
             }
           ],
-          "slopePerMonth": -63.68,
+          "slopePerMonth": -3.03,
           "fit": 93
         },
         "demandForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 73
+              "value": 73.0
             },
             {
               "date": "2027-02",
-              "value": 68
+              "value": 68.0
             },
             {
               "date": "2027-03",
-              "value": 64
+              "value": 64.0
             },
             {
               "date": "2027-04",
-              "value": 59
+              "value": 59.0
             },
             {
               "date": "2027-05",
-              "value": 63
+              "value": 63.0
             },
             {
               "date": "2027-06",
-              "value": 67
+              "value": 67.0
             }
           ],
           "slopePerMonth": -0.29,
@@ -1729,7 +1993,7 @@
           "competitors": 100,
           "demandIndex": 55,
           "reviewCount": 200,
-          "originalCny": null,
+          "originalCny": 280.95,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -1755,6 +2019,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 2258,
+            "marginRate": 0.19135593220338984
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 1949,
+            "marginRate": 0.16516949152542373
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 1639,
+            "marginRate": 0.13889830508474577
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 1329,
+            "marginRate": 0.1126271186440678
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 1020,
+            "marginRate": 0.08644067796610169
+          }
+        ],
+        "breakEvenExchangeRate": 26.556,
         "reasons": [
           "priceGap",
           "lowCompetition"
@@ -1770,61 +2072,73 @@
           {
             "date": "2026-01",
             "price": 11642,
+            "priceCny": null,
             "demand": 66
           },
           {
             "date": "2026-02",
             "price": 11451,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-03",
             "price": 11318,
+            "priceCny": null,
             "demand": 60
           },
           {
             "date": "2026-04",
             "price": 10898,
+            "priceCny": null,
             "demand": 54
           },
           {
             "date": "2026-05",
             "price": 11072,
+            "priceCny": null,
             "demand": 57
           },
           {
             "date": "2026-06",
             "price": 11417,
+            "priceCny": null,
             "demand": 62
           },
           {
             "date": "2026-07",
             "price": 11455,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-08",
             "price": 11564,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-09",
             "price": 11898,
+            "priceCny": null,
             "demand": 70
           },
           {
             "date": "2026-10",
             "price": 12206,
+            "priceCny": null,
             "demand": 75
           },
           {
             "date": "2026-11",
             "price": 11794,
+            "priceCny": null,
             "demand": 69
           },
           {
             "date": "2026-12",
             "price": 11800,
+            "priceCny": null,
             "demand": 68
           }
         ],
@@ -1832,61 +2146,73 @@
           {
             "date": "2026-01",
             "price": 5817,
+            "priceCny": 277.02,
             "demand": 53
           },
           {
             "date": "2026-02",
             "price": 5566,
+            "priceCny": 265.07,
             "demand": 46
           },
           {
             "date": "2026-03",
             "price": 5633,
+            "priceCny": 268.26,
             "demand": 46
           },
           {
             "date": "2026-04",
             "price": 5478,
+            "priceCny": 260.84,
             "demand": 42
           },
           {
             "date": "2026-05",
             "price": 5675,
+            "priceCny": 270.24,
             "demand": 47
           },
           {
             "date": "2026-06",
             "price": 5719,
+            "priceCny": 272.32,
             "demand": 49
           },
           {
             "date": "2026-07",
-            "price": 5823,
+            "price": 5822,
+            "priceCny": 277.26,
             "demand": 53
           },
           {
             "date": "2026-08",
             "price": 5799,
+            "priceCny": 276.14,
             "demand": 53
           },
           {
             "date": "2026-09",
             "price": 6058,
+            "priceCny": 288.48,
             "demand": 60
           },
           {
             "date": "2026-10",
             "price": 6078,
+            "priceCny": 289.44,
             "demand": 61
           },
           {
             "date": "2026-11",
             "price": 6105,
+            "priceCny": 290.73,
             "demand": 61
           },
           {
             "date": "2026-12",
             "price": 5900,
+            "priceCny": 280.95,
             "demand": 55
           }
         ]
@@ -1898,31 +2224,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 11425
+              "value": 11425.0
             },
             {
               "date": "2027-02",
-              "value": 11196
+              "value": 11196.0
             },
             {
               "date": "2027-03",
-              "value": 10967
+              "value": 10967.0
             },
             {
               "date": "2027-04",
-              "value": 10738
+              "value": 10738.0
             },
             {
               "date": "2027-05",
-              "value": 10931
+              "value": 10931.0
             },
             {
               "date": "2027-06",
-              "value": 11123
+              "value": 11123.0
             }
           ],
           "slopePerMonth": -18.17,
@@ -1932,27 +2259,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 62
+              "value": 62.0
             },
             {
               "date": "2027-02",
-              "value": 59
+              "value": 59.0
             },
             {
               "date": "2027-03",
-              "value": 55
+              "value": 55.0
             },
             {
               "date": "2027-04",
-              "value": 51
+              "value": 51.0
             },
             {
               "date": "2027-05",
-              "value": 54
+              "value": 54.0
             },
             {
               "date": "2027-06",
-              "value": 57
+              "value": 57.0
             }
           ],
           "slopePerMonth": -0.31,
@@ -2094,7 +2421,7 @@
           "competitors": 180,
           "demandIndex": 50,
           "reviewCount": 220,
-          "originalCny": null,
+          "originalCny": 46.67,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -2120,6 +2447,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 246,
+            "marginRate": 0.0825503355704698
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 194,
+            "marginRate": 0.06510067114093959
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 143,
+            "marginRate": 0.04798657718120805
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 92,
+            "marginRate": 0.03087248322147651
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 40,
+            "marginRate": 0.013422818791946308
+          }
+        ],
+        "breakEvenExchangeRate": 23.925,
         "reasons": [
           "priceGap"
         ],
@@ -2134,61 +2499,73 @@
           {
             "date": "2026-01",
             "price": 2932,
+            "priceCny": null,
             "demand": 64
           },
           {
             "date": "2026-02",
             "price": 2989,
+            "priceCny": null,
             "demand": 68
           },
           {
             "date": "2026-03",
             "price": 2956,
+            "priceCny": null,
             "demand": 67
           },
           {
             "date": "2026-04",
             "price": 3065,
+            "priceCny": null,
             "demand": 73
           },
           {
             "date": "2026-05",
             "price": 3075,
+            "priceCny": null,
             "demand": 74
           },
           {
             "date": "2026-06",
             "price": 3195,
+            "priceCny": null,
             "demand": 81
           },
           {
             "date": "2026-07",
             "price": 3254,
+            "priceCny": null,
             "demand": 85
           },
           {
             "date": "2026-08",
             "price": 3150,
+            "priceCny": null,
             "demand": 79
           },
           {
             "date": "2026-09",
             "price": 3085,
+            "priceCny": null,
             "demand": 74
           },
           {
             "date": "2026-10",
             "price": 3112,
+            "priceCny": null,
             "demand": 75
           },
           {
             "date": "2026-11",
             "price": 3043,
+            "priceCny": null,
             "demand": 70
           },
           {
             "date": "2026-12",
             "price": 2980,
+            "priceCny": null,
             "demand": 66
           }
         ],
@@ -2196,61 +2573,73 @@
           {
             "date": "2026-01",
             "price": 937,
+            "priceCny": 44.61,
             "demand": 44
           },
           {
             "date": "2026-02",
             "price": 957,
+            "priceCny": 45.56,
             "demand": 48
           },
           {
             "date": "2026-03",
             "price": 976,
+            "priceCny": 46.47,
             "demand": 52
           },
           {
             "date": "2026-04",
             "price": 1020,
+            "priceCny": 48.57,
             "demand": 59
           },
           {
             "date": "2026-05",
-            "price": 1015,
+            "price": 1016,
+            "priceCny": 48.36,
             "demand": 59
           },
           {
             "date": "2026-06",
             "price": 1025,
+            "priceCny": 48.8,
             "demand": 61
           },
           {
             "date": "2026-07",
             "price": 1074,
+            "priceCny": 51.13,
             "demand": 69
           },
           {
             "date": "2026-08",
             "price": 1049,
+            "priceCny": 49.95,
             "demand": 65
           },
           {
             "date": "2026-09",
             "price": 1034,
+            "priceCny": 49.26,
             "demand": 61
           },
           {
             "date": "2026-10",
             "price": 1010,
+            "priceCny": 48.09,
             "demand": 57
           },
           {
             "date": "2026-11",
             "price": 1000,
+            "priceCny": 47.63,
             "demand": 54
           },
           {
             "date": "2026-12",
             "price": 980,
+            "priceCny": 46.67,
             "demand": 50
           }
         ]
@@ -2262,31 +2651,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 2942
+              "value": 2942.0
             },
             {
               "date": "2027-02",
-              "value": 2993
+              "value": 2993.0
             },
             {
               "date": "2027-03",
-              "value": 3044
+              "value": 3044.0
             },
             {
               "date": "2027-04",
-              "value": 3095
+              "value": 3095.0
             },
             {
               "date": "2027-05",
-              "value": 3146
+              "value": 3146.0
             },
             {
               "date": "2027-06",
-              "value": 3196
+              "value": 3196.0
             }
           ],
           "slopePerMonth": 2.64,
@@ -2296,27 +2686,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 63
+              "value": 63.0
             },
             {
               "date": "2027-02",
-              "value": 66
+              "value": 66.0
             },
             {
               "date": "2027-03",
-              "value": 70
+              "value": 70.0
             },
             {
               "date": "2027-04",
-              "value": 73
+              "value": 73.0
             },
             {
               "date": "2027-05",
-              "value": 76
+              "value": 76.0
             },
             {
               "date": "2027-06",
-              "value": 80
+              "value": 80.0
             }
           ],
           "slopePerMonth": 0.0,
@@ -2459,7 +2849,7 @@
           "competitors": 95,
           "demandIndex": 60,
           "reviewCount": 410,
-          "originalCny": null,
+          "originalCny": 140.48,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -2485,6 +2875,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 646,
+            "marginRate": 0.095
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 491,
+            "marginRate": 0.07220588235294118
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 336,
+            "marginRate": 0.04941176470588235
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 181,
+            "marginRate": 0.02661764705882353
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 27,
+            "marginRate": 0.003970588235294117
+          }
+        ],
+        "breakEvenExchangeRate": 23.281,
         "reasons": [
           "priceGap",
           "lowCompetition",
@@ -2502,61 +2930,73 @@
           {
             "date": "2026-01",
             "price": 5880,
+            "priceCny": null,
             "demand": 73
           },
           {
             "date": "2026-02",
             "price": 6104,
+            "priceCny": null,
             "demand": 76
           },
           {
             "date": "2026-03",
             "price": 6201,
+            "priceCny": null,
             "demand": 77
           },
           {
             "date": "2026-04",
             "price": 6211,
+            "priceCny": null,
             "demand": 75
           },
           {
             "date": "2026-05",
             "price": 6218,
+            "priceCny": null,
             "demand": 73
           },
           {
             "date": "2026-06",
             "price": 6338,
+            "priceCny": null,
             "demand": 74
           },
           {
             "date": "2026-07",
             "price": 6425,
+            "priceCny": null,
             "demand": 75
           },
           {
             "date": "2026-08",
             "price": 6409,
+            "priceCny": null,
             "demand": 72
           },
           {
             "date": "2026-09",
             "price": 6438,
+            "priceCny": null,
             "demand": 71
           },
           {
             "date": "2026-10",
             "price": 6621,
+            "priceCny": null,
             "demand": 74
           },
           {
             "date": "2026-11",
             "price": 6792,
+            "priceCny": null,
             "demand": 76
           },
           {
             "date": "2026-12",
             "price": 6800,
+            "priceCny": null,
             "demand": 74
           }
         ],
@@ -2564,61 +3004,73 @@
           {
             "date": "2026-01",
             "price": 2611,
+            "priceCny": 124.32,
             "demand": 62
           },
           {
             "date": "2026-02",
             "price": 2640,
+            "priceCny": 125.71,
             "demand": 62
           },
           {
             "date": "2026-03",
             "price": 2697,
+            "priceCny": 128.43,
             "demand": 63
           },
           {
             "date": "2026-04",
             "price": 2710,
+            "priceCny": 129.05,
             "demand": 62
           },
           {
             "date": "2026-05",
             "price": 2709,
+            "priceCny": 129.0,
             "demand": 60
           },
           {
             "date": "2026-06",
             "price": 2726,
+            "priceCny": 129.81,
             "demand": 59
           },
           {
             "date": "2026-07",
             "price": 2801,
+            "priceCny": 133.39,
             "demand": 61
           },
           {
             "date": "2026-08",
             "price": 2776,
+            "priceCny": 132.21,
             "demand": 58
           },
           {
             "date": "2026-09",
             "price": 2796,
+            "priceCny": 133.15,
             "demand": 57
           },
           {
             "date": "2026-10",
-            "price": 2846,
+            "price": 2847,
+            "priceCny": 135.55,
             "demand": 58
           },
           {
             "date": "2026-11",
             "price": 2921,
+            "priceCny": 139.1,
             "demand": 60
           },
           {
             "date": "2026-12",
             "price": 2950,
+            "priceCny": 140.48,
             "demand": 60
           }
         ]
@@ -2630,31 +3082,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 6848
+              "value": 6848.0
             },
             {
               "date": "2027-02",
-              "value": 6922
+              "value": 6922.0
             },
             {
               "date": "2027-03",
-              "value": 6995
+              "value": 6995.0
             },
             {
               "date": "2027-04",
-              "value": 7069
+              "value": 7069.0
             },
             {
               "date": "2027-05",
-              "value": 7142
+              "value": 7142.0
             },
             {
               "date": "2027-06",
-              "value": 7216
+              "value": 7216.0
             }
           ],
           "slopePerMonth": 73.59,
@@ -2664,27 +3117,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 73
+              "value": 73.0
             },
             {
               "date": "2027-02",
-              "value": 73
+              "value": 73.0
             },
             {
               "date": "2027-03",
-              "value": 73
+              "value": 73.0
             },
             {
               "date": "2027-04",
-              "value": 73
+              "value": 73.0
             },
             {
               "date": "2027-05",
-              "value": 73
+              "value": 73.0
             },
             {
               "date": "2027-06",
-              "value": 73
+              "value": 73.0
             }
           ],
           "slopePerMonth": -0.11,
@@ -2823,7 +3276,7 @@
           "competitors": 38,
           "demandIndex": 76,
           "reviewCount": 180,
-          "originalCny": null,
+          "originalCny": 295.24,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -2849,6 +3302,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": -110,
+            "marginRate": -0.01971326164874552
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 163,
+            "marginRate": 0.02767402376910017
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 436,
+            "marginRate": 0.0703225806451613
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 709,
+            "marginRate": 0.10890937019969278
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": 982,
+            "marginRate": 0.1439882697947214
+          }
+        ],
+        "breakEvenExchangeRate": 19.322,
         "reasons": [
           "lowCompetition",
           "highDemand",
@@ -2865,61 +3356,73 @@
           {
             "date": "2026-01",
             "price": 3711,
+            "priceCny": null,
             "demand": 60
           },
           {
             "date": "2026-02",
             "price": 3745,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-03",
             "price": 3600,
+            "priceCny": null,
             "demand": 58
           },
           {
             "date": "2026-04",
             "price": 3638,
+            "priceCny": null,
             "demand": 61
           },
           {
             "date": "2026-05",
             "price": 3597,
+            "priceCny": null,
             "demand": 60
           },
           {
             "date": "2026-06",
             "price": 3629,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-07",
             "price": 3601,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-08",
             "price": 3449,
+            "priceCny": null,
             "demand": 57
           },
           {
             "date": "2026-09",
             "price": 3481,
+            "priceCny": null,
             "demand": 60
           },
           {
             "date": "2026-10",
             "price": 3441,
+            "priceCny": null,
             "demand": 59
           },
           {
             "date": "2026-11",
             "price": 3471,
+            "priceCny": null,
             "demand": 62
           },
           {
             "date": "2026-12",
             "price": 3400,
+            "priceCny": null,
             "demand": 60
           }
         ],
@@ -2927,61 +3430,73 @@
           {
             "date": "2026-01",
             "price": 6706,
+            "priceCny": 319.31,
             "demand": 75
           },
           {
             "date": "2026-02",
             "price": 6670,
+            "priceCny": 317.63,
             "demand": 75
           },
           {
             "date": "2026-03",
             "price": 6763,
+            "priceCny": 322.05,
             "demand": 78
           },
           {
             "date": "2026-04",
             "price": 6532,
+            "priceCny": 311.06,
             "demand": 74
           },
           {
             "date": "2026-05",
             "price": 6587,
+            "priceCny": 313.67,
             "demand": 77
           },
           {
             "date": "2026-06",
             "price": 6580,
+            "priceCny": 313.34,
             "demand": 78
           },
           {
             "date": "2026-07",
             "price": 6474,
+            "priceCny": 308.29,
             "demand": 76
           },
           {
             "date": "2026-08",
             "price": 6527,
+            "priceCny": 310.81,
             "demand": 79
           },
           {
             "date": "2026-09",
             "price": 6290,
+            "priceCny": 299.54,
             "demand": 74
           },
           {
             "date": "2026-10",
             "price": 6275,
+            "priceCny": 298.82,
             "demand": 75
           },
           {
             "date": "2026-11",
             "price": 6147,
+            "priceCny": 292.72,
             "demand": 73
           },
           {
             "date": "2026-12",
             "price": 6200,
+            "priceCny": 295.24,
             "demand": 76
           }
         ]
@@ -2993,61 +3508,62 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "CNY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 6134
+              "value": 292.11
             },
             {
               "date": "2027-02",
-              "value": 6081
+              "value": 289.59
             },
             {
               "date": "2027-03",
-              "value": 6028
+              "value": 287.06
             },
             {
               "date": "2027-04",
-              "value": 5975
+              "value": 284.53
             },
             {
               "date": "2027-05",
-              "value": 5922
+              "value": 282.0
             },
             {
               "date": "2027-06",
-              "value": 5869
+              "value": 279.48
             }
           ],
-          "slopePerMonth": -53.09,
+          "slopePerMonth": -2.53,
           "fit": 87
         },
         "demandForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 75
+              "value": 75.0
             },
             {
               "date": "2027-02",
-              "value": 75
+              "value": 75.0
             },
             {
               "date": "2027-03",
-              "value": 75
+              "value": 75.0
             },
             {
               "date": "2027-04",
-              "value": 75
+              "value": 75.0
             },
             {
               "date": "2027-05",
-              "value": 75
+              "value": 75.0
             },
             {
               "date": "2027-06",
-              "value": 75
+              "value": 75.0
             }
           ],
           "slopePerMonth": -0.08,
@@ -3184,7 +3700,7 @@
           "competitors": 90,
           "demandIndex": 56,
           "reviewCount": 140,
-          "originalCny": null,
+          "originalCny": 723.81,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -3210,6 +3726,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 2610,
+            "marginRate": 0.10524193548387097
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 1812,
+            "marginRate": 0.07306451612903225
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": 1014,
+            "marginRate": 0.04088709677419355
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": 216,
+            "marginRate": 0.008709677419354838
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": -582,
+            "marginRate": -0.02346774193548387
+          }
+        ],
+        "breakEvenExchangeRate": 22.334,
         "reasons": [
           "highDemand",
           "highRisk"
@@ -3225,61 +3779,73 @@
           {
             "date": "2026-01",
             "price": 23047,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-02",
             "price": 23504,
+            "priceCny": null,
             "demand": 68
           },
           {
             "date": "2026-03",
             "price": 24525,
+            "priceCny": null,
             "demand": 74
           },
           {
             "date": "2026-04",
             "price": 25029,
+            "priceCny": null,
             "demand": 78
           },
           {
             "date": "2026-05",
             "price": 25778,
+            "priceCny": null,
             "demand": 82
           },
           {
             "date": "2026-06",
             "price": 25979,
+            "priceCny": null,
             "demand": 84
           },
           {
             "date": "2026-07",
             "price": 25950,
+            "priceCny": null,
             "demand": 84
           },
           {
             "date": "2026-08",
             "price": 26263,
+            "priceCny": null,
             "demand": 84
           },
           {
             "date": "2026-09",
             "price": 25795,
+            "priceCny": null,
             "demand": 80
           },
           {
             "date": "2026-10",
             "price": 25112,
+            "priceCny": null,
             "demand": 75
           },
           {
             "date": "2026-11",
             "price": 25499,
+            "priceCny": null,
             "demand": 76
           },
           {
             "date": "2026-12",
             "price": 24800,
+            "priceCny": null,
             "demand": 70
           }
         ],
@@ -3287,61 +3853,73 @@
           {
             "date": "2026-01",
             "price": 14191,
+            "priceCny": 675.76,
             "demand": 51
           },
           {
             "date": "2026-02",
             "price": 14395,
+            "priceCny": 685.47,
             "demand": 54
           },
           {
             "date": "2026-03",
             "price": 15075,
+            "priceCny": 717.84,
             "demand": 61
           },
           {
             "date": "2026-04",
             "price": 14984,
+            "priceCny": 713.52,
             "demand": 60
           },
           {
             "date": "2026-05",
             "price": 15435,
+            "priceCny": 735.0,
             "demand": 65
           },
           {
             "date": "2026-06",
             "price": 15623,
+            "priceCny": 743.97,
             "demand": 67
           },
           {
             "date": "2026-07",
             "price": 15892,
+            "priceCny": 756.77,
             "demand": 70
           },
           {
             "date": "2026-08",
             "price": 16211,
+            "priceCny": 771.97,
             "demand": 72
           },
           {
             "date": "2026-09",
             "price": 15534,
+            "priceCny": 739.71,
             "demand": 64
           },
           {
             "date": "2026-10",
             "price": 15775,
+            "priceCny": 751.17,
             "demand": 64
           },
           {
             "date": "2026-11",
             "price": 15120,
+            "priceCny": 720.01,
             "demand": 57
           },
           {
             "date": "2026-12",
             "price": 15200,
+            "priceCny": 723.81,
             "demand": 56
           }
         ]
@@ -3353,31 +3931,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 24542
+              "value": 24542.0
             },
             {
               "date": "2027-02",
-              "value": 25076
+              "value": 25076.0
             },
             {
               "date": "2027-03",
-              "value": 25611
+              "value": 25611.0
             },
             {
               "date": "2027-04",
-              "value": 26146
+              "value": 26146.0
             },
             {
               "date": "2027-05",
-              "value": 26681
+              "value": 26681.0
             },
             {
               "date": "2027-06",
-              "value": 27216
+              "value": 27216.0
             }
           ],
           "slopePerMonth": 109.4,
@@ -3387,27 +3966,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 67
+              "value": 67.0
             },
             {
               "date": "2027-02",
-              "value": 71
+              "value": 71.0
             },
             {
               "date": "2027-03",
-              "value": 74
+              "value": 74.0
             },
             {
               "date": "2027-04",
-              "value": 78
+              "value": 78.0
             },
             {
               "date": "2027-05",
-              "value": 81
+              "value": 81.0
             },
             {
               "date": "2027-06",
-              "value": 85
+              "value": 85.0
             }
           ],
           "slopePerMonth": 0.1,
@@ -3547,7 +4126,7 @@
           "competitors": 120,
           "demandIndex": 58,
           "reviewCount": 260,
-          "originalCny": null,
+          "originalCny": 304.76,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -3573,6 +4152,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 366,
+            "marginRate": 0.02859375
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": 30,
+            "marginRate": 0.00234375
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": -306,
+            "marginRate": -0.02390625
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": -642,
+            "marginRate": -0.05015625
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": -978,
+            "marginRate": -0.07640625
+          }
+        ],
+        "breakEvenExchangeRate": 20.044,
         "reasons": [
           "priceGap",
           "highDemand"
@@ -3588,61 +4205,73 @@
           {
             "date": "2026-01",
             "price": 13773,
+            "priceCny": null,
             "demand": 75
           },
           {
             "date": "2026-02",
             "price": 13914,
+            "priceCny": null,
             "demand": 79
           },
           {
             "date": "2026-03",
             "price": 14003,
+            "priceCny": null,
             "demand": 82
           },
           {
             "date": "2026-04",
             "price": 14077,
+            "priceCny": null,
             "demand": 85
           },
           {
             "date": "2026-05",
             "price": 14335,
+            "priceCny": null,
             "demand": 90
           },
           {
             "date": "2026-06",
             "price": 14093,
+            "priceCny": null,
             "demand": 89
           },
           {
             "date": "2026-07",
             "price": 14343,
+            "priceCny": null,
             "demand": 94
           },
           {
             "date": "2026-08",
             "price": 13981,
+            "priceCny": null,
             "demand": 90
           },
           {
             "date": "2026-09",
             "price": 13565,
+            "priceCny": null,
             "demand": 86
           },
           {
             "date": "2026-10",
             "price": 13686,
+            "priceCny": null,
             "demand": 88
           },
           {
             "date": "2026-11",
             "price": 13271,
+            "priceCny": null,
             "demand": 83
           },
           {
             "date": "2026-12",
             "price": 12800,
+            "priceCny": null,
             "demand": 78
           }
         ],
@@ -3650,61 +4279,73 @@
           {
             "date": "2026-01",
             "price": 6774,
+            "priceCny": 322.59,
             "demand": 53
           },
           {
             "date": "2026-02",
             "price": 6979,
+            "priceCny": 332.35,
             "demand": 59
           },
           {
             "date": "2026-03",
             "price": 7046,
+            "priceCny": 335.51,
             "demand": 63
           },
           {
             "date": "2026-04",
             "price": 7126,
+            "priceCny": 339.34,
             "demand": 67
           },
           {
             "date": "2026-05",
             "price": 7146,
+            "priceCny": 340.27,
             "demand": 70
           },
           {
             "date": "2026-06",
             "price": 7066,
+            "priceCny": 336.5,
             "demand": 70
           },
           {
             "date": "2026-07",
             "price": 7211,
+            "priceCny": 343.39,
             "demand": 75
           },
           {
             "date": "2026-08",
             "price": 6948,
+            "priceCny": 330.84,
             "demand": 69
           },
           {
             "date": "2026-09",
             "price": 6872,
+            "priceCny": 327.25,
             "demand": 68
           },
           {
             "date": "2026-10",
             "price": 6633,
+            "priceCny": 315.87,
             "demand": 63
           },
           {
             "date": "2026-11",
             "price": 6528,
+            "priceCny": 310.84,
             "demand": 61
           },
           {
             "date": "2026-12",
             "price": 6400,
+            "priceCny": 304.76,
             "demand": 58
           }
         ]
@@ -3716,31 +4357,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 12630
+              "value": 12630.0
             },
             {
               "date": "2027-02",
-              "value": 12710
+              "value": 12710.0
             },
             {
               "date": "2027-03",
-              "value": 12790
+              "value": 12790.0
             },
             {
               "date": "2027-04",
-              "value": 12871
+              "value": 12871.0
             },
             {
               "date": "2027-05",
-              "value": 12951
+              "value": 12951.0
             },
             {
               "date": "2027-06",
-              "value": 13032
+              "value": 13032.0
             }
           ],
           "slopePerMonth": -99.91,
@@ -3750,27 +4392,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 77
+              "value": 77.0
             },
             {
               "date": "2027-02",
-              "value": 79
+              "value": 79.0
             },
             {
               "date": "2027-03",
-              "value": 82
+              "value": 82.0
             },
             {
               "date": "2027-04",
-              "value": 85
+              "value": 85.0
             },
             {
               "date": "2027-05",
-              "value": 88
+              "value": 88.0
             },
             {
               "date": "2027-06",
-              "value": 91
+              "value": 91.0
             }
           ],
           "slopePerMonth": 0.06,
@@ -3911,7 +4553,7 @@
           "competitors": 160,
           "demandIndex": 52,
           "reviewCount": 300,
-          "originalCny": null,
+          "originalCny": 113.33,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -3937,6 +4579,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": 23,
+            "marginRate": 0.004197080291970803
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": -102,
+            "marginRate": -0.018613138686131386
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": -227,
+            "marginRate": -0.04142335766423358
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": -352,
+            "marginRate": -0.06423357664233577
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": -477,
+            "marginRate": -0.08704379562043796
+          }
+        ],
+        "breakEvenExchangeRate": 19.096,
         "reasons": [
           "priceGap",
           "lowCompetition"
@@ -3952,61 +4632,73 @@
           {
             "date": "2026-01",
             "price": 5700,
+            "priceCny": null,
             "demand": 67
           },
           {
             "date": "2026-02",
             "price": 5622,
+            "priceCny": null,
             "demand": 66
           },
           {
             "date": "2026-03",
             "price": 5682,
+            "priceCny": null,
             "demand": 68
           },
           {
             "date": "2026-04",
             "price": 5646,
+            "priceCny": null,
             "demand": 68
           },
           {
             "date": "2026-05",
             "price": 5651,
+            "priceCny": null,
             "demand": 68
           },
           {
             "date": "2026-06",
             "price": 5517,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-07",
             "price": 5631,
+            "priceCny": null,
             "demand": 69
           },
           {
             "date": "2026-08",
             "price": 5586,
+            "priceCny": null,
             "demand": 68
           },
           {
             "date": "2026-09",
             "price": 5471,
+            "priceCny": null,
             "demand": 66
           },
           {
             "date": "2026-10",
             "price": 5459,
+            "priceCny": null,
             "demand": 66
           },
           {
             "date": "2026-11",
             "price": 5597,
+            "priceCny": null,
             "demand": 71
           },
           {
             "date": "2026-12",
             "price": 5480,
+            "priceCny": null,
             "demand": 68
           }
         ],
@@ -4014,61 +4706,73 @@
           {
             "date": "2026-01",
             "price": 2460,
+            "priceCny": 117.14,
             "demand": 50
           },
           {
             "date": "2026-02",
             "price": 2515,
+            "priceCny": 119.76,
             "demand": 54
           },
           {
             "date": "2026-03",
             "price": 2424,
+            "priceCny": 115.44,
             "demand": 49
           },
           {
             "date": "2026-04",
             "price": 2440,
+            "priceCny": 116.2,
             "demand": 51
           },
           {
             "date": "2026-05",
             "price": 2408,
+            "priceCny": 114.66,
             "demand": 49
           },
           {
             "date": "2026-06",
             "price": 2399,
+            "priceCny": 114.25,
             "demand": 49
           },
           {
             "date": "2026-07",
             "price": 2432,
+            "priceCny": 115.79,
             "demand": 52
           },
           {
             "date": "2026-08",
             "price": 2395,
+            "priceCny": 114.06,
             "demand": 50
           },
           {
             "date": "2026-09",
             "price": 2395,
+            "priceCny": 114.05,
             "demand": 51
           },
           {
             "date": "2026-10",
             "price": 2440,
+            "priceCny": 116.2,
             "demand": 55
           },
           {
             "date": "2026-11",
             "price": 2374,
+            "priceCny": 113.05,
             "demand": 51
           },
           {
             "date": "2026-12",
             "price": 2380,
+            "priceCny": 113.33,
             "demand": 52
           }
         ]
@@ -4080,31 +4784,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 5470
+              "value": 5470.0
             },
             {
               "date": "2027-02",
-              "value": 5451
+              "value": 5451.0
             },
             {
               "date": "2027-03",
-              "value": 5433
+              "value": 5433.0
             },
             {
               "date": "2027-04",
-              "value": 5415
+              "value": 5415.0
             },
             {
               "date": "2027-05",
-              "value": 5397
+              "value": 5397.0
             },
             {
               "date": "2027-06",
-              "value": 5379
+              "value": 5379.0
             }
           ],
           "slopePerMonth": -18.05,
@@ -4114,27 +4819,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 68
+              "value": 68.0
             },
             {
               "date": "2027-02",
-              "value": 68
+              "value": 68.0
             },
             {
               "date": "2027-03",
-              "value": 69
+              "value": 69.0
             },
             {
               "date": "2027-04",
-              "value": 69
+              "value": 69.0
             },
             {
               "date": "2027-05",
-              "value": 69
+              "value": 69.0
             },
             {
               "date": "2027-06",
-              "value": 69
+              "value": 69.0
             }
           ],
           "slopePerMonth": 0.13,
@@ -4277,7 +4982,7 @@
           "competitors": 110,
           "demandIndex": 54,
           "reviewCount": 190,
-          "originalCny": null,
+          "originalCny": 219.05,
           "source": null,
           "sourceUrl": null,
           "checkedAt": null
@@ -4303,6 +5008,44 @@
           "platformFeeRate": 0.1,
           "otherRate": 0.02
         },
+        "exchangeRate": {
+          "rate": 21.0,
+          "source": "default",
+          "asOf": null
+        },
+        "fxScenarios": [
+          {
+            "changeRate": -0.1,
+            "exchangeRate": 18.9,
+            "estimatedProfit": -1365,
+            "marginRate": -0.15337078651685393
+          },
+          {
+            "changeRate": -0.05,
+            "exchangeRate": 19.95,
+            "estimatedProfit": -1606,
+            "marginRate": -0.18044943820224718
+          },
+          {
+            "changeRate": 0.0,
+            "exchangeRate": 21.0,
+            "estimatedProfit": -1848,
+            "marginRate": -0.20764044943820226
+          },
+          {
+            "changeRate": 0.05,
+            "exchangeRate": 22.05,
+            "estimatedProfit": -2090,
+            "marginRate": -0.2348314606741573
+          },
+          {
+            "changeRate": 0.1,
+            "exchangeRate": 23.1,
+            "estimatedProfit": -2331,
+            "marginRate": -0.2619101123595506
+          }
+        ],
+        "breakEvenExchangeRate": 12.965,
         "reasons": [
           "stableSupply"
         ],
@@ -4317,61 +5060,73 @@
           {
             "date": "2026-01",
             "price": 9985,
+            "priceCny": null,
             "demand": 64
           },
           {
             "date": "2026-02",
             "price": 9833,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-03",
             "price": 9640,
+            "priceCny": null,
             "demand": 61
           },
           {
             "date": "2026-04",
             "price": 9736,
+            "priceCny": null,
             "demand": 65
           },
           {
             "date": "2026-05",
             "price": 9350,
+            "priceCny": null,
             "demand": 59
           },
           {
             "date": "2026-06",
             "price": 9427,
+            "priceCny": null,
             "demand": 62
           },
           {
             "date": "2026-07",
             "price": 9410,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-08",
             "price": 9320,
+            "priceCny": null,
             "demand": 63
           },
           {
             "date": "2026-09",
             "price": 9297,
+            "priceCny": null,
             "demand": 64
           },
           {
             "date": "2026-10",
             "price": 9067,
+            "priceCny": null,
             "demand": 62
           },
           {
             "date": "2026-11",
             "price": 9006,
+            "priceCny": null,
             "demand": 62
           },
           {
             "date": "2026-12",
             "price": 8900,
+            "priceCny": null,
             "demand": 62
           }
         ],
@@ -4379,61 +5134,73 @@
           {
             "date": "2026-01",
             "price": 5154,
+            "priceCny": 245.41,
             "demand": 56
           },
           {
             "date": "2026-02",
             "price": 5116,
+            "priceCny": 243.6,
             "demand": 56
           },
           {
             "date": "2026-03",
             "price": 4948,
+            "priceCny": 235.6,
             "demand": 52
           },
           {
             "date": "2026-04",
             "price": 5000,
+            "priceCny": 238.08,
             "demand": 55
           },
           {
             "date": "2026-05",
             "price": 4979,
+            "priceCny": 237.08,
             "demand": 56
           },
           {
             "date": "2026-06",
             "price": 4774,
+            "priceCny": 227.34,
             "demand": 51
           },
           {
             "date": "2026-07",
             "price": 4781,
+            "priceCny": 227.65,
             "demand": 53
           },
           {
             "date": "2026-08",
             "price": 4791,
+            "priceCny": 228.14,
             "demand": 54
           },
           {
             "date": "2026-09",
-            "price": 4698,
+            "price": 4699,
+            "priceCny": 223.74,
             "demand": 53
           },
           {
             "date": "2026-10",
             "price": 4686,
+            "priceCny": 223.13,
             "demand": 54
           },
           {
             "date": "2026-11",
-            "price": 4643,
+            "price": 4644,
+            "priceCny": 221.12,
             "demand": 54
           },
           {
             "date": "2026-12",
             "price": 4600,
+            "priceCny": 219.05,
             "demand": 54
           }
         ]
@@ -4445,31 +5212,32 @@
         "synthetic": true,
         "requiredMonths": 8,
         "availableMonths": 12,
+        "priceCurrency": "JPY",
         "priceForecast": {
           "points": [
             {
               "date": "2027-01",
-              "value": 8830
+              "value": 8830.0
             },
             {
               "date": "2027-02",
-              "value": 8741
+              "value": 8741.0
             },
             {
               "date": "2027-03",
-              "value": 8651
+              "value": 8651.0
             },
             {
               "date": "2027-04",
-              "value": 8561
+              "value": 8561.0
             },
             {
               "date": "2027-05",
-              "value": 8471
+              "value": 8471.0
             },
             {
               "date": "2027-06",
-              "value": 8381
+              "value": 8381.0
             }
           ],
           "slopePerMonth": -89.83,
@@ -4479,27 +5247,27 @@
           "points": [
             {
               "date": "2027-01",
-              "value": 62
+              "value": 62.0
             },
             {
               "date": "2027-02",
-              "value": 62
+              "value": 62.0
             },
             {
               "date": "2027-03",
-              "value": 62
+              "value": 62.0
             },
             {
               "date": "2027-04",
-              "value": 62
+              "value": 62.0
             },
             {
               "date": "2027-05",
-              "value": 62
+              "value": 62.0
             },
             {
               "date": "2027-06",
-              "value": 62
+              "value": 62.0
             }
           ],
           "slopePerMonth": -0.06,
@@ -4835,9 +5603,15 @@
     ]
   },
   "markets": {
+    "exchangeRate": {
+      "rate": 21.0,
+      "source": "default",
+      "asOf": null
+    },
     "overview": {
       "japanAvgPrice": 8577,
       "chinaAvgPrice": 6508,
+      "chinaAvgPriceCny": 309.88,
       "japanAvgCompetitors": 37,
       "chinaAvgCompetitors": 102,
       "japanAvgDemand": 68,
@@ -4849,12 +5623,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 4980,
+          "avgPriceCny": null,
           "medianPrice": 4980,
           "avgCompetitors": 28,
           "avgDemand": 82
         },
         "china": {
           "avgPrice": 1720,
+          "avgPriceCny": 81.9,
           "medianPrice": 1720,
           "avgCompetitors": 140,
           "avgDemand": 55
@@ -4867,12 +5643,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 7200,
+          "avgPriceCny": null,
           "medianPrice": 7200,
           "avgCompetitors": 22,
           "avgDemand": 64
         },
         "china": {
           "avgPrice": 13400,
+          "avgPriceCny": 638.1,
           "medianPrice": 13400,
           "avgCompetitors": 30,
           "avgDemand": 80
@@ -4885,12 +5663,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 3980,
+          "avgPriceCny": null,
           "medianPrice": 3980,
           "avgCompetitors": 30,
           "avgDemand": 72
         },
         "china": {
           "avgPrice": 1560,
+          "avgPriceCny": 74.29,
           "medianPrice": 1560,
           "avgCompetitors": 130,
           "avgDemand": 52
@@ -4903,12 +5683,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 9800,
+          "avgPriceCny": null,
           "medianPrice": 9800,
           "avgCompetitors": 24,
           "avgDemand": 58
         },
         "china": {
           "avgPrice": 16800,
+          "avgPriceCny": 800.0,
           "medianPrice": 16800,
           "avgCompetitors": 36,
           "avgDemand": 78
@@ -4921,12 +5703,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 11800,
+          "avgPriceCny": null,
           "medianPrice": 11800,
           "avgCompetitors": 40,
           "avgDemand": 68
         },
         "china": {
           "avgPrice": 5900,
+          "avgPriceCny": 280.95,
           "medianPrice": 5900,
           "avgCompetitors": 100,
           "avgDemand": 55
@@ -4939,12 +5723,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 2980,
+          "avgPriceCny": null,
           "medianPrice": 2980,
           "avgCompetitors": 52,
           "avgDemand": 66
         },
         "china": {
           "avgPrice": 980,
+          "avgPriceCny": 46.67,
           "medianPrice": 980,
           "avgCompetitors": 180,
           "avgDemand": 50
@@ -4957,12 +5743,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 6800,
+          "avgPriceCny": null,
           "medianPrice": 6800,
           "avgCompetitors": 34,
           "avgDemand": 74
         },
         "china": {
           "avgPrice": 2950,
+          "avgPriceCny": 140.48,
           "medianPrice": 2950,
           "avgCompetitors": 95,
           "avgDemand": 60
@@ -4975,12 +5763,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 3400,
+          "avgPriceCny": null,
           "medianPrice": 3400,
           "avgCompetitors": 26,
           "avgDemand": 60
         },
         "china": {
           "avgPrice": 6200,
+          "avgPriceCny": 295.24,
           "medianPrice": 6200,
           "avgCompetitors": 38,
           "avgDemand": 76
@@ -4993,12 +5783,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 24800,
+          "avgPriceCny": null,
           "medianPrice": 24800,
           "avgCompetitors": 58,
           "avgDemand": 70
         },
         "china": {
           "avgPrice": 15200,
+          "avgPriceCny": 723.81,
           "medianPrice": 15200,
           "avgCompetitors": 90,
           "avgDemand": 56
@@ -5011,12 +5803,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 12800,
+          "avgPriceCny": null,
           "medianPrice": 12800,
           "avgCompetitors": 46,
           "avgDemand": 78
         },
         "china": {
           "avgPrice": 6400,
+          "avgPriceCny": 304.76,
           "medianPrice": 6400,
           "avgCompetitors": 120,
           "avgDemand": 58
@@ -5029,12 +5823,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 5480,
+          "avgPriceCny": null,
           "medianPrice": 5480,
           "avgCompetitors": 38,
           "avgDemand": 68
         },
         "china": {
           "avgPrice": 2380,
+          "avgPriceCny": 113.33,
           "medianPrice": 2380,
           "avgCompetitors": 160,
           "avgDemand": 52
@@ -5047,12 +5843,14 @@
         "productCount": 1,
         "japan": {
           "avgPrice": 8900,
+          "avgPriceCny": null,
           "medianPrice": 8900,
           "avgCompetitors": 44,
           "avgDemand": 62
         },
         "china": {
           "avgPrice": 4600,
+          "avgPriceCny": 219.05,
           "medianPrice": 4600,
           "avgCompetitors": 110,
           "avgDemand": 54

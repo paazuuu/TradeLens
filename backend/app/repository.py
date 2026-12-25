@@ -44,9 +44,13 @@ class Assumptions:
     """計算の前提。標準値にユーザーの設定を重ねたもので、全画面がこれを共有する。"""
 
     costs: CostParams
-    exchange_rate: float
+    fx: ExchangeRateInfo
     min_margin: float
     min_score: int
+
+    @property
+    def exchange_rate(self) -> float:
+        return self.fx.rate
 
 
 # ---- 計算の前提 -------------------------------------------------------------
@@ -124,9 +128,10 @@ def load_assumptions(session: Session, user: User | None) -> Assumptions:
         costs = replace(costs, import_tax_rate=settings.import_tax_rate / 100)
     if settings.platform_fee_rate is not None:
         costs = replace(costs, platform_fee_rate=settings.platform_fee_rate / 100)
+    own_rate = settings.exchange_rate
     return Assumptions(
         costs=costs,
-        exchange_rate=settings.exchange_rate or current_exchange_rate(session),
+        fx=ExchangeRateInfo(rate=own_rate, source="user", as_of=None) if own_rate else load_exchange_rate(session),
         min_margin=settings.min_margin,
         min_score=settings.min_score,
     )
@@ -139,7 +144,6 @@ def _provenance(row: MarketPrice) -> dict:
     if row.source == DEMO_SOURCE:
         return {}
     return {
-        "original_cny": row.original_price if row.currency == "CNY" else None,
         "source": row.source,
         "source_url": row.source_url,
         "checked_at": row.checked_at,
@@ -154,6 +158,7 @@ def _snapshot(row: MarketPrice, exchange_rate: float) -> MarketSnapshot:
         competitors=row.competitors,
         demand_index=row.demand_index,
         review_count=row.review_count,
+        original_cny=row.original_price if row.currency == "CNY" else None,
         **_provenance(row),
     )
 
@@ -210,7 +215,7 @@ class MarketHistory:
 
 
 def load_price_history(session: Session, product_id: str, market: Market) -> MarketHistory:
-    """月次履歴を古い順に返す。価格は記録した時点のレートで円換算されている。"""
+    """月次履歴を古い順に返す。"""
     rows = session.scalars(
         select(PriceHistory)
         .where(PriceHistory.product_id == product_id, PriceHistory.market == market)

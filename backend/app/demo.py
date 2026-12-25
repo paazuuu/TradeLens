@@ -46,15 +46,19 @@ def price_history(entry: CatalogEntry, market: str, now: datetime) -> list[Price
     trend = 0.0025 + _noise(f"{entry.id}:trend") * 0.0125
 
     rows = []
+    is_cny = snap.original_cny is not None
     for index in range(latest - HISTORY_MONTHS + 1, latest + 1):
         age = latest - index
         season = seasonality.component(index % 12 + 1, entry.seasonality) - season_now
         wobble = _noise(f"{entry.id}:{market}:{age}") if age else 0.0
+        factor = 1 - trend * age + season * 0.05 + wobble * 0.02
         rows.append(
             PriceHistory(
                 product_id=entry.id,
                 market=market,
-                price=max(1, round(snap.price * (1 - trend * age + season * 0.05 + wobble * 0.02))),
+                price=max(1, round(snap.price * factor)),
+                original_price=round(snap.original_cny * factor, 2) if is_cny else round(snap.price * factor),
+                currency="CNY" if is_cny else "JPY",
                 demand_index=_clamp(0, 100, demand_now + season * 10 + wobble * 3),
                 source=entry.source,
                 recorded_at=datetime(index // 12, index % 12 + 1, 1, tzinfo=UTC),

@@ -9,6 +9,7 @@ import { formatJpy, formatPercent } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
 
+import { ChinaPrice } from "../../_components/china-price";
 import { DirectionBadge } from "../../_components/direction-badge";
 
 function RiskBadge({ risk, label }: { risk: RiskLevel; label: string }) {
@@ -102,7 +103,11 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
     {
       accessorKey: "chinaPrice",
       header: () => <div className="w-24 text-right">{c.chinaPrice}</div>,
-      cell: ({ row }) => <div className="w-24 text-right tabular-nums">{formatJpy(row.original.chinaPrice)}</div>,
+      cell: ({ row }) => (
+        <div className="w-24 text-right tabular-nums">
+          <ChinaPrice cny={row.original.chinaPriceCny} yen={row.original.chinaPrice} />
+        </div>
+      ),
     },
     {
       accessorKey: "priceGapRate",

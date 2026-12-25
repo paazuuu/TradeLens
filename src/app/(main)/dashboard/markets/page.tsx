@@ -14,7 +14,7 @@ export default async function Page() {
   return (
     <div className="@container/main flex flex-col gap-4 md:gap-6">
       <PageHeader section="markets" />
-      <MarketOverview overview={markets.overview} />
+      <MarketOverview exchangeRate={markets.exchangeRate} overview={markets.overview} />
       <MarketComparisonTable rows={markets.comparison} />
       <KeywordGaps gaps={keywords} />
     </div>

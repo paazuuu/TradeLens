@@ -827,7 +827,9 @@ export interface components {
         };
         /**
          * ExchangeRateInfo
-         * @description 現在の標準レート。default は一度も取得・登録していないときの仮の値。
+         * @description 円換算に使っているレート（1 元あたりの円）。
+         *
+         *     ecb = 参考レート、manual = 運用者の登録、user = 本人の計算条件、default = 未取得のときの仮の値。
          */
         ExchangeRateInfo: {
             /** Rate */
@@ -836,7 +838,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "ecb" | "manual" | "default";
+            source: "ecb" | "manual" | "default" | "user";
             /** Asof */
             asOf: string | null;
         };
@@ -887,6 +889,20 @@ export interface components {
             slopePerMonth: number;
             /** Fit */
             fit: number;
+        };
+        /**
+         * FxScenario
+         * @description 為替が change_rate だけ動いたときの利益。
+         */
+        FxScenario: {
+            /** Changerate */
+            changeRate: number;
+            /** Exchangerate */
+            exchangeRate: number;
+            /** Estimatedprofit */
+            estimatedProfit: number;
+            /** Marginrate */
+            marginRate: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -946,6 +962,8 @@ export interface components {
         MarketAggregate: {
             /** Avgprice */
             avgPrice: number;
+            /** Avgpricecny */
+            avgPriceCny?: number | null;
             /** Medianprice */
             medianPrice: number;
             /** Avgcompetitors */
@@ -971,6 +989,8 @@ export interface components {
             japanAvgPrice: number;
             /** Chinaavgprice */
             chinaAvgPrice: number;
+            /** Chinaavgpricecny */
+            chinaAvgPriceCny: number | null;
             /** Japanavgcompetitors */
             japanAvgCompetitors: number | null;
             /** Chinaavgcompetitors */
@@ -1030,6 +1050,7 @@ export interface components {
         };
         /** MarketsResponse */
         MarketsResponse: {
+            exchangeRate: components["schemas"]["ExchangeRateInfo"];
             overview: components["schemas"]["MarketOverview"];
             /** Comparison */
             comparison: components["schemas"]["MarketComparisonRow"][];
@@ -1120,6 +1141,8 @@ export interface components {
             japanPrice: number;
             /** Chinaprice */
             chinaPrice: number;
+            /** Chinapricecny */
+            chinaPriceCny: number | null;
             /** Pricegaprate */
             priceGapRate: number;
             /** Estimatedprofit */
@@ -1195,6 +1218,11 @@ export interface components {
             /** Pricegaprate */
             priceGapRate: number;
             economics: components["schemas"]["Economics"];
+            exchangeRate: components["schemas"]["ExchangeRateInfo"];
+            /** Fxscenarios */
+            fxScenarios: components["schemas"]["FxScenario"][];
+            /** Breakevenexchangerate */
+            breakEvenExchangeRate: number | null;
             /** Reasons */
             reasons: components["schemas"]["ReasonCode"][];
             /** Isdemo */
@@ -1223,6 +1251,11 @@ export interface components {
             requiredMonths: number;
             /** Availablemonths */
             availableMonths: number;
+            /**
+             * Pricecurrency
+             * @enum {string}
+             */
+            priceCurrency: "JPY" | "CNY";
             priceForecast: components["schemas"]["ForecastSeries"] | null;
             demandForecast: components["schemas"]["ForecastSeries"] | null;
         };
@@ -1499,6 +1532,8 @@ export interface components {
             date: string;
             /** Price */
             price: number;
+            /** Pricecny */
+            priceCny?: number | null;
             /** Demand */
             demand: number | null;
         };

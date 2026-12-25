@@ -177,6 +177,23 @@ export interface Messages {
     unavailableInDemo: string;
     unavailableInDemoDescription: string;
   };
+  fx: {
+    title: string;
+    current: string;
+    oneYuan: string;
+    unitYen: string;
+    unitYuan: string;
+    yen: (rate: number) => string;
+    source: Record<ExchangeRateInfo["source"], string>;
+    convertedOnly: string;
+    change: string;
+    changeLabel: (percent: number) => string;
+    lossAbove: (rate: string) => string;
+    lossBelow: (rate: string) => string;
+    profitAbove: (rate: string) => string;
+    profitBelow: (rate: string) => string;
+    neverFlips: string;
+  };
   settings: {
     fxTitle: string;
     costTitle: string;
@@ -185,7 +202,6 @@ export interface Messages {
     thresholdDescription: string;
     exchangeRate: string;
     exchangeRateHint: string;
-    exchangeRateSource: Record<ExchangeRateInfo["source"], string>;
     intlShipping: string;
     domesticShipping: string;
     importTaxRate: string;
@@ -287,7 +303,7 @@ export interface Messages {
     japanMarket: string;
     chinaMarket: string;
     salesPrice: string;
-    originalPrice: string;
+    yenEquivalent: string;
     priceSource: string;
     competitors: string;
     demand: string;
@@ -658,6 +674,31 @@ const ja: Messages = {
     unavailableInDemo: "デモでは取り込めません",
     unavailableInDemoDescription: "データの取り込みには、バックエンドの接続が必要です。",
   },
+  fx: {
+    title: "為替の影響",
+    current: "今の 1 元",
+    oneYuan: "1 元",
+    unitYen: "円",
+    unitYuan: "元",
+    yen: (rate) => `${rate} 円`,
+    source: {
+      ecb: "欧州中央銀行の参考レート",
+      manual: "手動登録",
+      user: "あなたの計算条件",
+      default: "仮の値。レートは未取得",
+    },
+    convertedOnly: "円でしか価格がわからない商品を含むため、円で表示しています。",
+    change: "為替の変化",
+    changeLabel: (percent) => {
+      if (percent === 0) return "今のまま";
+      return percent > 0 ? `元が ${percent}% 高い（円安）` : `元が ${-percent}% 安い（円高）`;
+    },
+    lossAbove: (rate) => `1 元が ${rate}より高くなると赤字になります。`,
+    lossBelow: (rate) => `1 元が ${rate}より安くなると赤字になります。`,
+    profitAbove: (rate) => `1 元が ${rate}より高くなれば黒字になります。`,
+    profitBelow: (rate) => `1 元が ${rate}より安くなれば黒字になります。`,
+    neverFlips: "為替がどう動いても、黒字と赤字は入れ替わりません。",
+  },
   settings: {
     fxTitle: "為替",
     costTitle: "コスト",
@@ -666,11 +707,6 @@ const ja: Messages = {
     thresholdDescription: "アラートを出す下限と、リサーチの初期条件になります。",
     exchangeRate: "為替レート（1元あたりの円）",
     exchangeRateHint: "中国側の価格の円換算に使います。",
-    exchangeRateSource: {
-      ecb: "欧州中央銀行の参考レート",
-      manual: "手動登録",
-      default: "仮の値。レートは未取得",
-    },
     intlShipping: "国際送料（円）",
     domesticShipping: "国内送料（円）",
     importTaxRate: "関税・税率（%）",
@@ -773,7 +809,7 @@ const ja: Messages = {
     japanMarket: "日本市場",
     chinaMarket: "中国市場",
     salesPrice: "販売価格",
-    originalPrice: "元の価格",
+    yenEquivalent: "円換算",
     priceSource: "価格の出典",
     competitors: "競合数",
     demand: "需要指数",
@@ -804,7 +840,8 @@ const ja: Messages = {
   },
   forecast: {
     historyTitle: "価格の推移",
-    historyDescription: (months) => `過去 ${months} か月の日中の価格（円換算）`,
+    historyDescription: (months) =>
+      `過去 ${months} か月の日中の価格。中国の価格は、全期間を今の為替で円に換算しています。`,
     historyEmpty: "価格の履歴はまだありません。",
     priceForecast: "価格の見通し",
     demandForecast: "需要指数の見通し",
@@ -1142,6 +1179,31 @@ const zh: Messages = {
     unavailableInDemo: "演示模式下无法导入",
     unavailableInDemoDescription: "导入数据需要连接后端。",
   },
+  fx: {
+    title: "汇率的影响",
+    current: "当前 1 元",
+    oneYuan: "1 元",
+    unitYen: "日元",
+    unitYuan: "元",
+    yen: (rate) => `${rate} 日元`,
+    source: {
+      ecb: "欧洲央行参考汇率",
+      manual: "手动登记",
+      user: "您的计算条件",
+      default: "临时值，尚未获取汇率",
+    },
+    convertedOnly: "包含只有日元价格的商品，因此以日元显示。",
+    change: "汇率变化",
+    changeLabel: (percent) => {
+      if (percent === 0) return "维持当前";
+      return percent > 0 ? `人民币升值 ${percent}%` : `人民币贬值 ${-percent}%`;
+    },
+    lossAbove: (rate) => `1 元高于 ${rate}时将出现亏损。`,
+    lossBelow: (rate) => `1 元低于 ${rate}时将出现亏损。`,
+    profitAbove: (rate) => `1 元高于 ${rate}时将转为盈利。`,
+    profitBelow: (rate) => `1 元低于 ${rate}时将转为盈利。`,
+    neverFlips: "无论汇率如何变动，盈亏都不会反转。",
+  },
   settings: {
     fxTitle: "汇率",
     costTitle: "成本",
@@ -1150,7 +1212,6 @@ const zh: Messages = {
     thresholdDescription: "用作发出提醒的下限，以及调研的初始条件。",
     exchangeRate: "汇率（1 元兑日元）",
     exchangeRateHint: "用于将中国价格换算为日元。",
-    exchangeRateSource: { ecb: "欧洲央行参考汇率", manual: "手动登记", default: "临时值，尚未获取汇率" },
     intlShipping: "国际运费（日元）",
     domesticShipping: "国内运费（日元）",
     importTaxRate: "关税与税率（%）",
@@ -1252,7 +1313,7 @@ const zh: Messages = {
     japanMarket: "日本市场",
     chinaMarket: "中国市场",
     salesPrice: "销售价格",
-    originalPrice: "原始价格",
+    yenEquivalent: "换算为日元",
     priceSource: "价格来源",
     competitors: "竞争卖家",
     demand: "需求指数",
@@ -1282,7 +1343,7 @@ const zh: Messages = {
   },
   forecast: {
     historyTitle: "价格走势",
-    historyDescription: (months) => `过去 ${months} 个月的中日价格（换算为日元）`,
+    historyDescription: (months) => `过去 ${months} 个月的中日价格。中国价格统一按当前汇率换算为日元。`,
     historyEmpty: "暂无价格记录。",
     priceForecast: "价格展望",
     demandForecast: "需求指数展望",
