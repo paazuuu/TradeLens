@@ -59,6 +59,8 @@ export interface Messages {
     privateRegisterDescription: string;
     operatorToken: string;
     operatorTokenRequired: string;
+    httpsRequired: string;
+    httpsRequiredDescription: string;
     noAccount: string;
     haveAccount: string;
     demoNotice: string;
@@ -501,6 +503,9 @@ const ja: Messages = {
       "サーバーに所有者として設定したメールアドレスで登録します。登録できるのは 1 人だけです。",
     operatorToken: "運用トークン（サーバーの OPS_TOKEN）",
     operatorTokenRequired: "運用トークンを入力してください。",
+    httpsRequired: "HTTPS で開いてください",
+    httpsRequiredDescription:
+      "この接続は暗号化されていないため、ログインできません。https:// で始まるアドレスで開いてください。画面を動かしているパソコンでは、http://localhost でも使えます。",
     noAccount: "アカウントをお持ちでない場合は",
     haveAccount: "登録済みの場合は",
     demoNotice: "デモ版にはログイン機能がありません。そのままお使いいただけます。",
@@ -1030,6 +1035,9 @@ const zh: Messages = {
     privateRegisterDescription: "请使用服务器上设置的所有者邮箱注册，仅限一人。",
     operatorToken: "运维令牌（服务器的 OPS_TOKEN）",
     operatorTokenRequired: "请输入运维令牌。",
+    httpsRequired: "请使用 HTTPS 打开",
+    httpsRequiredDescription:
+      "当前连接未加密，无法登录。请使用以 https:// 开头的地址。在运行此页面的电脑上，也可以使用 http://localhost。",
     noAccount: "还没有账号？",
     haveAccount: "已有账号？",
     demoNotice: "演示版没有登录功能，可直接使用。",
