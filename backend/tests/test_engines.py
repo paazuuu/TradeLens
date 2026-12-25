@@ -9,7 +9,7 @@ from app.catalog import PRODUCT_CATALOG
 from app.economics import DEFAULT_COST_PARAMS, derive_economics_for, derive_reasons
 from app.forecast import Observation, extrapolate, month_index
 from app.opportunity_engine import WEIGHTS, evaluate
-from app.schemas import ReasonCode, Season, TradeDirection
+from app.schemas import MarketSnapshot, ReasonCode, Season, TradeDirection
 
 
 def test_profit_adds_up():
@@ -35,8 +35,43 @@ def test_best_direction_has_the_higher_score():
     assert sum(WEIGHTS.values()) == pytest.approx(1)
     for entry in PRODUCT_CATALOG:
         result = evaluate(entry, DEFAULT_COST_PARAMS)
-        assert result.best.score == max(result.jp_to_cn.score, result.cn_to_jp.score)
+        both = (result.jp_to_cn, result.cn_to_jp)
+        rivals = [d for d in both if d.economics.estimated_profit > 0] or both
+        assert result.best.score == max(d.score for d in rivals)
         assert 0 <= result.best.score <= 100
+
+
+@pytest.mark.parametrize(
+    ("japan", "china", "expected"),
+    [
+        (2980, 449, TradeDirection.CN_TO_JP),  # どちらも赤字
+        (449, 2980, TradeDirection.JP_TO_CN),
+        (12000, 1500, TradeDirection.CN_TO_JP),  # 片方だけ黒字
+        (1500, 12000, TradeDirection.JP_TO_CN),
+    ],
+)
+def test_direction_never_buys_high_to_sell_low(japan, china, expected):
+    unknown = {"competitors": None, "demand_index": None, "review_count": None}
+    entry = PRODUCT_CATALOG[0].model_copy(
+        update={"japan": MarketSnapshot(price=japan, **unknown), "china": MarketSnapshot(price=china, **unknown)}
+    )
+    result = evaluate(entry, DEFAULT_COST_PARAMS)
+    assert result.best.direction == expected
+    losing = TradeDirection.JP_TO_CN if expected == TradeDirection.CN_TO_JP else TradeDirection.CN_TO_JP
+    economics = derive_economics_for(entry, losing)
+    assert ReasonCode.PRICE_GAP in derive_reasons(entry, expected, result.best.economics, None)
+    assert ReasonCode.PRICE_GAP not in derive_reasons(entry, losing, economics, None)
+
+
+def test_a_profitable_direction_beats_a_popular_loss():
+    crowded = {"competitors": 500, "demand_index": 0, "review_count": None}
+    popular = {"competitors": 0, "demand_index": 100, "review_count": None}
+    entry = PRODUCT_CATALOG[0].model_copy(
+        update={"japan": MarketSnapshot(price=60000, **crowded), "china": MarketSnapshot(price=46000, **popular)}
+    )
+    result = evaluate(entry, DEFAULT_COST_PARAMS)
+    assert result.jp_to_cn.score > result.cn_to_jp.score and result.jp_to_cn.economics.estimated_profit < 0
+    assert result.best.direction == TradeDirection.CN_TO_JP
 
 
 @pytest.mark.parametrize(

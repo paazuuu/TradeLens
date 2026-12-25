@@ -115,6 +115,13 @@ def sell_market(entry: CatalogEntry, direction: TradeDirection) -> MarketSnapsho
     return entry.japan if direction == TradeDirection.CN_TO_JP else entry.china
 
 
+def favorable_gap_rate(entry: CatalogEntry, direction: TradeDirection) -> float:
+    """安く仕入れて高く売れる向きの価格差。逆向きでは有利にならないため 0。"""
+    japan, china = entry.japan.price, entry.china.price
+    sells_higher = japan > china if direction == TradeDirection.CN_TO_JP else china > japan
+    return price_gap_rate(entry) if sells_higher else 0.0
+
+
 def derive_reasons(
     entry: CatalogEntry, direction: TradeDirection, economics: Economics, days_to_peak: int | None
 ) -> list[ReasonCode]:
@@ -124,7 +131,7 @@ def derive_reasons(
 
     if economics.margin_rate >= 0.25:
         reasons.append(ReasonCode.HIGH_MARGIN)
-    if price_gap_rate(entry) >= 1:
+    if favorable_gap_rate(entry, direction) >= 1:
         reasons.append(ReasonCode.PRICE_GAP)
     if market.competitors is not None and market.competitors <= 40:
         reasons.append(ReasonCode.LOW_COMPETITION)
