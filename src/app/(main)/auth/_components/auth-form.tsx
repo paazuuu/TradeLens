@@ -6,9 +6,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { LockOpen } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -18,6 +20,8 @@ import type { AuthPolicy } from "@/lib/api/types";
 import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
 import { type ActionError, login, register } from "@/server/actions";
+
+import { useCanKeepSession } from "./use-can-keep-session";
 
 type AuthMode = "login" | "register";
 
@@ -58,6 +62,7 @@ export function AuthForm({ mode, policy }: { mode: AuthMode; policy: AuthPolicy 
   const { m } = useI18n();
   const a = m.account;
   const router = useRouter();
+  const canKeepSession = useCanKeepSession();
   const needsToken = mode === "register" && policy.loginRequired;
   const [submitError, setSubmitError] = React.useState<ActionError | null>(null);
   const form = useForm<AuthValues>({
@@ -104,6 +109,13 @@ export function AuthForm({ mode, policy }: { mode: AuthMode; policy: AuthPolicy 
       <CardContent>
         <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
+            {canKeepSession ? null : (
+              <Alert variant="destructive">
+                <LockOpen />
+                <AlertTitle>{a.httpsRequired}</AlertTitle>
+                <AlertDescription>{a.httpsRequiredDescription}</AlertDescription>
+              </Alert>
+            )}
             {fields.map((item) => (
               <Controller
                 control={form.control}
@@ -125,7 +137,7 @@ export function AuthForm({ mode, policy }: { mode: AuthMode; policy: AuthPolicy 
               />
             ))}
             {submitError ? <FieldError>{errorText(mode, submitError, m)}</FieldError> : null}
-            <Button disabled={isSubmitting} type="submit">
+            <Button disabled={isSubmitting || !canKeepSession} type="submit">
               {isSubmitting ? <Spinner data-icon="inline-start" /> : null}
               {mode === "login" ? a.login : a.register}
             </Button>
