@@ -115,7 +115,7 @@ class ExchangeRate(Base):
     base_currency: Mapped[str] = mapped_column(String(8), nullable=False)  # CNY
     quote_currency: Mapped[str] = mapped_column(String(8), nullable=False)  # JPY
     rate: Mapped[float] = mapped_column(Float, nullable=False)
-    kind: Mapped[str] = mapped_column(String(16), nullable=False, default="current")  # current/average/conservative
+    kind: Mapped[str] = mapped_column(String(16), nullable=False, default="manual")  # ecb / manual / default
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
 
 

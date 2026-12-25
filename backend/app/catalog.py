@@ -27,7 +27,7 @@ class CatalogEntry(BaseModel):
     seasonality: Season
     risk: RiskLevel
     match_type: MatchType
-    match_confidence: int
+    match_confidence: int | None
     japan: MarketSnapshot
     china: MarketSnapshot
     image_url: str | None = None

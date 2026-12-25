@@ -12,14 +12,24 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from .catalog import DEMO_SOURCE
-from .models import Category, ExchangeRate, MarketPrice, PriceHistory, Product
-from .repository import current_exchange_rate
-from .schemas import IngestResponse, MarketPriceInput, ProductImport
+from .models import Alert, Category, ExchangeRate, MarketPrice, PriceHistory, Product, Watchlist
+from .repository import UNKNOWN_CONFIDENCE, current_exchange_rate
+from .schemas import ExchangeRateSource, IngestResponse, MarketPriceInput, ProductImport
 
 
-def record_exchange_rate(session: Session, rate: float) -> None:
-    """CNY→JPY レートを追記する。最新の行が現在のレートになる。"""
-    session.add(ExchangeRate(base_currency="CNY", quote_currency="JPY", rate=rate, kind="current"))
+def record_exchange_rate(
+    session: Session, rate: float, source: ExchangeRateSource = "manual", as_of: datetime | None = None
+) -> None:
+    """CNY→JPY レートを追記する。最後に追記した行が現在のレートになる。"""
+    session.add(
+        ExchangeRate(
+            base_currency="CNY",
+            quote_currency="JPY",
+            rate=rate,
+            kind=source,
+            checked_at=as_of or datetime.now(UTC),
+        )
+    )
     session.commit()
 
 
@@ -99,7 +109,7 @@ def import_products(
         product.seasonality = item.seasonality.value
         product.risk = item.risk.value
         product.match_type = item.match_type.value
-        product.match_confidence = item.match_confidence
+        product.match_confidence = UNKNOWN_CONFIDENCE if item.match_confidence is None else item.match_confidence
         product.image_url = item.image_url
         product.source = source
         product.retrieved_at = now
@@ -111,3 +121,17 @@ def import_products(
 
     session.commit()
     return IngestResponse(imported=len(items), products=len(items), market_prices=len(items) * 2)
+
+
+def delete_demo_products(session: Session) -> int:
+    """架空のデモ商品を、履歴・アラート・ウォッチリストの登録ごと削除する。"""
+    demo_ids = list(session.scalars(select(Product.id).where(Product.source == DEMO_SOURCE)))
+    if not demo_ids:
+        return 0
+    session.execute(delete(Alert).where(Alert.product_id.in_(demo_ids)))
+    session.execute(delete(Watchlist).where(Watchlist.kind == "product", Watchlist.value.in_(demo_ids)))
+    session.execute(delete(PriceHistory).where(PriceHistory.product_id.in_(demo_ids)))
+    session.execute(delete(MarketPrice).where(MarketPrice.product_id.in_(demo_ids)))
+    session.execute(delete(Product).where(Product.id.in_(demo_ids)))
+    session.commit()
+    return len(demo_ids)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from datetime import UTC
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -20,6 +21,7 @@ from .models import (
 )
 from .models import ResearchJob as ResearchJobRow
 from .schemas import (
+    ExchangeRateInfo,
     Market,
     MarketSnapshot,
     ResearchJob,
@@ -31,7 +33,10 @@ from .schemas import (
     UserSettingsIn,
 )
 
+# 一度も取得・登録していないときの仮のレート。
 DEFAULT_EXCHANGE_RATE = 21.0
+# 「不明」を表す match_confidence の保存値。列が NOT NULL の既存 DB でもそのまま使えるようにする。
+UNKNOWN_CONFIDENCE = -1
 
 
 @dataclass(frozen=True)
@@ -47,14 +52,23 @@ class Assumptions:
 # ---- 計算の前提 -------------------------------------------------------------
 
 
-def current_exchange_rate(session: Session) -> float:
-    rate = session.scalar(
-        select(ExchangeRate.rate)
+def load_exchange_rate(session: Session) -> ExchangeRateInfo:
+    # 参考レートの日付は公表日で、手動登録より古いことがある。日付ではなく登録順で最新を選ぶ。
+    row = session.scalar(
+        select(ExchangeRate)
         .where(ExchangeRate.base_currency == "CNY", ExchangeRate.quote_currency == "JPY")
-        .order_by(ExchangeRate.checked_at.desc(), ExchangeRate.id.desc())
+        .order_by(ExchangeRate.id.desc())
         .limit(1)
     )
-    return rate if rate is not None else DEFAULT_EXCHANGE_RATE
+    if row is None or row.kind == "default":
+        return ExchangeRateInfo(rate=row.rate if row else DEFAULT_EXCHANGE_RATE, source="default", as_of=None)
+    checked_at = row.checked_at.astimezone(UTC) if row.checked_at.tzinfo else row.checked_at
+    # 以前の版の行（kind="current"）は、取得元の記録がないため手動登録として扱う。
+    return ExchangeRateInfo(rate=row.rate, source="ecb" if row.kind == "ecb" else "manual", as_of=checked_at.date())
+
+
+def current_exchange_rate(session: Session) -> float:
+    return load_exchange_rate(session).rate
 
 
 def _standard_costs(session: Session) -> CostParams:
@@ -90,7 +104,7 @@ def describe_settings(session: Session, user: User) -> SettingsOut:
     return SettingsOut(
         settings=load_settings(session, user),
         defaults=SettingsDefaults(
-            exchange_rate=current_exchange_rate(session),
+            exchange_rate=load_exchange_rate(session),
             intl_shipping=costs.intl_shipping,
             domestic_shipping=costs.domestic_shipping,
             import_tax_rate=round(costs.import_tax_rate * 100, 4),
@@ -121,6 +135,17 @@ def load_assumptions(session: Session, user: User | None) -> Assumptions:
 # ---- 商品 -------------------------------------------------------------------
 
 
+def _provenance(row: MarketPrice) -> dict:
+    if row.source == DEMO_SOURCE:
+        return {}
+    return {
+        "original_cny": row.original_price if row.currency == "CNY" else None,
+        "source": row.source,
+        "source_url": row.source_url,
+        "checked_at": row.checked_at,
+    }
+
+
 def _snapshot(row: MarketPrice, exchange_rate: float) -> MarketSnapshot:
     # 円換算は読み取り時に行う。取り込み後にレートを変えても、全商品へすぐ反映される。
     converted = row.currency == "CNY" and row.original_price is not None
@@ -129,6 +154,7 @@ def _snapshot(row: MarketPrice, exchange_rate: float) -> MarketSnapshot:
         competitors=row.competitors,
         demand_index=row.demand_index,
         review_count=row.review_count,
+        **_provenance(row),
     )
 
 
@@ -148,7 +174,7 @@ def _to_entry(product: Product, exchange_rate: float) -> CatalogEntry | None:
         seasonality=product.seasonality,
         risk=product.risk,
         match_type=product.match_type,
-        match_confidence=product.match_confidence,
+        match_confidence=None if product.match_confidence == UNKNOWN_CONFIDENCE else product.match_confidence,
         image_url=product.image_url,
         source=product.source or "unknown",
         retrieved_at=product.retrieved_at,

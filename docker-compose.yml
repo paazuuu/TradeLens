@@ -27,6 +27,7 @@ services:
       # 取り込み・為替・監視 API 用のトークン。未設定ならそれらの API は無効。
       OPS_TOKEN: ${OPS_TOKEN:-}
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      EXCHANGE_RATE_SOURCE: ${EXCHANGE_RATE_SOURCE:-ecb}
       MONITOR_INTERVAL_SECONDS: ${MONITOR_INTERVAL_SECONDS:-0}
       # LLM を使う場合のみ設定（未設定なら固定リストで動作）。
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}

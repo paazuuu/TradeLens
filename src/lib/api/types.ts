@@ -48,6 +48,9 @@ export type WatchItem = Schemas["WatchlistItemOut"];
 export type Alert = Schemas["AlertOut"];
 export type UserSettings = Required<Schemas["UserSettingsIn"]>;
 export type SettingsDefaults = Schemas["SettingsDefaults"];
+export type ExchangeRateInfo = Schemas["ExchangeRateInfo"];
+export type CsvImportResult = Schemas["CsvImportResult"];
+export type CsvErrorCode = Schemas["CsvErrorCode"];
 export type SettingsView = { settings: UserSettings; defaults: SettingsDefaults };
 
 /** 商品詳細画面が使うデータ一式。 */

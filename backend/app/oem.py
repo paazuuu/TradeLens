@@ -46,13 +46,15 @@ def analyze_oem(entry: CatalogEntry) -> OemAnalysis:
     """1 商品の OEM 可能性を分析する。"""
     no_brand = is_oem_brand(entry.brand)
     gap = price_gap_rate(entry)
+    # 照合の確からしさが不明なら、弱いブランドである根拠には数えない。
+    confidence = 100 if entry.match_confidence is None else entry.match_confidence
 
     factors = {
         "no_brand": 1.0 if no_brand else 0.0,
         "oem_match_type": _oem_match_factor(entry.match_type),
         "large_price_gap": clamp01(gap / 2),
         "mass_production": clamp01((entry.china.competitors or 0) / 200),
-        "weak_brand_signal": clamp01((100 - entry.match_confidence) / 100),
+        "weak_brand_signal": clamp01((100 - confidence) / 100),
     }
     weighted = sum(_WEIGHTS[key] * value for key, value in factors.items())
     score = round(clamp01(weighted) * 100)
@@ -66,7 +68,7 @@ def analyze_oem(entry: CatalogEntry) -> OemAnalysis:
         signals.append(OemSignal.LARGE_PRICE_GAP)
     if (entry.china.competitors or 0) >= _MASS_PRODUCTION_COMPETITORS:
         signals.append(OemSignal.MASS_PRODUCTION)
-    if entry.match_confidence < _WEAK_BRAND_CONFIDENCE:
+    if confidence < _WEAK_BRAND_CONFIDENCE:
         signals.append(OemSignal.WEAK_BRAND_SIGNAL)
 
     verdict = "likely" if score >= 65 else "possible" if score >= 40 else "unlikely"

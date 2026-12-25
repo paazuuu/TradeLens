@@ -16,7 +16,7 @@ FastAPI のバックエンド。計算・保存・データ取り込みを受け
 |---|---|
 | 誰でも | `/opportunities` `/products/{id}`（`/price-history` `/forecast` `/oem-analysis` `/similar` `/reviews`） `/markets` `/markets/keywords` `/seasonal` `/dashboard` `/analytics` `/analytics/brands` `/research` `/categories/decompose` `/discovery` `/matching` `/auth/*` `/health` |
 | ログイン中 | `/watchlists` `/alerts` `/settings` |
-| 運用者（`OPS_TOKEN`） | `/ingest/*` `/exchange-rates` `/monitoring/run` |
+| 運用者（`OPS_TOKEN`） | `/ingest/*` `/exchange-rates` `/exchange-rates/refresh` `/monitoring/run` |
 
 「誰でも」の API も、ログイン中ならその人の計算条件で計算します。AI を使うのはログイン中だけです。
 
@@ -37,9 +37,33 @@ FastAPI のバックエンド。計算・保存・データ取り込みを受け
 
 中国側の価格は人民元で受け取り、登録済みの為替で円に直します。
 
+### 為替
+
+`EXCHANGE_RATE_SOURCE=ecb`（既定）なら、起動時と 6 時間ごとに欧州中央銀行（ECB）の参考レートを
+[Frankfurter](https://frankfurter.dev) から取得します。平日に 1 日 1 回公表される基準値で、実際の両替レートではありません。
+最後に登録したレートが使われるため、手動の値を使い続けるなら `EXCHANGE_RATE_SOURCE=off` にします。
+
 ```bash
 AUTH="Authorization: Bearer $OPS_TOKEN"; JSON="Content-Type: application/json"
-curl -X POST localhost:8000/exchange-rates -H "$AUTH" -H "$JSON" -d '{"rate": 21.3}'
+curl -X POST localhost:8000/exchange-rates/refresh -H "$AUTH"                            # 今すぐ取得
+curl -X POST localhost:8000/exchange-rates -H "$AUTH" -H "$JSON" -d '{"rate": 21.3}'     # 手動で登録
+```
+
+### 商品（CSV）
+
+画面の「データ取り込み」と同じ処理です。UTF-8 で、1 行に 1 商品。誤りが 1 つでもあれば何も取り込まず、行と列を返します。
+必須の列は `name` `brand` `category` `japan_price`（円） `china_price`（元）です。
+
+```bash
+curl -X POST "localhost:8000/ingest/csv?dry_run=true" -H "$AUTH" -H "Content-Type: text/csv" --data-binary @products.csv
+curl -X POST "localhost:8000/ingest/csv?remove_demo=true" -H "$AUTH" -H "Content-Type: text/csv" --data-binary @products.csv
+```
+
+`remove_demo=true` は、取り込みに成功した後で架空のデモ商品を削除します。
+
+### 商品（外部 API）
+
+```bash
 curl -X POST localhost:8000/ingest/fetch -H "$AUTH" -H "$JSON" -d '{"sourceName": "http", "query": "キャンプ用品"}'
 ```
 

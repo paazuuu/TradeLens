@@ -7,7 +7,16 @@
  * 型 Messages を単一の真実とし、各ロケールが同じ構造を満たすことをコンパイル時に保証する。
  */
 
-import type { MatchType, ReasonCode, RiskLevel, Season, TradeDirection } from "@/lib/api/types";
+import type {
+  CsvErrorCode,
+  ExchangeRateInfo,
+  MatchType,
+  ReasonCode,
+  RiskLevel,
+  Season,
+  TradeDirection,
+} from "@/lib/api/types";
+import type { CsvColumn } from "@/lib/csv-import";
 import type { Locale } from "@/lib/preferences/locale";
 import type { NavItemId } from "@/navigation/sidebar/sidebar-items";
 import type { ActionError } from "@/server/actions";
@@ -108,6 +117,7 @@ export interface Messages {
     analytics: { title: string; description: string };
     watchlists: { title: string; description: string };
     alerts: { title: string; description: string };
+    import: { title: string; description: string };
     settings: { title: string; description: string };
   };
   watchlists: {
@@ -132,6 +142,41 @@ export interface Messages {
     emptyDescription: string;
     notified: (date: string) => string;
   };
+  dataImport: {
+    fileTitle: string;
+    fileDescription: (maxRows: number) => string;
+    file: string;
+    token: string;
+    tokenHint: string;
+    template: string;
+    check: string;
+    checking: string;
+    fileTooLarge: string;
+    foundErrors: (count: number) => string;
+    foundErrorsDescription: string;
+    moreErrors: (count: number) => string;
+    line: string;
+    column: string;
+    problem: string;
+    problems: Record<CsvErrorCode, string>;
+    ready: (count: number) => string;
+    readyDescription: string;
+    previewLimited: (count: number) => string;
+    removeDemo: string;
+    removeDemoHint: string;
+    import: (count: number) => string;
+    done: (count: number) => string;
+    demoRemoved: (count: number) => string;
+    viewProducts: string;
+    columnsTitle: string;
+    columnsDescription: string;
+    required: string;
+    optional: string;
+    description: string;
+    columns: Record<CsvColumn, string>;
+    unavailableInDemo: string;
+    unavailableInDemoDescription: string;
+  };
   settings: {
     fxTitle: string;
     costTitle: string;
@@ -140,6 +185,7 @@ export interface Messages {
     thresholdDescription: string;
     exchangeRate: string;
     exchangeRateHint: string;
+    exchangeRateSource: Record<ExchangeRateInfo["source"], string>;
     intlShipping: string;
     domesticShipping: string;
     importTaxRate: string;
@@ -241,6 +287,8 @@ export interface Messages {
     japanMarket: string;
     chinaMarket: string;
     salesPrice: string;
+    originalPrice: string;
+    priceSource: string;
     competitors: string;
     demand: string;
     reviews: string;
@@ -403,6 +451,7 @@ const ja: Messages = {
       analytics: "分析",
       watchlists: "ウォッチリスト",
       alerts: "アラート",
+      import: "データ取り込み",
       settings: "計算条件",
     },
     newResearch: "新しいリサーチ",
@@ -472,6 +521,8 @@ const ja: Messages = {
     notFound: "対象が見つかりませんでした。",
     rateLimited: "操作が多すぎます。しばらく待ってからお試しください。",
     invalid: "入力内容を確認してください。",
+    operatorToken: "運用トークンが正しくありません。",
+    operatorDisabled: "サーバーで運用トークン（OPS_TOKEN）が設定されていないため、取り込めません。",
     unavailable: "サーバーに接続できませんでした。時間をおいてお試しください。",
     pageTitle: "データを取得できませんでした",
     pageDescription: "サーバーに接続できないか、処理に失敗しました。",
@@ -506,6 +557,10 @@ const ja: Messages = {
       title: "アラート",
       description: "ウォッチリストの商品が条件を満たしたとき、または季節のピークが近づいたときのお知らせです。",
     },
+    import: {
+      title: "データ取り込み",
+      description: "自分で調べた価格や仕入先の見積もりを、CSV でまとめて登録します。",
+    },
     settings: {
       title: "計算条件",
       description: "為替・送料・手数料などの前提です。あなたの画面のすべての利益とスコアに反映されます。",
@@ -533,6 +588,76 @@ const ja: Messages = {
     emptyDescription: "ウォッチリストの商品が条件を満たすと、ここに表示されます。",
     notified: (date) => `${date} に通知`,
   },
+  dataImport: {
+    fileTitle: "CSV を選ぶ",
+    fileDescription: (maxRows) =>
+      `1 行に 1 商品、一度に ${maxRows} 件まで。まず内容を確認し、問題がなければ取り込みます。`,
+    file: "CSV ファイル",
+    token: "運用トークン",
+    tokenHint: "サーバーに設定した OPS_TOKEN の値です。この画面を閉じると消えます。",
+    template: "ひな形をダウンロード",
+    check: "内容を確認",
+    checking: "確認しています",
+    fileTooLarge: "ファイルが大きすぎます。500 KB 以下に分けてください。",
+    foundErrors: (count) => `直すところが ${count} 件あります`,
+    foundErrorsDescription: "まだ何も取り込んでいません。CSV を直して、選び直してください。",
+    moreErrors: (count) => `ほかに ${count} 件あります。`,
+    line: "行",
+    column: "列",
+    problem: "内容",
+    problems: {
+      notUtf8: "文字コードが UTF-8 ではありません。Excel では「CSV UTF-8」形式で保存してください。",
+      tooLarge: "ファイルが大きすぎます。500 KB 以下に分けてください。",
+      tooManyRows: "件数が多すぎます。1000 件以下に分けてください。",
+      malformed: 'CSV として読めません。引用符（"）の閉じ忘れがないか確認してください。',
+      empty: "商品が 1 件もありません。",
+      missingColumn: "必須の列がありません。",
+      unknownColumn: "この名前の列は使えません。",
+      duplicateColumn: "同じ名前の列が 2 つ以上あります。",
+      extraCells: '見出しより列が多い行です。カンマを含む値は引用符（"）で囲んでください。',
+      missingValue: "値が入っていません。",
+      invalidValue: "値の形式が正しくありません。",
+      duplicateProduct: "同じ商品がほかの行にもあります。",
+    },
+    ready: (count) => `${count} 件を取り込めます`,
+    readyDescription: "登録済みの商品と同じものは、新しい内容に置き換わります。",
+    previewLimited: (count) => `先頭の ${count} 件を表示しています。`,
+    removeDemo: "架空のデモ商品を削除する",
+    removeDemoHint: "デモ商品のアラートとウォッチリスト登録も消えます。全員の画面に反映され、元に戻せません。",
+    import: (count) => `${count} 件を取り込む`,
+    done: (count) => `${count} 件を取り込みました`,
+    demoRemoved: (count) => `架空のデモ商品 ${count} 件を削除しました。`,
+    viewProducts: "商品一覧を見る",
+    columnsTitle: "CSV の列",
+    columnsDescription: "1 行目に列の名前を書きます。順番は自由で、任意の列は省略できます。",
+    required: "必須",
+    optional: "任意",
+    description: "説明",
+    columns: {
+      name: "商品名",
+      brand: "ブランド名。ノーブランドなら OEM",
+      category: "カテゴリー",
+      japan_price: "日本での価格（円）",
+      china_price: "中国での価格（元）",
+      japan_source: "日本の価格の出典（店舗名など）",
+      japan_url: "日本の価格を確認したページ",
+      china_source: "中国の価格の出典（仕入先名など）",
+      china_url: "中国の価格を確認したページ",
+      sub_category: "小分類。空欄ならカテゴリーと同じ",
+      model: "型番",
+      size: "送料のサイズ帯。空欄なら M",
+      season: "よく売れる季節。空欄なら通年",
+      risk: "規制・輸送などのリスク。空欄なら中",
+      match_type: "日中の商品がどこまで同じか。空欄なら類似品",
+      japan_competitors: "日本の競合出品数",
+      china_competitors: "中国の競合出品数",
+      japan_reviews: "日本のレビュー数",
+      china_reviews: "中国のレビュー数",
+      id: "商品を見分ける番号。空欄なら商品名・ブランド・カテゴリー・型番で見分ける",
+    },
+    unavailableInDemo: "デモでは取り込めません",
+    unavailableInDemoDescription: "データの取り込みには、バックエンドの接続が必要です。",
+  },
   settings: {
     fxTitle: "為替",
     costTitle: "コスト",
@@ -541,6 +666,11 @@ const ja: Messages = {
     thresholdDescription: "アラートを出す下限と、リサーチの初期条件になります。",
     exchangeRate: "為替レート（1元あたりの円）",
     exchangeRateHint: "中国側の価格の円換算に使います。",
+    exchangeRateSource: {
+      ecb: "欧州中央銀行の参考レート",
+      manual: "手動登録",
+      default: "仮の値。レートは未取得",
+    },
     intlShipping: "国際送料（円）",
     domesticShipping: "国内送料（円）",
     importTaxRate: "関税・税率（%）",
@@ -643,6 +773,8 @@ const ja: Messages = {
     japanMarket: "日本市場",
     chinaMarket: "中国市場",
     salesPrice: "販売価格",
+    originalPrice: "元の価格",
+    priceSource: "価格の出典",
     competitors: "競合数",
     demand: "需要指数",
     reviews: "レビュー数",
@@ -822,6 +954,7 @@ const zh: Messages = {
       analytics: "数据分析",
       watchlists: "关注列表",
       alerts: "提醒",
+      import: "数据导入",
       settings: "计算条件",
     },
     newResearch: "新建调研",
@@ -891,6 +1024,8 @@ const zh: Messages = {
     notFound: "未找到对象。",
     rateLimited: "操作过于频繁，请稍后再试。",
     invalid: "请检查输入内容。",
+    operatorToken: "运维令牌不正确。",
+    operatorDisabled: "服务器未设置运维令牌（OPS_TOKEN），无法导入。",
     unavailable: "无法连接服务器，请稍后再试。",
     pageTitle: "无法获取数据",
     pageDescription: "无法连接服务器，或处理失败。",
@@ -913,6 +1048,7 @@ const zh: Messages = {
     analytics: { title: "数据分析", description: "按贸易方向、品类、利润率与品牌查看趋势。" },
     watchlists: { title: "关注列表", description: "定期评估已登记的品类与商品，符合条件时通过提醒通知。" },
     alerts: { title: "提醒", description: "关注的商品满足条件，或季节高峰临近时的通知。" },
+    import: { title: "数据导入", description: "通过 CSV 批量登记您自行调查的价格和供应商报价。" },
     settings: { title: "计算条件", description: "汇率、运费与手续费等前提，会应用到您页面上的所有利润与得分。" },
   },
   watchlists: {
@@ -937,6 +1073,75 @@ const zh: Messages = {
     emptyDescription: "关注的商品满足条件时会显示在这里。",
     notified: (date) => `${date} 通知`,
   },
+  dataImport: {
+    fileTitle: "选择 CSV",
+    fileDescription: (maxRows) => `每行一个商品，每次最多 ${maxRows} 件。请先检查内容，确认无误后再导入。`,
+    file: "CSV 文件",
+    token: "运维令牌",
+    tokenHint: "服务器上设置的 OPS_TOKEN 的值。关闭此页面后即清除。",
+    template: "下载模板",
+    check: "检查内容",
+    checking: "正在检查",
+    fileTooLarge: "文件过大，请拆分为 500 KB 以内。",
+    foundErrors: (count) => `有 ${count} 处需要修改`,
+    foundErrorsDescription: "尚未导入任何内容。请修改 CSV 后重新选择。",
+    moreErrors: (count) => `另有 ${count} 处。`,
+    line: "行",
+    column: "列",
+    problem: "问题",
+    problems: {
+      notUtf8: "文件编码不是 UTF-8。请在 Excel 中保存为“CSV UTF-8”格式。",
+      tooLarge: "文件过大，请拆分为 500 KB 以内。",
+      tooManyRows: "件数过多，请拆分为 1000 件以内。",
+      malformed: '无法作为 CSV 读取。请检查引号（"）是否成对。',
+      empty: "没有任何商品。",
+      missingColumn: "缺少必填列。",
+      unknownColumn: "不能使用此列名。",
+      duplicateColumn: "存在重复的列名。",
+      extraCells: '此行的列数多于表头。包含逗号的值请用引号（"）括起来。',
+      missingValue: "未填写。",
+      invalidValue: "格式不正确。",
+      duplicateProduct: "其他行已有相同的商品。",
+    },
+    ready: (count) => `可以导入 ${count} 件`,
+    readyDescription: "与已登记商品相同的，将替换为新内容。",
+    previewLimited: (count) => `仅显示前 ${count} 件。`,
+    removeDemo: "删除虚构的演示商品",
+    removeDemoHint: "演示商品的提醒和关注登记也会一并删除。对所有用户生效，且无法恢复。",
+    import: (count) => `导入 ${count} 件`,
+    done: (count) => `已导入 ${count} 件`,
+    demoRemoved: (count) => `已删除 ${count} 件虚构的演示商品。`,
+    viewProducts: "查看商品列表",
+    columnsTitle: "CSV 的列",
+    columnsDescription: "第一行填写列名。顺序不限，可选列可以省略。",
+    required: "必填",
+    optional: "可选",
+    description: "说明",
+    columns: {
+      name: "商品名称",
+      brand: "品牌名称。无品牌请填 OEM",
+      category: "类别",
+      japan_price: "日本价格（日元）",
+      china_price: "中国价格（元）",
+      japan_source: "日本价格的来源（店铺名称等）",
+      japan_url: "查到日本价格的网页",
+      china_source: "中国价格的来源（供应商名称等）",
+      china_url: "查到中国价格的网页",
+      sub_category: "子类别。留空则与类别相同",
+      model: "型号",
+      size: "运费的尺寸档。留空则为 M",
+      season: "热销季节。留空则为全年",
+      risk: "法规、运输等风险。留空则为中",
+      match_type: "两国商品的一致程度。留空则为类似品",
+      japan_competitors: "日本的竞争卖家数",
+      china_competitors: "中国的竞争卖家数",
+      japan_reviews: "日本的评价数",
+      china_reviews: "中国的评价数",
+      id: "用于识别商品的编号。留空则按名称、品牌、类别和型号识别",
+    },
+    unavailableInDemo: "演示模式下无法导入",
+    unavailableInDemoDescription: "导入数据需要连接后端。",
+  },
   settings: {
     fxTitle: "汇率",
     costTitle: "成本",
@@ -945,6 +1150,7 @@ const zh: Messages = {
     thresholdDescription: "用作发出提醒的下限，以及调研的初始条件。",
     exchangeRate: "汇率（1 元兑日元）",
     exchangeRateHint: "用于将中国价格换算为日元。",
+    exchangeRateSource: { ecb: "欧洲央行参考汇率", manual: "手动登记", default: "临时值，尚未获取汇率" },
     intlShipping: "国际运费（日元）",
     domesticShipping: "国内运费（日元）",
     importTaxRate: "关税与税率（%）",
@@ -1046,6 +1252,8 @@ const zh: Messages = {
     japanMarket: "日本市场",
     chinaMarket: "中国市场",
     salesPrice: "销售价格",
+    originalPrice: "原始价格",
+    priceSource: "价格来源",
     competitors: "竞争卖家",
     demand: "需求指数",
     reviews: "评价数",

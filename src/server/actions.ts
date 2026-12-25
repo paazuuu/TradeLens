@@ -5,7 +5,8 @@ import { cookies } from "next/headers";
 
 import { z } from "zod";
 
-import type { AuthToken, CategoryTree, ResearchRun } from "@/lib/api/types";
+import type { AuthToken, CategoryTree, CsvImportResult, ResearchRun } from "@/lib/api/types";
+import { MAX_CSV_BYTES } from "@/lib/csv-import";
 import { researchOptionsSchema, userSettingsSchema } from "@/lib/research";
 
 import { ApiError, api, isDemoMode, SESSION_COOKIE } from "./api";
@@ -16,7 +17,15 @@ import { addDemoWatch, removeDemoWatch, runDemoResearch } from "./demo";
  * 権限の判定はバックエンドに任せる（トークンがなければ API が 401 を返す）。
  */
 
-export type ActionError = "unauthorized" | "conflict" | "notFound" | "rateLimited" | "invalid" | "unavailable";
+export type ActionError =
+  | "unauthorized"
+  | "conflict"
+  | "notFound"
+  | "rateLimited"
+  | "invalid"
+  | "operatorToken"
+  | "operatorDisabled"
+  | "unavailable";
 export type ActionResult<T = undefined> = { ok: true; data: T } | { ok: false; error: ActionError };
 
 const ERROR_BY_STATUS: Record<number, ActionError> = {
@@ -27,13 +36,20 @@ const ERROR_BY_STATUS: Record<number, ActionError> = {
   429: "rateLimited",
 };
 
-async function run<T>(operation: () => Promise<T>): Promise<ActionResult<T>> {
+/** 運用 API は、ログインではなく運用トークンで判定する。 */
+const OPERATOR_ERROR_BY_STATUS: Record<number, ActionError> = {
+  ...ERROR_BY_STATUS,
+  401: "operatorToken",
+  503: "operatorDisabled",
+};
+
+async function run<T>(operation: () => Promise<T>, errorByStatus = ERROR_BY_STATUS): Promise<ActionResult<T>> {
   try {
     return { ok: true, data: await operation() };
   } catch (error) {
     if (error instanceof z.ZodError) return { ok: false, error: "invalid" };
-    if (error instanceof ApiError && error.status in ERROR_BY_STATUS) {
-      return { ok: false, error: ERROR_BY_STATUS[error.status] };
+    if (error instanceof ApiError && error.status in errorByStatus) {
+      return { ok: false, error: errorByStatus[error.status] };
     }
     console.error(error);
     return { ok: false, error: "unavailable" };
@@ -122,4 +138,23 @@ export async function saveSettings(input: unknown): Promise<ActionResult> {
     revalidatePath("/dashboard", "layout");
     return undefined;
   });
+}
+
+const csvImportSchema = z.object({
+  file: z.instanceof(File).refine((file) => file.size <= MAX_CSV_BYTES),
+  // ヘッダーに入れるため、印字できる ASCII だけを通す。
+  token: z.string().regex(/^[\x21-\x7e]{1,500}$/),
+  dryRun: z.enum(["true", "false"]),
+  removeDemo: z.enum(["true", "false"]),
+});
+
+/** CSV の確認（dryRun）と取り込み。運用トークンは保存せず、この 1 回の呼び出しにだけ使う。 */
+export async function importCsv(form: FormData): Promise<ActionResult<CsvImportResult>> {
+  return run(async () => {
+    const { file, token, dryRun, removeDemo } = csvImportSchema.parse(Object.fromEntries(form));
+    const query = new URLSearchParams({ dry_run: dryRun, remove_demo: removeDemo });
+    const result = await api<CsvImportResult>(`/ingest/csv?${query}`, { method: "POST", body: file, token });
+    if (result.imported > 0) revalidatePath("/dashboard", "layout");
+    return result;
+  }, OPERATOR_ERROR_BY_STATUS);
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:00:00+00:00",
+  "generatedAt": "2026-12-25T00:00:00+00:00",
   "opportunities": [
     {
       "id": "opp-001",
@@ -262,13 +262,21 @@
           "price": 4980,
           "competitors": 28,
           "demandIndex": 82,
-          "reviewCount": 1240
+          "reviewCount": 1240,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 1720,
           "competitors": 140,
           "demandIndex": 55,
-          "reviewCount": 320
+          "reviewCount": 320,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 1.8953488372093024,
         "economics": {
@@ -298,7 +306,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-001",
@@ -620,13 +628,21 @@
           "price": 7200,
           "competitors": 22,
           "demandIndex": 64,
-          "reviewCount": 1520
+          "reviewCount": 1520,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 13400,
           "competitors": 30,
           "demandIndex": 80,
-          "reviewCount": 210
+          "reviewCount": 210,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 0.8611111111111112,
         "economics": {
@@ -657,7 +673,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-005",
@@ -974,13 +990,21 @@
           "price": 3980,
           "competitors": 30,
           "demandIndex": 72,
-          "reviewCount": 560
+          "reviewCount": 560,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 1560,
           "competitors": 130,
           "demandIndex": 52,
-          "reviewCount": 240
+          "reviewCount": 240,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 1.5512820512820513,
         "economics": {
@@ -1010,7 +1034,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-010",
@@ -1333,13 +1357,21 @@
           "price": 9800,
           "competitors": 24,
           "demandIndex": 58,
-          "reviewCount": 700
+          "reviewCount": 700,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 16800,
           "competitors": 36,
           "demandIndex": 78,
-          "reviewCount": 160
+          "reviewCount": 160,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 0.7142857142857143,
         "economics": {
@@ -1369,7 +1401,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-011",
@@ -1686,13 +1718,21 @@
           "price": 11800,
           "competitors": 40,
           "demandIndex": 68,
-          "reviewCount": 430
+          "reviewCount": 430,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 5900,
           "competitors": 100,
           "demandIndex": 55,
-          "reviewCount": 200
+          "reviewCount": 200,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 1.0,
         "economics": {
@@ -1721,7 +1761,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-012",
@@ -2043,13 +2083,21 @@
           "price": 2980,
           "competitors": 52,
           "demandIndex": 66,
-          "reviewCount": 640
+          "reviewCount": 640,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 980,
           "competitors": 180,
           "demandIndex": 50,
-          "reviewCount": 220
+          "reviewCount": 220,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 2.0408163265306123,
         "economics": {
@@ -2077,7 +2125,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-007",
@@ -2400,13 +2448,21 @@
           "price": 6800,
           "competitors": 34,
           "demandIndex": 74,
-          "reviewCount": 860
+          "reviewCount": 860,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 2950,
           "competitors": 95,
           "demandIndex": 60,
-          "reviewCount": 410
+          "reviewCount": 410,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 1.305084745762712,
         "economics": {
@@ -2437,7 +2493,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-002",
@@ -2756,13 +2812,21 @@
           "price": 3400,
           "competitors": 26,
           "demandIndex": 60,
-          "reviewCount": 980
+          "reviewCount": 980,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 6200,
           "competitors": 38,
           "demandIndex": 76,
-          "reviewCount": 180
+          "reviewCount": 180,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 0.8235294117647058,
         "economics": {
@@ -2792,7 +2856,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-006",
@@ -3109,13 +3173,21 @@
           "price": 24800,
           "competitors": 58,
           "demandIndex": 70,
-          "reviewCount": 320
+          "reviewCount": 320,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 15200,
           "competitors": 90,
           "demandIndex": 56,
-          "reviewCount": 140
+          "reviewCount": 140,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 0.631578947368421,
         "economics": {
@@ -3144,7 +3216,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-009",
@@ -3464,13 +3536,21 @@
           "price": 12800,
           "competitors": 46,
           "demandIndex": 78,
-          "reviewCount": 540
+          "reviewCount": 540,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 6400,
           "competitors": 120,
           "demandIndex": 58,
-          "reviewCount": 260
+          "reviewCount": 260,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 1.0,
         "economics": {
@@ -3499,7 +3579,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-003",
@@ -3820,13 +3900,21 @@
           "price": 5480,
           "competitors": 38,
           "demandIndex": 68,
-          "reviewCount": 720
+          "reviewCount": 720,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 2380,
           "competitors": 160,
           "demandIndex": 52,
-          "reviewCount": 300
+          "reviewCount": 300,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 1.3025210084033614,
         "economics": {
@@ -3855,7 +3943,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-004",
@@ -4178,13 +4266,21 @@
           "price": 8900,
           "competitors": 44,
           "demandIndex": 62,
-          "reviewCount": 480
+          "reviewCount": 480,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "china": {
           "price": 4600,
           "competitors": 110,
           "demandIndex": 54,
-          "reviewCount": 190
+          "reviewCount": 190,
+          "originalCny": null,
+          "source": null,
+          "sourceUrl": null,
+          "checkedAt": null
         },
         "priceGapRate": 0.9347826086956522,
         "economics": {
@@ -4212,7 +4308,7 @@
         ],
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-24T00:00:00Z"
+        "retrievedAt": "2026-12-25T00:00:00Z"
       },
       "history": {
         "productId": "opp-008",
@@ -4678,7 +4774,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 203,
+        "daysToPeak": 202,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 67,
@@ -4691,7 +4787,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 203,
+        "daysToPeak": 202,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 48,
@@ -4704,7 +4800,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 203,
+        "daysToPeak": 202,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 41,
@@ -4717,7 +4813,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 203,
+        "daysToPeak": 202,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 40,
@@ -4730,7 +4826,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Autumn",
         "peakMonth": 10,
-        "daysToPeak": 295,
+        "daysToPeak": 294,
         "recommendedBuyMonth": 8,
         "urgency": "later",
         "currentScore": 53,
@@ -5032,7 +5128,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 203,
+      "daysToPeak": 202,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 67,
@@ -5045,7 +5141,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 203,
+      "daysToPeak": 202,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 48,
@@ -5058,7 +5154,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 203,
+      "daysToPeak": 202,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 41,
@@ -5071,7 +5167,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 203,
+      "daysToPeak": 202,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 40,
@@ -5084,7 +5180,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Autumn",
       "peakMonth": 10,
-      "daysToPeak": 295,
+      "daysToPeak": 294,
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
@@ -5097,7 +5193,7 @@
       "bestDirection": "JP_TO_CN",
       "season": "Autumn",
       "peakMonth": 10,
-      "daysToPeak": 295,
+      "daysToPeak": 294,
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
@@ -5110,7 +5206,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Autumn",
       "peakMonth": 10,
-      "daysToPeak": 295,
+      "daysToPeak": 294,
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
@@ -5317,7 +5413,7 @@
       "kind": "opportunity",
       "productId": "opp-001",
       "productName": "折りたたみLEDランタン 充電式",
-      "createdAt": "2026-12-24T00:00:00Z",
+      "createdAt": "2026-12-25T00:00:00Z",
       "readAt": null,
       "direction": "CN_TO_JP",
       "score": 67,
@@ -5331,7 +5427,7 @@
       "kind": "opportunity",
       "productId": "opp-005",
       "productName": "日本製 高性能ガスバーナー CB缶対応",
-      "createdAt": "2026-12-24T00:00:00Z",
+      "createdAt": "2026-12-25T00:00:00Z",
       "readAt": null,
       "direction": "JP_TO_CN",
       "score": 62,

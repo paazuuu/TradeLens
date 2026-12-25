@@ -28,18 +28,25 @@ export class ApiError extends Error {
 
 interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "DELETE";
+  /** オブジェクトは JSON、Blob はそのままの内容で送る。 */
   body?: unknown;
+  /** ログイン中のユーザーの代わりに使うトークン（運用 API 用）。 */
+  token?: string;
 }
 
-export async function api<T>(path: string, { method = "GET", body }: RequestOptions = {}): Promise<T> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+export async function api<T>(
+  path: string,
+  { method = "GET", body, token: givenToken }: RequestOptions = {},
+): Promise<T> {
+  const token = givenToken ?? (await cookies()).get(SESSION_COOKIE)?.value;
+  const isRaw = body instanceof Blob;
   const response = await fetch(`${API_URL}${path}`, {
     method,
     headers: {
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      ...(body === undefined || isRaw ? {} : { "Content-Type": "application/json" }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined || isRaw ? body : JSON.stringify(body),
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });

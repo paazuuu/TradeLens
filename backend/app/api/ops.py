@@ -4,11 +4,19 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException, Request
 
-from .. import datasources, ingest, monitoring
+from .. import csv_import, datasources, exchange_rates, ingest, monitoring
 from ..catalog import DEMO_SOURCE
-from ..schemas import ExchangeRateInput, FetchRequest, IngestResponse, MonitoringResult, ProductImport
+from ..schemas import (
+    CsvImportResult,
+    ExchangeRateInfo,
+    ExchangeRateInput,
+    FetchRequest,
+    IngestResponse,
+    MonitoringResult,
+    ProductImport,
+)
 from .deps import DbSession, require_operator
 
 router = APIRouter(tags=["ops"], dependencies=[Depends(require_operator)])
@@ -21,6 +29,24 @@ def ingest_products(
     if source == DEMO_SOURCE:
         raise HTTPException(status_code=422, detail="this source name is reserved for demo data")
     return ingest.import_products(session, items, source=source)
+
+
+async def _csv_body(request: Request) -> bytes:
+    """上限を超えた時点で読むのをやめる。"""
+    content = bytearray()
+    async for chunk in request.stream():
+        content += chunk
+        if len(content) > csv_import.MAX_BYTES:
+            break
+    return bytes(content)
+
+
+@router.post("/ingest/csv", openapi_extra={"requestBody": {"content": {"text/csv": {}}, "required": True}})
+def ingest_csv(
+    content: Annotated[bytes, Depends(_csv_body)], session: DbSession, dry_run: bool = False, remove_demo: bool = False
+) -> CsvImportResult:
+    """CSV を検証し、誤りがなければ取り込む。dry_run では検証だけを行う。"""
+    return csv_import.run(session, content, dry_run=dry_run, remove_demo=remove_demo)
 
 
 @router.get("/ingest/sources")
@@ -41,6 +67,15 @@ def ingest_fetch(req: FetchRequest, session: DbSession) -> IngestResponse:
 @router.post("/exchange-rates", status_code=204)
 def post_exchange_rate(req: ExchangeRateInput, session: DbSession) -> None:
     ingest.record_exchange_rate(session, req.rate)
+
+
+@router.post("/exchange-rates/refresh")
+def refresh_exchange_rate(session: DbSession) -> ExchangeRateInfo:
+    """参考レートを今すぐ取得する。以前に手動で登録したレートも置き換わる。"""
+    try:
+        return exchange_rates.refresh(session)
+    except exchange_rates.ExchangeRateError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
 
 
 @router.post("/monitoring/run")

@@ -141,9 +141,11 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
       cell: ({ row }) => (
         <div className="flex w-28 flex-col gap-0.5">
           <span className="text-xs leading-none">{m.labels.matchType[row.original.matchType]}</span>
-          <span className="text-muted-foreground text-xs tabular-nums">
-            {c.confidence(row.original.matchConfidence)}
-          </span>
+          {row.original.matchConfidence === null ? null : (
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {c.confidence(row.original.matchConfidence)}
+            </span>
+          )}
         </div>
       ),
       enableSorting: false,

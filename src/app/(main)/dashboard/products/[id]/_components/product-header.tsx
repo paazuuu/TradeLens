@@ -15,7 +15,7 @@ export function ProductHeader({ detail }: { detail: ProductDetail }) {
 
   const scores = [
     { label: m.productDetail.opportunityScore, value: detail.score },
-    { label: m.productDetail.matchScore, value: detail.matchConfidence },
+    { label: m.productDetail.matchScore, value: detail.matchConfidence ?? "—" },
   ];
 
   return (
@@ -33,7 +33,7 @@ export function ProductHeader({ detail }: { detail: ProductDetail }) {
         <CardContent className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-2">
             <span className="text-muted-foreground text-sm">
-              {detail.category} ・ {detail.subCategory}
+              {detail.category === detail.subCategory ? detail.category : `${detail.category} ・ ${detail.subCategory}`}
             </span>
             <h1 className="font-semibold text-2xl tracking-tight">{detail.name}</h1>
             <div className="flex flex-wrap items-center gap-2 text-muted-foreground text-sm">
