@@ -14,19 +14,23 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import type { PriceHistory } from "@/lib/api/types";
-import { formatJpy } from "@/lib/format";
+import { formatCny, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
 import { StateMessage } from "../../../_components/state-message";
+import { ChartValue } from "./chart-value";
 import { MARKET_COLORS } from "./market-colors";
 
 /** 日中の価格を同じ月でそろえる。片方しかない月は、もう片方を欠測（null）のまま残す。 */
 function mergeByMonth(history: PriceHistory) {
   const japan = new Map(history.japan.map((point) => [point.date, point.price]));
-  const china = new Map(history.china.map((point) => [point.date, point.price]));
-  return [...new Set([...japan.keys(), ...china.keys()])]
-    .sort()
-    .map((date) => ({ date, japan: japan.get(date) ?? null, china: china.get(date) ?? null }));
+  const china = new Map(history.china.map((point) => [point.date, point]));
+  return [...new Set([...japan.keys(), ...china.keys()])].sort().map((date) => ({
+    date,
+    japan: japan.get(date) ?? null,
+    china: china.get(date)?.price ?? null,
+    chinaCny: china.get(date)?.priceCny ?? null,
+  }));
 }
 
 export function PriceHistoryChart({ history }: { history: PriceHistory }) {
@@ -67,7 +71,23 @@ export function PriceHistoryChart({ history }: { history: PriceHistory }) {
                 tickMargin={8}
               />
               <YAxis axisLine={false} tickFormatter={formatJpy} tickLine={false} width={64} />
-              <ChartTooltip content={<ChartTooltipContent />} />
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    formatter={(value, name, item) => {
+                      const cny = name === "china" ? item.payload.chinaCny : null;
+                      const yen = formatJpy(Number(value));
+                      return (
+                        <ChartValue
+                          color={item.color}
+                          label={config[name as keyof typeof config].label}
+                          value={cny === null ? yen : `${formatCny(cny)}（≈${yen}）`}
+                        />
+                      );
+                    }}
+                  />
+                }
+              />
               <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
               {/* 観測が 1 か月だけでも見えるよう、点が少ないうちは点を描く。 */}
               {(["japan", "china"] as const).map((key) => (

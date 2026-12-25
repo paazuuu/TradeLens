@@ -20,7 +20,7 @@ def seed_demo_data(session: Session, now: datetime | None = None) -> int:
     if not catalog_is_empty(session):
         return 0
     now = now or datetime.now(UTC)
-    record_exchange_rate(session, DEFAULT_EXCHANGE_RATE)
+    record_exchange_rate(session, DEFAULT_EXCHANGE_RATE, source="default")
     items = MockDataSource().fetch("", limit=len(PRODUCT_CATALOG))
     import_products(session, items, source=DEMO_SOURCE, now=now)
 

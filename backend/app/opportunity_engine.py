@@ -1,8 +1,9 @@
 """Opportunity Engine + Direction Engine（STEP 12-13）。
 
 各商品について 日本→中国 / 中国→日本 の Opportunity Score を別々に計算し、
-高い方を BEST_DIRECTION とする。スコアは docs/development_plan.md セクション 11 の
-重み付き要素（利益率・利益額・需要・価格差・競合・仕入安定性・季節性・リスク・為替安定性）
+高い方を BEST_DIRECTION とする（赤字の向きは、黒字の向きがあれば選ばない）。
+スコアは docs/development_plan.md セクション 11 の重み付き要素
+（利益率・利益額・需要・価格差・競合・仕入安定性・季節性・リスク・為替安定性）
 から決定論的に算出する。認証や外部データではなく、DB の生シグナルから導く（原則: セクション 93）。
 """
 
@@ -11,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .catalog import CatalogEntry
-from .economics import CostParams, derive_economics_for, price_gap_rate, sell_market
+from .economics import CostParams, derive_economics_for, favorable_gap_rate, sell_market
 from .schemas import Economics, MatchType, RiskLevel, Season, TradeDirection
 
 # セクション 11 の初期スコア重み（合計 1.0）。
@@ -71,7 +72,7 @@ def _score_direction(entry: CatalogEntry, direction: TradeDirection, params: Cos
         "profit_amount": clamp01(economics.estimated_profit / 5000),
         "demand": _UNKNOWN if market.demand_index is None else clamp01(market.demand_index / 100),
         # 価格差 200% で満点。
-        "price_gap": clamp01(price_gap_rate(entry) / 2),
+        "price_gap": clamp01(favorable_gap_rate(entry, direction) / 2),
         # 競合 0 で満点、200 で 0。
         "low_competition": _UNKNOWN if market.competitors is None else clamp01(1 - market.competitors / 200),
         "supply_stability": SUPPLY_STABILITY.get(entry.match_type, 0.5),
@@ -91,5 +92,6 @@ def evaluate(entry: CatalogEntry, params: CostParams) -> Evaluation:
     """両方向を評価し、最良方向を決定する。"""
     jp = _score_direction(entry, TradeDirection.JP_TO_CN, params)
     cn = _score_direction(entry, TradeDirection.CN_TO_JP, params)
-    best = jp if jp.score >= cn.score else cn
+    # 需要や競合が不明だと両方向が同点になりやすい。その場合は利益で決める。
+    best = max(jp, cn, key=lambda d: (d.economics.estimated_profit > 0, d.score, d.economics.estimated_profit))
     return Evaluation(best=best, jp_to_cn=jp, cn_to_jp=cn)

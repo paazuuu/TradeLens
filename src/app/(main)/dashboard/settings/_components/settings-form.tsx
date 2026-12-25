@@ -10,6 +10,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/c
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import type { SettingsDefaults, SettingsView, UserSettings } from "@/lib/api/types";
+import { describeRate } from "@/lib/exchange-rate";
 import { formatJpy } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
@@ -73,7 +74,9 @@ export function SettingsForm({ view }: { view: SettingsView }) {
     {
       title: s.fxTitle,
       description: s.exchangeRateHint,
-      fields: [{ key: "exchangeRate", label: s.exchangeRate, hint: s.standardValue(String(defaults.exchangeRate)) }],
+      fields: [
+        { key: "exchangeRate", label: s.exchangeRate, hint: s.standardValue(describeRate(defaults.exchangeRate, m)) },
+      ],
     },
     {
       title: s.costTitle,

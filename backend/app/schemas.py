@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Annotated, Literal
 
@@ -75,6 +75,12 @@ class MarketSnapshot(CamelModel):
     competitors: int | None
     demand_index: int | None
     review_count: int | None
+    # 人民元で取得した価格。円の price はこれを為替で換算したもの。
+    original_cny: float | None = None
+    # どこの・いつの価格か。架空の商品では None。
+    source: str | None = None
+    source_url: str | None = None
+    checked_at: datetime | None = None
 
 
 class CostBreakdown(CamelModel):
@@ -102,6 +108,29 @@ class Economics(CamelModel):
     other_rate: float
 
 
+ExchangeRateSource = Literal["ecb", "manual", "default", "user"]
+
+
+class ExchangeRateInfo(CamelModel):
+    """円換算に使っているレート（1 元あたりの円）。
+
+    ecb = 参考レート、manual = 運用者の登録、user = 本人の計算条件、default = 未取得のときの仮の値。
+    """
+
+    rate: float
+    source: ExchangeRateSource
+    as_of: date | None
+
+
+class FxScenario(CamelModel):
+    """為替が change_rate だけ動いたときの利益。"""
+
+    change_rate: float
+    exchange_rate: float
+    estimated_profit: int
+    margin_rate: float
+
+
 class Opportunity(CamelModel):
     id: str
     name: str
@@ -112,6 +141,7 @@ class Opportunity(CamelModel):
     best_direction: TradeDirection
     japan_price: int
     china_price: int
+    china_price_cny: float | None
     price_gap_rate: float
     estimated_profit: int
     margin_rate: float
@@ -119,7 +149,7 @@ class Opportunity(CamelModel):
     risk: RiskLevel
     score: int
     match_type: MatchType
-    match_confidence: int
+    match_confidence: int | None
     is_demo: bool
 
 
@@ -135,12 +165,16 @@ class ProductDetail(CamelModel):
     seasonality: Season
     risk: RiskLevel
     match_type: MatchType
-    match_confidence: int
+    match_confidence: int | None
     score: int
     japan: MarketSnapshot
     china: MarketSnapshot
     price_gap_rate: float
     economics: Economics
+    exchange_rate: ExchangeRateInfo
+    fx_scenarios: list[FxScenario]
+    # 利益が 0 になるレート。中国から仕入れるなら上限、中国で売るなら下限にあたる。
+    break_even_exchange_rate: float | None
     reasons: list[ReasonCode]
     is_demo: bool
     source: str
@@ -186,6 +220,7 @@ class ResearchRun(ResearchJob):
 
 class MarketAggregate(CamelModel):
     avg_price: int
+    avg_price_cny: float | None = None
     median_price: int
     avg_competitors: int | None
     avg_demand: int | None
@@ -203,6 +238,7 @@ class MarketComparisonRow(CamelModel):
 class MarketOverview(CamelModel):
     japan_avg_price: int
     china_avg_price: int
+    china_avg_price_cny: float | None
     japan_avg_competitors: int | None
     china_avg_competitors: int | None
     japan_avg_demand: int | None
@@ -210,6 +246,7 @@ class MarketOverview(CamelModel):
 
 
 class MarketsResponse(CamelModel):
+    exchange_rate: ExchangeRateInfo
     overview: MarketOverview
     comparison: list[MarketComparisonRow]
 
@@ -305,13 +342,14 @@ class MatchResult(CamelModel):
 
 class MarketPriceInput(CamelModel):
     market: Market
-    price: float = Field(gt=0)  # 原通貨での価格
+    price: float = Field(gt=0, le=100_000_000)  # 原通貨での価格
     currency: Literal["JPY", "CNY"] = "JPY"
     competitors: int | None = Field(default=None, ge=0)
     demand_index: Percent | None = None
     review_count: int | None = Field(default=None, ge=0)
     source: str | None = Field(default=None, max_length=200)
-    source_url: str | None = Field(default=None, max_length=1000)
+    # 画面でリンクになるため、http(s) 以外は受け付けない。
+    source_url: str | None = Field(default=None, max_length=1000, pattern=r"^https?://\S+$")
 
 
 class ProductImport(CamelModel):
@@ -325,7 +363,8 @@ class ProductImport(CamelModel):
     seasonality: Season = Season.ALL_YEAR
     risk: RiskLevel = RiskLevel.MEDIUM
     match_type: MatchType = MatchType.SIMILAR
-    match_confidence: Percent = 70
+    # 照合の確からしさ。取得元が示さなければ不明のまま残す。
+    match_confidence: Percent | None = None
     image_url: str | None = Field(default=None, max_length=1000)
     japan: MarketPriceInput
     china: MarketPriceInput
@@ -335,6 +374,48 @@ class IngestResponse(CamelModel):
     imported: int
     products: int
     market_prices: int
+
+
+class CsvErrorCode(StrEnum):
+    NOT_UTF8 = "notUtf8"
+    TOO_LARGE = "tooLarge"
+    TOO_MANY_ROWS = "tooManyRows"
+    MALFORMED = "malformed"
+    EMPTY = "empty"
+    MISSING_COLUMN = "missingColumn"
+    UNKNOWN_COLUMN = "unknownColumn"
+    DUPLICATE_COLUMN = "duplicateColumn"
+    EXTRA_CELLS = "extraCells"
+    MISSING_VALUE = "missingValue"
+    INVALID_VALUE = "invalidValue"
+    DUPLICATE_PRODUCT = "duplicateProduct"
+
+
+class CsvError(CamelModel):
+    """直す場所。行・列を特定できない誤り（文字コードなど）では None。"""
+
+    line: int | None = None
+    column: str | None = None
+    code: CsvErrorCode
+
+
+class CsvPreviewRow(CamelModel):
+    line: int
+    name: str
+    category: str
+    japan_price: float
+    china_price: float
+
+
+class CsvImportResult(CamelModel):
+    """誤りが 1 つでもあれば imported は 0 で、DB は変わっていない。"""
+
+    valid_rows: int
+    imported: int
+    demo_removed: int
+    error_count: int
+    errors: list[CsvError]
+    preview: list[CsvPreviewRow]
 
 
 class FetchRequest(CamelModel):
@@ -366,7 +447,7 @@ class UserSettingsIn(CamelModel):
 class SettingsDefaults(CamelModel):
     """未入力の項目に適用される標準値。"""
 
-    exchange_rate: float
+    exchange_rate: ExchangeRateInfo
     intl_shipping: dict[SizeTier, int]
     domestic_shipping: dict[SizeTier, int]
     import_tax_rate: float
@@ -459,6 +540,8 @@ class TimeSeriesPoint(CamelModel):
 
     date: str
     price: int
+    # 人民元での価格。price はこれを現在のレートで換算した円で、為替の変動を含まない。
+    price_cny: float | None = None
     demand: int | None
 
 
@@ -466,7 +549,7 @@ class ForecastPoint(CamelModel):
     """予測時系列の 1 点。date は "YYYY-MM"。"""
 
     date: str
-    value: int
+    value: float
 
 
 class PriceHistoryResponse(CamelModel):
@@ -498,6 +581,8 @@ class ProductForecastResponse(CamelModel):
     # 外挿に必要な月数と、実際にある月数。
     required_months: int
     available_months: int
+    # 見通しは現地通貨で出す。円に直すと、将来の為替まで予測したことになるため。
+    price_currency: Literal["JPY", "CNY"]
     price_forecast: ForecastSeries | None
     demand_forecast: ForecastSeries | None
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from datetime import UTC
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -20,6 +21,7 @@ from .models import (
 )
 from .models import ResearchJob as ResearchJobRow
 from .schemas import (
+    ExchangeRateInfo,
     Market,
     MarketSnapshot,
     ResearchJob,
@@ -31,7 +33,10 @@ from .schemas import (
     UserSettingsIn,
 )
 
+# 一度も取得・登録していないときの仮のレート。
 DEFAULT_EXCHANGE_RATE = 21.0
+# 「不明」を表す match_confidence の保存値。列が NOT NULL の既存 DB でもそのまま使えるようにする。
+UNKNOWN_CONFIDENCE = -1
 
 
 @dataclass(frozen=True)
@@ -39,22 +44,35 @@ class Assumptions:
     """計算の前提。標準値にユーザーの設定を重ねたもので、全画面がこれを共有する。"""
 
     costs: CostParams
-    exchange_rate: float
+    fx: ExchangeRateInfo
     min_margin: float
     min_score: int
+
+    @property
+    def exchange_rate(self) -> float:
+        return self.fx.rate
 
 
 # ---- 計算の前提 -------------------------------------------------------------
 
 
-def current_exchange_rate(session: Session) -> float:
-    rate = session.scalar(
-        select(ExchangeRate.rate)
+def load_exchange_rate(session: Session) -> ExchangeRateInfo:
+    # 参考レートの日付は公表日で、手動登録より古いことがある。日付ではなく登録順で最新を選ぶ。
+    row = session.scalar(
+        select(ExchangeRate)
         .where(ExchangeRate.base_currency == "CNY", ExchangeRate.quote_currency == "JPY")
-        .order_by(ExchangeRate.checked_at.desc(), ExchangeRate.id.desc())
+        .order_by(ExchangeRate.id.desc())
         .limit(1)
     )
-    return rate if rate is not None else DEFAULT_EXCHANGE_RATE
+    if row is None or row.kind == "default":
+        return ExchangeRateInfo(rate=row.rate if row else DEFAULT_EXCHANGE_RATE, source="default", as_of=None)
+    checked_at = row.checked_at.astimezone(UTC) if row.checked_at.tzinfo else row.checked_at
+    # 以前の版の行（kind="current"）は、取得元の記録がないため手動登録として扱う。
+    return ExchangeRateInfo(rate=row.rate, source="ecb" if row.kind == "ecb" else "manual", as_of=checked_at.date())
+
+
+def current_exchange_rate(session: Session) -> float:
+    return load_exchange_rate(session).rate
 
 
 def _standard_costs(session: Session) -> CostParams:
@@ -90,7 +108,7 @@ def describe_settings(session: Session, user: User) -> SettingsOut:
     return SettingsOut(
         settings=load_settings(session, user),
         defaults=SettingsDefaults(
-            exchange_rate=current_exchange_rate(session),
+            exchange_rate=load_exchange_rate(session),
             intl_shipping=costs.intl_shipping,
             domestic_shipping=costs.domestic_shipping,
             import_tax_rate=round(costs.import_tax_rate * 100, 4),
@@ -110,15 +128,26 @@ def load_assumptions(session: Session, user: User | None) -> Assumptions:
         costs = replace(costs, import_tax_rate=settings.import_tax_rate / 100)
     if settings.platform_fee_rate is not None:
         costs = replace(costs, platform_fee_rate=settings.platform_fee_rate / 100)
+    own_rate = settings.exchange_rate
     return Assumptions(
         costs=costs,
-        exchange_rate=settings.exchange_rate or current_exchange_rate(session),
+        fx=ExchangeRateInfo(rate=own_rate, source="user", as_of=None) if own_rate else load_exchange_rate(session),
         min_margin=settings.min_margin,
         min_score=settings.min_score,
     )
 
 
 # ---- 商品 -------------------------------------------------------------------
+
+
+def _provenance(row: MarketPrice) -> dict:
+    if row.source == DEMO_SOURCE:
+        return {}
+    return {
+        "source": row.source,
+        "source_url": row.source_url,
+        "checked_at": row.checked_at,
+    }
 
 
 def _snapshot(row: MarketPrice, exchange_rate: float) -> MarketSnapshot:
@@ -129,6 +158,8 @@ def _snapshot(row: MarketPrice, exchange_rate: float) -> MarketSnapshot:
         competitors=row.competitors,
         demand_index=row.demand_index,
         review_count=row.review_count,
+        original_cny=row.original_price if row.currency == "CNY" else None,
+        **_provenance(row),
     )
 
 
@@ -148,7 +179,7 @@ def _to_entry(product: Product, exchange_rate: float) -> CatalogEntry | None:
         seasonality=product.seasonality,
         risk=product.risk,
         match_type=product.match_type,
-        match_confidence=product.match_confidence,
+        match_confidence=None if product.match_confidence == UNKNOWN_CONFIDENCE else product.match_confidence,
         image_url=product.image_url,
         source=product.source or "unknown",
         retrieved_at=product.retrieved_at,
@@ -184,7 +215,7 @@ class MarketHistory:
 
 
 def load_price_history(session: Session, product_id: str, market: Market) -> MarketHistory:
-    """月次履歴を古い順に返す。価格は記録した時点のレートで円換算されている。"""
+    """月次履歴を古い順に返す。"""
     rows = session.scalars(
         select(PriceHistory)
         .where(PriceHistory.product_id == product_id, PriceHistory.market == market)

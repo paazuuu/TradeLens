@@ -14,6 +14,7 @@ from collections.abc import Callable, Iterator
 os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL") or f"sqlite:///{tempfile.mkdtemp()}/test.db"
 os.environ["AUTH_SECRET"] = "test-secret-that-is-long-enough-for-hs256"
 os.environ["OPS_TOKEN"] = "test-ops-token"
+os.environ["EXCHANGE_RATE_SOURCE"] = "off"
 for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "DATA_SOURCE_URL", "APP_ENV"):
     os.environ.pop(name, None)
 

@@ -49,9 +49,9 @@ def _solve(matrix: list[list[float]], vector: list[float]) -> list[float] | None
 
 
 def extrapolate(
-    history: list[Observation], season: Season, lower: int, upper: int | None = None
+    history: list[Observation], season: Season, lower: float, upper: float | None = None, digits: int = 0
 ) -> ForecastSeries | None:
-    """履歴を HORIZON_MONTHS か月先まで外挿する。履歴不足や推定不能なら None。"""
+    """履歴を HORIZON_MONTHS か月先まで外挿する。値は小数 digits 桁。履歴不足や推定不能なら None。"""
     if len({obs.month_index for obs in history}) < REQUIRED_MONTHS:
         return None
 
@@ -84,7 +84,7 @@ def extrapolate(
     points = []
     last = history[-1].month_index
     for index in range(last + 1, last + HORIZON_MONTHS + 1):
-        value = max(lower, round(predict(index)))
+        value = max(lower, round(predict(index), digits))
         points.append(ForecastPoint(date=month_label(index), value=value if upper is None else min(upper, value)))
 
     return ForecastSeries(

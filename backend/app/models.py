@@ -94,7 +94,7 @@ class PriceHistory(Base):
     """価格・需要の月次時系列（Phase 2, セクション 41・47）。
 
     market_prices が現在値、本テーブルが履歴を持つ。取込・監視のたびに 1 点追加する。
-    recorded_at は当該月の代表日時（1 日）。price は JPY（円）。
+    recorded_at は当該月の代表日時（1 日）。
     """
 
     __tablename__ = "price_history"
@@ -102,7 +102,10 @@ class PriceHistory(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     product_id: Mapped[str] = mapped_column(ForeignKey("products.id"), nullable=False, index=True)
     market: Mapped[str] = mapped_column(String(2), nullable=False)  # JP / CN
-    price: Mapped[int] = mapped_column(Integer, nullable=False)  # 正規化後（円）
+    price: Mapped[int] = mapped_column(Integer, nullable=False)  # 記録した時点のレートでの円
+    # 現地通貨での価格。この列ができる前に記録した行では None。
+    original_price: Mapped[float | None] = mapped_column(Float)
+    currency: Mapped[str | None] = mapped_column(String(8))
     demand_index: Mapped[int | None] = mapped_column(Integer)
     source: Mapped[str | None] = mapped_column(String(200))
     recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
@@ -115,7 +118,7 @@ class ExchangeRate(Base):
     base_currency: Mapped[str] = mapped_column(String(8), nullable=False)  # CNY
     quote_currency: Mapped[str] = mapped_column(String(8), nullable=False)  # JPY
     rate: Mapped[float] = mapped_column(Float, nullable=False)
-    kind: Mapped[str] = mapped_column(String(16), nullable=False, default="current")  # current/average/conservative
+    kind: Mapped[str] = mapped_column(String(16), nullable=False, default="manual")  # ecb / manual / default
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
 
 

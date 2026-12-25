@@ -22,12 +22,12 @@ sys.path.insert(0, str(BACKEND))
 
 from app import brands, demo, keywords, oem, research, similar  # noqa: E402
 from app.agents.category_agent import decompose_category  # noqa: E402
-from app.catalog import PRODUCT_CATALOG  # noqa: E402
+from app.catalog import DEMO_EXCHANGE_RATE, PRODUCT_CATALOG  # noqa: E402
 from app.economics import DEFAULT_COST_PARAMS as COSTS  # noqa: E402
 from app.economics import SEASON_SOON_DAYS  # noqa: E402
 from app.main import app  # noqa: E402
 from app.repository import MarketHistory  # noqa: E402
-from app.schemas import AlertOut, TradeDirection  # noqa: E402
+from app.schemas import AlertOut, ExchangeRateInfo, TradeDirection  # noqa: E402
 
 OPENAPI_PATH = BACKEND.parent / "src/lib/api/openapi.json"
 DEMO_PATH = BACKEND.parent / "src/data/demo.json"
@@ -76,6 +76,7 @@ def _alerts(items: list[research.Evaluated], now: datetime) -> list[AlertOut]:
 def build_demo(now: datetime) -> dict[str, Any]:
     entries = [entry.model_copy(update={"retrieved_at": now}) for entry in PRODUCT_CATALOG]
     items = research.evaluate_all(entries, COSTS)
+    fx = ExchangeRateInfo(rate=DEMO_EXCHANGE_RATE, source="default", as_of=None)
 
     products = {}
     for item in items:
@@ -83,8 +84,8 @@ def build_demo(now: datetime) -> dict[str, Any]:
         history = {market: MarketHistory(demo.price_history(entry, market, now)) for market in ("JP", "CN")}
         sell_side = history["JP" if direction == TradeDirection.CN_TO_JP else "CN"]
         products[entry.id] = {
-            "detail": research.product_detail(entry, COSTS, now),
-            "history": research.price_history(entry.id, history["JP"], history["CN"]),
+            "detail": research.product_detail(entry, COSTS, fx, now),
+            "history": research.price_history(entry.id, history["JP"], history["CN"], fx.rate),
             "forecast": research.product_forecast(entry, direction, sell_side),
             "oem": oem.analyze_oem(entry),
             "similar": similar.find_similar(entry, entries, COSTS),
@@ -97,7 +98,7 @@ def build_demo(now: datetime) -> dict[str, Any]:
             "opportunities": [item.opportunity for item in items],
             "products": products,
             "dashboard": research.dashboard(items, now),
-            "markets": research.markets(items),
+            "markets": research.markets(items, fx),
             "keywords": keywords.keyword_gaps(entries),
             "seasonal": research.seasonal(items, now),
             "analytics": research.analytics(items),

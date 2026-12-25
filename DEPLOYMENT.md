@@ -25,6 +25,7 @@ docker compose up --build
 | `AUTH_TOKEN_TTL_HOURS` | ログインの有効時間 | `72` |
 | `OPS_TOKEN` | 運用 API のトークン。未設定なら運用 API は無効 | なし |
 | `SEED_DEMO_DATA` | 空の DB にデモ商品を入れる | `true` |
+| `EXCHANGE_RATE_SOURCE` | `ecb` は欧州中央銀行の参考レートを起動時と 6 時間ごとに取得。`off` は手動登録だけを使う | `ecb` |
 | `MONITOR_INTERVAL_SECONDS` | 内蔵の定期監視の間隔。`0` で無効 | `0` |
 | `SEASON_ALERT_DAYS` | 季節アラートを出す残り日数 | `60` |
 | `CORS_ORIGINS` | ブラウザから API を直接呼ぶ場合だけ必要 | `http://localhost:3000` など |
@@ -36,6 +37,8 @@ API を複数台で動かす場合は、内蔵の定期監視を切り、cron �
 ```bash
 curl -X POST "$API/monitoring/run" -H "Authorization: Bearer $OPS_TOKEN"
 ```
+
+為替の取得先は `https://api.frankfurter.dev` です。外向き通信を制限している場合は許可してください。取得できないときは、最後に保存したレートを使い続けます。
 
 ## フロントエンド（Vercel）
 
@@ -49,10 +52,12 @@ curl -X POST "$API/monitoring/run" -H "Authorization: Bearer $OPS_TOKEN"
 
 - 本番では `AUTH_SECRET`（32 文字以上）がないと起動しません。以前の公開済みの既定値は使わないでください。
 - 計算条件（為替・送料など）はユーザーごとの保存に変わりました。以前の全体共通の設定は引き継ぎません。
+- 為替は自動で更新されます。手動で登録したレートを使い続けるなら `EXCHANGE_RATE_SOURCE=off` にしてください。
+- `/settings` の応答で、`defaults.exchangeRate` が数値から `{rate, source, asOf}` に変わりました。
 - 使わなくなったテーブルは自動では削除しません。
 - ログイン画面の URL は `/auth/login`、登録は `/auth/register` です。
 
 ## 未対応
 
-- マイグレーション（Alembic）。今は足りないテーブルを作るだけで、既存の列は変更しません。
+- マイグレーション（Alembic）。今は足りないテーブルと任意の列を起動時に追加するだけで、既存の列は変更しません。
 - エラー監視とログの集約。

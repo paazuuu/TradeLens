@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from statistics import mean, median
 
-from . import opportunity_engine, seasonality
+from . import fx_risk, opportunity_engine, seasonality
 from .catalog import CatalogEntry
 from .economics import CostParams, derive_reasons, price_gap_rate, sell_market
 from .forecast import (
@@ -26,6 +26,7 @@ from .schemas import (
     DashboardKpis,
     DashboardResponse,
     DirectionSplit,
+    ExchangeRateInfo,
     MarginBucket,
     MarketAggregate,
     MarketComparisonRow,
@@ -80,6 +81,7 @@ class Evaluated:
             best_direction=best.direction,
             japan_price=entry.japan.price,
             china_price=entry.china.price,
+            china_price_cny=entry.china.original_cny,
             price_gap_rate=price_gap_rate(entry),
             estimated_profit=best.economics.estimated_profit,
             margin_rate=best.economics.margin_rate,
@@ -106,7 +108,7 @@ def reasons_for(item: Evaluated, now: datetime) -> list[ReasonCode]:
 # ---- 商品詳細 ---------------------------------------------------------------
 
 
-def product_detail(entry: CatalogEntry, costs: CostParams, now: datetime) -> ProductDetail:
+def product_detail(entry: CatalogEntry, costs: CostParams, fx: ExchangeRateInfo, now: datetime) -> ProductDetail:
     item = Evaluated(entry, opportunity_engine.evaluate(entry, costs).best)
     return ProductDetail(
         id=entry.id,
@@ -126,6 +128,9 @@ def product_detail(entry: CatalogEntry, costs: CostParams, now: datetime) -> Pro
         china=entry.china,
         price_gap_rate=price_gap_rate(entry),
         economics=item.best.economics,
+        exchange_rate=fx,
+        fx_scenarios=fx_risk.scenarios(entry, item.best.direction, costs, fx.rate),
+        break_even_exchange_rate=fx_risk.break_even_rate(entry, item.best.direction, costs),
         reasons=reasons_for(item, now),
         is_demo=entry.is_demo,
         source=entry.source,
@@ -141,24 +146,36 @@ def _index(row: PriceHistory) -> int:
     return month_index(recorded.year, recorded.month)
 
 
-def _series(history: MarketHistory) -> list[TimeSeriesPoint]:
-    return [
-        TimeSeriesPoint(date=month_label(_index(row)), price=row.price, demand=row.demand_index) for row in history.rows
-    ]
+def _cny(row: PriceHistory) -> float | None:
+    return row.original_price if row.currency == "CNY" else None
 
 
-def price_history(product_id: str, japan: MarketHistory, china: MarketHistory) -> PriceHistoryResponse:
+def _series(history: MarketHistory, rate: float) -> list[TimeSeriesPoint]:
+    points = []
+    for row in history.rows:
+        cny = _cny(row)
+        # 全期間を同じレートで換算し、為替の動きが値上げ・値下げに見えないようにする。
+        price = row.price if cny is None else round(cny * rate)
+        points.append(
+            TimeSeriesPoint(date=month_label(_index(row)), price=price, price_cny=cny, demand=row.demand_index)
+        )
+    return points
+
+
+def price_history(product_id: str, japan: MarketHistory, china: MarketHistory, rate: float) -> PriceHistoryResponse:
     return PriceHistoryResponse(
         product_id=product_id,
         synthetic=japan.synthetic or china.synthetic,
-        japan=_series(japan),
-        china=_series(china),
+        japan=_series(japan, rate),
+        china=_series(china, rate),
     )
 
 
 def product_forecast(entry: CatalogEntry, direction: TradeDirection, history: MarketHistory) -> ProductForecastResponse:
     rows = history.rows
-    prices = [Observation(_index(row), row.price) for row in rows]
+    # 人民元で残っていない古い記録が混ざるときだけ、円で計算する。
+    in_cny = bool(rows) and all(_cny(row) is not None for row in rows)
+    prices = [Observation(_index(row), _cny(row) if in_cny else row.price) for row in rows]
     demand = [Observation(_index(row), row.demand_index) for row in rows if row.demand_index is not None]
     return ProductForecastResponse(
         product_id=entry.id,
@@ -167,7 +184,10 @@ def product_forecast(entry: CatalogEntry, direction: TradeDirection, history: Ma
         synthetic=history.synthetic,
         required_months=REQUIRED_MONTHS,
         available_months=len({obs.month_index for obs in prices}),
-        price_forecast=extrapolate(prices, entry.seasonality, lower=1),
+        price_currency="CNY" if in_cny else "JPY",
+        price_forecast=extrapolate(prices, entry.seasonality, lower=0.01, digits=2)
+        if in_cny
+        else extrapolate(prices, entry.seasonality, lower=1),
         demand_forecast=extrapolate(demand, entry.seasonality, lower=0, upper=100),
     )
 
@@ -211,10 +231,17 @@ def _mean(values: Iterable[int | None]) -> int | None:
     return round(mean(known)) if known else None
 
 
+def _mean_cny(snapshots: Iterable[MarketSnapshot]) -> float | None:
+    """人民元の平均。円でしか価格がわからない商品が混ざるときは出さない。"""
+    prices = [snap.original_cny for snap in snapshots]
+    return round(mean(prices), 2) if prices and None not in prices else None
+
+
 def _aggregate(snapshots: list[MarketSnapshot]) -> MarketAggregate:
     prices = [snap.price for snap in snapshots]
     return MarketAggregate(
         avg_price=round(mean(prices)),
+        avg_price_cny=_mean_cny(snapshots),
         median_price=round(median(prices)),
         avg_competitors=_mean(snap.competitors for snap in snapshots),
         avg_demand=_mean(snap.demand_index for snap in snapshots),
@@ -236,12 +263,13 @@ def _by_sub_category(items: list[Evaluated]) -> dict[str, list[Evaluated]]:
     return groups
 
 
-def markets(items: list[Evaluated]) -> MarketsResponse:
+def markets(items: list[Evaluated], fx: ExchangeRateInfo) -> MarketsResponse:
     japan = [item.entry.japan for item in items]
     china = [item.entry.china for item in items]
     overview = MarketOverview(
         japan_avg_price=_mean(snap.price for snap in japan) or 0,
         china_avg_price=_mean(snap.price for snap in china) or 0,
+        china_avg_price_cny=_mean_cny(china),
         japan_avg_competitors=_mean(snap.competitors for snap in japan),
         china_avg_competitors=_mean(snap.competitors for snap in china),
         japan_avg_demand=_mean(snap.demand_index for snap in japan),
@@ -259,7 +287,9 @@ def markets(items: list[Evaluated]) -> MarketsResponse:
         for name, group in _by_sub_category(items).items()
     ]
     return MarketsResponse(
-        overview=overview, comparison=sorted(comparison, key=lambda row: row.avg_score, reverse=True)
+        exchange_rate=fx,
+        overview=overview,
+        comparison=sorted(comparison, key=lambda row: row.avg_score, reverse=True),
     )
 
 

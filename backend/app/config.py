@@ -44,7 +44,13 @@ class Config:
     seed_demo_data: bool = field(default_factory=lambda: os.getenv("SEED_DEMO_DATA", "true").lower() == "true")
     llm_model: str = field(default_factory=lambda: os.getenv("ANTHROPIC_MODEL", "claude-opus-5-6"))
     monitor_interval_seconds: int = field(default_factory=lambda: int(os.getenv("MONITOR_INTERVAL_SECONDS", "0")))
+    # 為替の自動更新。"ecb" は欧州中央銀行の参考レート、"off" は手動登録だけを使う。
+    exchange_rate_source: str = field(default_factory=lambda: os.getenv("EXCHANGE_RATE_SOURCE", "ecb").strip().lower())
     season_alert_days: int = field(default_factory=lambda: int(os.getenv("SEASON_ALERT_DAYS", "60")))
+
+    def __post_init__(self) -> None:
+        if self.exchange_rate_source not in ("ecb", "off"):
+            raise RuntimeError('EXCHANGE_RATE_SOURCE must be "ecb" or "off"')
 
 
 config = Config()

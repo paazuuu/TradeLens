@@ -5,16 +5,12 @@ from __future__ import annotations
 from ..catalog import DEMO_SOURCE, PRODUCT_CATALOG
 from ..schemas import MarketPriceInput, MarketSnapshot, ProductImport
 
-# カタログの中国価格は円表記。実データと同じ経路（CNY → 円換算）を通すため元へ戻す。
-_DEMO_CNY_RATE = 21.0
-
 
 def _price(market: str, snap: MarketSnapshot) -> MarketPriceInput:
-    is_china = market == "CN"
     return MarketPriceInput(
         market=market,
-        price=round(snap.price / _DEMO_CNY_RATE, 2) if is_china else snap.price,
-        currency="CNY" if is_china else "JPY",
+        price=snap.price if snap.original_cny is None else snap.original_cny,
+        currency="JPY" if snap.original_cny is None else "CNY",
         competitors=snap.competitors,
         demand_index=snap.demand_index,
         review_count=snap.review_count,

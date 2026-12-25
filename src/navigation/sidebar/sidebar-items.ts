@@ -2,6 +2,7 @@ import {
   BarChart3,
   Bell,
   BellRing,
+  FileUp,
   Globe2,
   LayoutDashboard,
   type LucideIcon,
@@ -22,6 +23,7 @@ export type NavItemId =
   | "analytics"
   | "watchlists"
   | "alerts"
+  | "import"
   | "settings";
 
 export interface NavItem {
@@ -54,6 +56,7 @@ export const sidebarItems: NavGroup[] = [
     items: [
       { id: "watchlists", url: "/dashboard/watchlists", icon: Bell },
       { id: "alerts", url: "/dashboard/alerts", icon: BellRing },
+      { id: "import", url: "/dashboard/import", icon: FileUp },
       { id: "settings", url: "/dashboard/settings", icon: SlidersHorizontal },
     ],
   },

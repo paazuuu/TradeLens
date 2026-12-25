@@ -15,6 +15,8 @@ OPS_ENDPOINTS = [
     ("get", "/ingest/sources", None),
     ("post", "/ingest/fetch", {"sourceName": "mock"}),
     ("post", "/exchange-rates", {"rate": 22}),
+    ("post", "/exchange-rates/refresh", None),
+    ("post", "/ingest/csv", None),
     ("post", "/monitoring/run", None),
 ]
 USER_ENDPOINTS = [

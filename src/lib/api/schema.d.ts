@@ -468,6 +468,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ingest/csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ingest Csv
+         * @description CSV を検証し、誤りがなければ取り込む。dry_run では検証だけを行う。
+         */
+        post: operations["ingest_csv"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/ingest/sources": {
         parameters: {
             query?: never;
@@ -513,6 +533,26 @@ export interface paths {
         put?: never;
         /** Post Exchange Rate */
         post: operations["post_exchange_rate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/exchange-rates/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh Exchange Rate
+         * @description 参考レートを今すぐ取得する。以前に手動で登録したレートも置き換わる。
+         */
+        post: operations["refresh_exchange_rate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -652,6 +692,53 @@ export interface components {
             /** Other */
             other: number;
         };
+        /**
+         * CsvError
+         * @description 直す場所。行・列を特定できない誤り（文字コードなど）では None。
+         */
+        CsvError: {
+            /** Line */
+            line?: number | null;
+            /** Column */
+            column?: string | null;
+            code: components["schemas"]["CsvErrorCode"];
+        };
+        /**
+         * CsvErrorCode
+         * @enum {string}
+         */
+        CsvErrorCode: "notUtf8" | "tooLarge" | "tooManyRows" | "malformed" | "empty" | "missingColumn" | "unknownColumn" | "duplicateColumn" | "extraCells" | "missingValue" | "invalidValue" | "duplicateProduct";
+        /**
+         * CsvImportResult
+         * @description 誤りが 1 つでもあれば imported は 0 で、DB は変わっていない。
+         */
+        CsvImportResult: {
+            /** Validrows */
+            validRows: number;
+            /** Imported */
+            imported: number;
+            /** Demoremoved */
+            demoRemoved: number;
+            /** Errorcount */
+            errorCount: number;
+            /** Errors */
+            errors: components["schemas"]["CsvError"][];
+            /** Preview */
+            preview: components["schemas"]["CsvPreviewRow"][];
+        };
+        /** CsvPreviewRow */
+        CsvPreviewRow: {
+            /** Line */
+            line: number;
+            /** Name */
+            name: string;
+            /** Category */
+            category: string;
+            /** Japanprice */
+            japanPrice: number;
+            /** Chinaprice */
+            chinaPrice: number;
+        };
         /** DashboardKpis */
         DashboardKpis: {
             /** Totalproducts */
@@ -739,6 +826,23 @@ export interface components {
             otherRate: number;
         };
         /**
+         * ExchangeRateInfo
+         * @description 円換算に使っているレート（1 元あたりの円）。
+         *
+         *     ecb = 参考レート、manual = 運用者の登録、user = 本人の計算条件、default = 未取得のときの仮の値。
+         */
+        ExchangeRateInfo: {
+            /** Rate */
+            rate: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "ecb" | "manual" | "default" | "user";
+            /** Asof */
+            asOf: string | null;
+        };
+        /**
          * ExchangeRateInput
          * @description CNY→JPY レートの登録。最新のものが価格の円換算に使われる。
          */
@@ -785,6 +889,20 @@ export interface components {
             slopePerMonth: number;
             /** Fit */
             fit: number;
+        };
+        /**
+         * FxScenario
+         * @description 為替が change_rate だけ動いたときの利益。
+         */
+        FxScenario: {
+            /** Changerate */
+            changeRate: number;
+            /** Exchangerate */
+            exchangeRate: number;
+            /** Estimatedprofit */
+            estimatedProfit: number;
+            /** Marginrate */
+            marginRate: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -844,6 +962,8 @@ export interface components {
         MarketAggregate: {
             /** Avgprice */
             avgPrice: number;
+            /** Avgpricecny */
+            avgPriceCny?: number | null;
             /** Medianprice */
             medianPrice: number;
             /** Avgcompetitors */
@@ -869,6 +989,8 @@ export interface components {
             japanAvgPrice: number;
             /** Chinaavgprice */
             chinaAvgPrice: number;
+            /** Chinaavgpricecny */
+            chinaAvgPriceCny: number | null;
             /** Japanavgcompetitors */
             japanAvgCompetitors: number | null;
             /** Chinaavgcompetitors */
@@ -917,9 +1039,18 @@ export interface components {
             demandIndex: number | null;
             /** Reviewcount */
             reviewCount: number | null;
+            /** Originalcny */
+            originalCny?: number | null;
+            /** Source */
+            source?: string | null;
+            /** Sourceurl */
+            sourceUrl?: string | null;
+            /** Checkedat */
+            checkedAt?: string | null;
         };
         /** MarketsResponse */
         MarketsResponse: {
+            exchangeRate: components["schemas"]["ExchangeRateInfo"];
             overview: components["schemas"]["MarketOverview"];
             /** Comparison */
             comparison: components["schemas"]["MarketComparisonRow"][];
@@ -1010,6 +1141,8 @@ export interface components {
             japanPrice: number;
             /** Chinaprice */
             chinaPrice: number;
+            /** Chinapricecny */
+            chinaPriceCny: number | null;
             /** Pricegaprate */
             priceGapRate: number;
             /** Estimatedprofit */
@@ -1022,7 +1155,7 @@ export interface components {
             score: number;
             matchType: components["schemas"]["MatchType"];
             /** Matchconfidence */
-            matchConfidence: number;
+            matchConfidence: number | null;
             /** Isdemo */
             isDemo: boolean;
         };
@@ -1077,7 +1210,7 @@ export interface components {
             risk: components["schemas"]["RiskLevel"];
             matchType: components["schemas"]["MatchType"];
             /** Matchconfidence */
-            matchConfidence: number;
+            matchConfidence: number | null;
             /** Score */
             score: number;
             japan: components["schemas"]["MarketSnapshot"];
@@ -1085,6 +1218,11 @@ export interface components {
             /** Pricegaprate */
             priceGapRate: number;
             economics: components["schemas"]["Economics"];
+            exchangeRate: components["schemas"]["ExchangeRateInfo"];
+            /** Fxscenarios */
+            fxScenarios: components["schemas"]["FxScenario"][];
+            /** Breakevenexchangerate */
+            breakEvenExchangeRate: number | null;
             /** Reasons */
             reasons: components["schemas"]["ReasonCode"][];
             /** Isdemo */
@@ -1113,6 +1251,11 @@ export interface components {
             requiredMonths: number;
             /** Availablemonths */
             availableMonths: number;
+            /**
+             * Pricecurrency
+             * @enum {string}
+             */
+            priceCurrency: "JPY" | "CNY";
             priceForecast: components["schemas"]["ForecastSeries"] | null;
             demandForecast: components["schemas"]["ForecastSeries"] | null;
         };
@@ -1141,11 +1284,8 @@ export interface components {
             risk: components["schemas"]["RiskLevel"];
             /** @default SIMILAR */
             matchType: components["schemas"]["MatchType"];
-            /**
-             * Matchconfidence
-             * @default 70
-             */
-            matchConfidence: number;
+            /** Matchconfidence */
+            matchConfidence?: number | null;
             /** Imageurl */
             imageUrl?: string | null;
             japan: components["schemas"]["MarketPriceInput"];
@@ -1322,8 +1462,7 @@ export interface components {
          * @description 未入力の項目に適用される標準値。
          */
         SettingsDefaults: {
-            /** Exchangerate */
-            exchangeRate: number;
+            exchangeRate: components["schemas"]["ExchangeRateInfo"];
             /** Intlshipping */
             intlShipping: {
                 [key: string]: number;
@@ -1393,6 +1532,8 @@ export interface components {
             date: string;
             /** Price */
             price: number;
+            /** Pricecny */
+            priceCny?: number | null;
             /** Demand */
             demand: number | null;
         };
@@ -2331,6 +2472,42 @@ export interface operations {
             };
         };
     };
+    ingest_csv: {
+        parameters: {
+            query?: {
+                dry_run?: boolean;
+                remove_demo?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "text/csv": unknown;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_sources: {
         parameters: {
             query?: never;
@@ -2411,6 +2588,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_exchange_rate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExchangeRateInfo"];
                 };
             };
         };

@@ -1219,6 +1219,71 @@
         }
       }
     },
+    "/ingest/csv": {
+      "post": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Ingest Csv",
+        "description": "CSV を検証し、誤りがなければ取り込む。dry_run では検証だけを行う。",
+        "operationId": "ingest_csv",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dry_run",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Dry Run"
+            }
+          },
+          {
+            "name": "remove_demo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Remove Demo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvImportResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "text/csv": {}
+          },
+          "required": true
+        }
+      }
+    },
     "/ingest/sources": {
       "get": {
         "tags": [
@@ -1322,6 +1387,33 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/exchange-rates/refresh": {
+      "post": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Refresh Exchange Rate",
+        "description": "参考レートを今すぐ取得する。以前に手動で登録したレートも置き換わる。",
+        "operationId": "refresh_exchange_rate",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExchangeRateInfo"
                 }
               }
             }
@@ -1696,6 +1788,137 @@
         ],
         "title": "CostBreakdown"
       },
+      "CsvError": {
+        "properties": {
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "column": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Column"
+          },
+          "code": {
+            "$ref": "#/components/schemas/CsvErrorCode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "CsvError",
+        "description": "直す場所。行・列を特定できない誤り（文字コードなど）では None。"
+      },
+      "CsvErrorCode": {
+        "type": "string",
+        "enum": [
+          "notUtf8",
+          "tooLarge",
+          "tooManyRows",
+          "malformed",
+          "empty",
+          "missingColumn",
+          "unknownColumn",
+          "duplicateColumn",
+          "extraCells",
+          "missingValue",
+          "invalidValue",
+          "duplicateProduct"
+        ],
+        "title": "CsvErrorCode"
+      },
+      "CsvImportResult": {
+        "properties": {
+          "validRows": {
+            "type": "integer",
+            "title": "Validrows"
+          },
+          "imported": {
+            "type": "integer",
+            "title": "Imported"
+          },
+          "demoRemoved": {
+            "type": "integer",
+            "title": "Demoremoved"
+          },
+          "errorCount": {
+            "type": "integer",
+            "title": "Errorcount"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/CsvError"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "preview": {
+            "items": {
+              "$ref": "#/components/schemas/CsvPreviewRow"
+            },
+            "type": "array",
+            "title": "Preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "validRows",
+          "imported",
+          "demoRemoved",
+          "errorCount",
+          "errors",
+          "preview"
+        ],
+        "title": "CsvImportResult",
+        "description": "誤りが 1 つでもあれば imported は 0 で、DB は変わっていない。"
+      },
+      "CsvPreviewRow": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "japanPrice": {
+            "type": "number",
+            "title": "Japanprice"
+          },
+          "chinaPrice": {
+            "type": "number",
+            "title": "Chinaprice"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "name",
+          "category",
+          "japanPrice",
+          "chinaPrice"
+        ],
+        "title": "CsvPreviewRow"
+      },
       "DashboardKpis": {
         "properties": {
           "totalProducts": {
@@ -1939,6 +2162,44 @@
         ],
         "title": "Economics"
       },
+      "ExchangeRateInfo": {
+        "properties": {
+          "rate": {
+            "type": "number",
+            "title": "Rate"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ecb",
+              "manual",
+              "default",
+              "user"
+            ],
+            "title": "Source"
+          },
+          "asOf": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asof"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rate",
+          "source",
+          "asOf"
+        ],
+        "title": "ExchangeRateInfo",
+        "description": "円換算に使っているレート（1 元あたりの円）。\n\necb = 参考レート、manual = 運用者の登録、user = 本人の計算条件、default = 未取得のときの仮の値。"
+      },
       "ExchangeRateInput": {
         "properties": {
           "rate": {
@@ -1989,7 +2250,7 @@
             "title": "Date"
           },
           "value": {
-            "type": "integer",
+            "type": "number",
             "title": "Value"
           }
         },
@@ -2029,6 +2290,35 @@
         ],
         "title": "ForecastSeries",
         "description": "1 系列の外挿結果。"
+      },
+      "FxScenario": {
+        "properties": {
+          "changeRate": {
+            "type": "number",
+            "title": "Changerate"
+          },
+          "exchangeRate": {
+            "type": "number",
+            "title": "Exchangerate"
+          },
+          "estimatedProfit": {
+            "type": "integer",
+            "title": "Estimatedprofit"
+          },
+          "marginRate": {
+            "type": "number",
+            "title": "Marginrate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "changeRate",
+          "exchangeRate",
+          "estimatedProfit",
+          "marginRate"
+        ],
+        "title": "FxScenario",
+        "description": "為替が change_rate だけ動いたときの利益。"
       },
       "HTTPValidationError": {
         "properties": {
@@ -2169,6 +2459,17 @@
             "type": "integer",
             "title": "Avgprice"
           },
+          "avgPriceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgpricecny"
+          },
           "medianPrice": {
             "type": "integer",
             "title": "Medianprice"
@@ -2256,6 +2557,17 @@
             "type": "integer",
             "title": "Chinaavgprice"
           },
+          "chinaAvgPriceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinaavgpricecny"
+          },
           "japanAvgCompetitors": {
             "anyOf": [
               {
@@ -2305,6 +2617,7 @@
         "required": [
           "japanAvgPrice",
           "chinaAvgPrice",
+          "chinaAvgPriceCny",
           "japanAvgCompetitors",
           "chinaAvgCompetitors",
           "japanAvgDemand",
@@ -2324,6 +2637,7 @@
           },
           "price": {
             "type": "number",
+            "maximum": 100000000.0,
             "exclusiveMinimum": 0.0,
             "title": "Price"
           },
@@ -2389,7 +2703,8 @@
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 1000
+                "maxLength": 1000,
+                "pattern": "^https?://\\S+$"
               },
               {
                 "type": "null"
@@ -2443,6 +2758,51 @@
               }
             ],
             "title": "Reviewcount"
+          },
+          "originalCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Originalcny"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl"
+          },
+          "checkedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkedat"
           }
         },
         "type": "object",
@@ -2457,6 +2817,9 @@
       },
       "MarketsResponse": {
         "properties": {
+          "exchangeRate": {
+            "$ref": "#/components/schemas/ExchangeRateInfo"
+          },
           "overview": {
             "$ref": "#/components/schemas/MarketOverview"
           },
@@ -2470,6 +2833,7 @@
         },
         "type": "object",
         "required": [
+          "exchangeRate",
           "overview",
           "comparison"
         ],
@@ -2714,6 +3078,17 @@
             "type": "integer",
             "title": "Chinaprice"
           },
+          "chinaPriceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chinapricecny"
+          },
           "priceGapRate": {
             "type": "number",
             "title": "Pricegaprate"
@@ -2740,7 +3115,14 @@
             "$ref": "#/components/schemas/MatchType"
           },
           "matchConfidence": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Matchconfidence"
           },
           "isDemo": {
@@ -2758,6 +3140,7 @@
           "bestDirection",
           "japanPrice",
           "chinaPrice",
+          "chinaPriceCny",
           "priceGapRate",
           "estimatedProfit",
           "marginRate",
@@ -2904,7 +3287,14 @@
             "$ref": "#/components/schemas/MatchType"
           },
           "matchConfidence": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Matchconfidence"
           },
           "score": {
@@ -2923,6 +3313,27 @@
           },
           "economics": {
             "$ref": "#/components/schemas/Economics"
+          },
+          "exchangeRate": {
+            "$ref": "#/components/schemas/ExchangeRateInfo"
+          },
+          "fxScenarios": {
+            "items": {
+              "$ref": "#/components/schemas/FxScenario"
+            },
+            "type": "array",
+            "title": "Fxscenarios"
+          },
+          "breakEvenExchangeRate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breakevenexchangerate"
           },
           "reasons": {
             "items": {
@@ -2970,6 +3381,9 @@
           "china",
           "priceGapRate",
           "economics",
+          "exchangeRate",
+          "fxScenarios",
+          "breakEvenExchangeRate",
           "reasons",
           "isDemo",
           "source",
@@ -3006,6 +3420,14 @@
             "type": "integer",
             "title": "Availablemonths"
           },
+          "priceCurrency": {
+            "type": "string",
+            "enum": [
+              "JPY",
+              "CNY"
+            ],
+            "title": "Pricecurrency"
+          },
           "priceForecast": {
             "anyOf": [
               {
@@ -3035,6 +3457,7 @@
           "synthetic",
           "requiredMonths",
           "availableMonths",
+          "priceCurrency",
           "priceForecast",
           "demandForecast"
         ],
@@ -3094,11 +3517,17 @@
             "default": "SIMILAR"
           },
           "matchConfidence": {
-            "type": "integer",
-            "maximum": 100.0,
-            "minimum": 0.0,
-            "title": "Matchconfidence",
-            "default": 70
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matchconfidence"
           },
           "imageUrl": {
             "anyOf": [
@@ -3520,8 +3949,7 @@
       "SettingsDefaults": {
         "properties": {
           "exchangeRate": {
-            "type": "number",
-            "title": "Exchangerate"
+            "$ref": "#/components/schemas/ExchangeRateInfo"
           },
           "intlShipping": {
             "additionalProperties": {
@@ -3689,6 +4117,17 @@
           "price": {
             "type": "integer",
             "title": "Price"
+          },
+          "priceCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricecny"
           },
           "demand": {
             "anyOf": [
