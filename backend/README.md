@@ -79,7 +79,7 @@ curl -X POST localhost:8000/ingest/fetch -H "$AUTH" -H "$JSON" -d '{"sourceName"
 | 候補 | 状況 |
 |---|---|
 | Yahoo!ショッピング API | 使わない。[非商用のみ](https://support.yahoo-net.jp/PccDeveloper/s/article/H000011080)で、商用は法人が個別に相談する決まり |
-| 楽天市場 商品検索 API | 規約を未確認（開発環境から公式ページを開けなかった）。アプリの登録が必要 |
+| 楽天市場 商品検索 API | 許可が出るまで使わない。[規約](https://webservice.rakuten.co.jp/guide/rule)第 10 条が、アフィリエイト以外で収益を得る利用、定められた目的以外での情報の利用、不特定多数に共有される場所への保存を禁じている（検索で得た英語参考訳の要約による。原文は未確認） |
 | Amazon SP-API | 規約を未確認。Amazon の出品者アカウントが前提 |
 | Keepa（Amazon の価格履歴） | 規約を未確認。有料 |
 | 1688 | 公式ページで条件を確認できていない。企業開発者としての登録が必要とされる |
