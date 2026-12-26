@@ -75,7 +75,8 @@ API に直接アクセスした場合も同じです。
 
 Render の無料 PostgreSQL は 30 日で期限が切れるため使いません。地域は、画面・API・DB をできるだけ近くにそろえます。Render では後から変更できません。
 
-1. **Neon** でプロジェクトを作り、接続 URL（`postgresql://` で始まる）を控える。
+1. **Neon** でプロジェクトを作り（地域は Singapore など。後から変更できない）、Connect の画面で **Connection pooling をオフ**にして、
+   接続 URL（`postgresql://` で始まり、ホスト名に `-pooler` が付かないもの）を控える。接続の管理は API 側で行うため、プールは使わない。
 2. **Render** で API 用の Web Service を作る。種類は Docker、Root Directory は `backend`、プランは Free。環境変数は次のとおり。
 
    | 変数 | 値 |
