@@ -21,6 +21,7 @@ docker compose up --build
 | 変数 | 説明 | 既定 |
 |---|---|---|
 | `DATABASE_URL` | 例 `postgresql+psycopg://user:pass@host:5432/db` | `sqlite:///./dev.db` |
+| `PORT` | API が待ち受けるポート（Docker イメージ） | `8000` |
 | `APP_ENV` | `production` では `AUTH_SECRET` と `OWNER_EMAIL` を必須にする（Docker イメージでは設定済み） | なし |
 | `AUTH_SECRET` | JWT 署名鍵。32 文字以上 | なし（開発では起動ごとに乱数） |
 | `OWNER_EMAIL` | 使える人のメールアドレス。`*` なら誰でも閲覧・登録できる（[見られる人を限る](#見られる人を限る)） | なし（本番では必須、開発では `*` と同じ） |
@@ -63,6 +64,39 @@ API に直接アクセスした場合も同じです。
 `http://192.168.x.x` のようなアドレスではログインできません。例外は、画面を動かしているパソコンで開く `http://localhost` だけです。
 
 旧名の `NEXT_PUBLIC_API_URL` も読みますが、新しい名前を使ってください。
+
+## 無料で公開する（Render と Neon）
+
+自分だけで使うための、費用のかからない構成です。料金と制限は変わることがあるので、登録時に各サービスの規約と料金を確認してください。
+
+```text
+ブラウザ ──▶ 画面（Render Web Service）──▶ API（Render Web Service）──▶ PostgreSQL（Neon）
+```
+
+Render の無料 PostgreSQL は 30 日で期限が切れるため使いません。地域は、画面・API・DB をできるだけ近くにそろえます。Render では後から変更できません。
+
+1. **Neon** でプロジェクトを作り、接続 URL（`postgresql://` で始まる）を控える。
+2. **Render** で API 用の Web Service を作る。種類は Docker、Root Directory は `backend`、プランは Free。環境変数は次のとおり。
+
+   | 変数 | 値 |
+   |---|---|
+   | `DATABASE_URL` | Neon の接続 URL |
+   | `OWNER_EMAIL` | 自分のメールアドレス |
+   | `AUTH_SECRET` | 32 文字以上のランダムな値 |
+   | `OPS_TOKEN` | 上とは別のランダムな値。API がインターネットに出るので、推測できない長さにする |
+   | `SEED_DEMO_DATA` | 実データだけで使うなら `false` |
+
+3. **Render** で画面用の Web Service を作る。種類は Node、Root Directory は空欄、プランは Free。
+   - Build Command: `npm ci && npm run build`
+   - Start Command: `npm run start`
+   - 環境変数: `API_URL` に手順 2 の `https://` の URL、`NODE_VERSION` に `22`
+4. 画面の URL の `/auth/register` を開き、所有者のアカウントを登録する（[見られる人を限る](#見られる人を限る)）。
+
+知っておくこと:
+
+- 無料の Web Service は 15 分使わないと止まり、次に開くとき画面と API がそれぞれ起動するまで 1〜2 分ほどかかります。
+- 止まっている間は、為替の更新と定期監視も動きません。為替は API が起動するたびに取得します。
+- 待ち時間をなくすなら、2 つの Web Service を有料プランにします。
 
 ## 以前の版から上げるとき
 
