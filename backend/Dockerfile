@@ -23,4 +23,5 @@ RUN useradd --system --no-create-home app
 USER app
 
 # 起動時に lifespan がテーブルを作成し、空ならデモデータを投入する（SEED_DEMO_DATA=false で無効）。
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# 待ち受けるポートは、PORT を指定するホスティング（Render など）ではその値、なければ 8000。
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

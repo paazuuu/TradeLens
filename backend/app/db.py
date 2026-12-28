@@ -17,7 +17,8 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./dev.db")
 
 _connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, echo=False, future=True, connect_args=_connect_args)
+# pool_pre_ping: 使われない間に接続を切る DB（Neon の無料プランなど）でも、使う前に確かめてつなぎ直す。
+engine = create_engine(DATABASE_URL, echo=False, future=True, connect_args=_connect_args, pool_pre_ping=True)
 
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
 
