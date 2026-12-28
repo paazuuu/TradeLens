@@ -1,0 +1,12 @@
+.git
+.github
+.husky
+.next
+node_modules
+backend
+deploy
+docs
+media
+*.md
+*.tsbuildinfo
+.env*
