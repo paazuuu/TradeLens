@@ -65,6 +65,72 @@ API に直接アクセスした場合も同じです。
 
 旧名の `NEXT_PUBLIC_API_URL` も読みますが、新しい名前を使ってください。
 
+## VPS で動かす
+
+手持ちの VPS 1 台に、画面・API・DB・HTTPS・毎日のバックアップをまとめて動かします。設定は `deploy/vps/` にあります。
+
+用意するもの:
+
+- Docker と Docker Compose v2 が使える Linux の VPS。動かすのに約 300 MB、画面を組み立てるときだけ約 2 GB のメモリを使う。
+  メモリが 2 GB 以下なら、先にスワップを足す（下の「メモリが足りないとき」）。
+- ドメイン。`tradelens.example.com` のような名前の A レコードを、VPS の IP アドレスに向けておく。
+- 80 番と 443 番のポートを、VPS と提供元のファイアウォールで開けておく（証明書の取得にも使う）。
+
+```bash
+git clone https://github.com/paazuuu/TradeLens.git
+cd TradeLens/deploy/vps
+./setup.sh
+```
+
+メールアドレスとドメインを聞かれます。秘密の値は自動で作り、`deploy/vps/.env` に保存します。終わったら
+`https://<ドメイン>/auth/register` を開き、そのメールアドレスと `OPS_TOKEN` の値でアカウントを登録します（[見られる人を限る](#見られる人を限る)）。
+
+**`.env` の控えを VPS の外に保管してください。** なくすと、DB に入れなくなります。
+
+外から届くのは 80 番と 443 番だけです。DB と API のポートは公開しません。見本の商品は入れません。
+
+### ほかの Web サーバーが動いているとき
+
+80 番か 443 番が使われていれば、`setup.sh` は付属の Caddy を起動せず、画面を `127.0.0.1` だけで待ち受けます。動いているサイトには触りません。
+お使いの Web サーバーに、表示されたポートへの転送を足してください。HTTPS の証明書は、ほかのサイトと同じ方法で用意します。nginx の例:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_buffering off;
+}
+```
+
+### 更新・バックアップ・復元
+
+`deploy/vps` で実行します。
+
+```bash
+# 更新（.env とデータはそのまま）
+git pull && ./setup.sh
+
+# 今すぐバックアップする（ふだんは 24 時間ごと。14 日分を backups/ に残す）
+docker compose restart backup
+
+# 復元する。今のデータは、バックアップの時点の内容に置き換わる
+docker compose stop api web
+docker compose exec -T db pg_restore -U tradelens -d tradelens --clean --if-exists --exit-on-error < backups/<ファイル名>.dump
+docker compose up -d --wait
+```
+
+バックアップは同じ VPS の中にあります。VPS ごと失ったときのために、`backups/` をときどき別の場所へ写してください。
+
+### メモリが足りないとき
+
+組み立ての途中で `Killed` や終了コード 137 が出たら、スワップを 2 GB 足してからやり直します。
+
+```bash
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
 ## 無料で公開する（Render と Neon）
 
 自分だけで使うための、費用のかからない構成です。料金と制限は変わることがあるので、登録時に各サービスの規約と料金を確認してください。
