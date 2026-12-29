@@ -1,0 +1,94 @@
+/* 
+label: .NET Desktop
+value: dotnet 
+*/
+
+/* Visual Studio や WPF の業務アプリに寄せた配色。角は丸めず、枠線で区切り、強調色は青 1 色に絞る。 */
+:root[data-theme-preset="dotnet"] {
+  --radius: 0px;
+  --background: oklch(0.9503 0.0053 286.3);
+  --foreground: oklch(0.235 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.235 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.235 0 0);
+  --primary: oklch(0.5328 0.1442 248.22);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9143 0.0109 280.46);
+  --secondary-foreground: oklch(0.235 0 0);
+  --muted: oklch(0.938 0.0081 278.63);
+  --muted-foreground: oklch(0.4555 0.0146 280.75);
+  --accent: oklch(0.8922 0.0389 250.67);
+  --accent-foreground: oklch(0.235 0 0);
+  --destructive: oklch(0.5432 0.1933 32.68);
+  --border: oklch(0.8538 0.0181 279.01);
+  --input: oklch(0.6434 0.0224 279.71);
+  --ring: oklch(0.5328 0.1442 248.22);
+  --chart-1: oklch(0.5328 0.1442 248.22);
+  --chart-2: oklch(0.3984 0.1525 318.72);
+  --chart-3: oklch(0.5398 0.1091 163.81);
+  --chart-4: oklch(0.5863 0.1699 44.22);
+  --chart-5: oklch(0.4587 0.175 27.74);
+  --sidebar: oklch(0.9737 0.0026 286.35);
+  --sidebar-foreground: oklch(0.235 0 0);
+  --sidebar-primary: oklch(0.5328 0.1442 248.22);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.8922 0.0389 250.67);
+  --sidebar-accent-foreground: oklch(0.235 0 0);
+  --sidebar-border: oklch(0.8538 0.0181 279.01);
+  --sidebar-ring: oklch(0.5328 0.1442 248.22);
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: 2px 2px 4px 0 hsl(0 0% 0% / 0.2);
+  --shadow-lg: 2px 2px 6px 0 hsl(0 0% 0% / 0.25);
+  --shadow-xl: 3px 3px 8px 0 hsl(0 0% 0% / 0.3);
+  --shadow-2xl: 4px 4px 12px 0 hsl(0 0% 0% / 0.35);
+}
+
+.dark:root[data-theme-preset="dotnet"] {
+  --background: oklch(0.2983 0.0054 286.07);
+  --foreground: oklch(0.9581 0 0);
+  --card: oklch(0.235 0 0);
+  --card-foreground: oklch(0.9581 0 0);
+  --popover: oklch(0.2225 0 0);
+  --popover-foreground: oklch(0.9581 0 0);
+  --primary: oklch(0.5374 0.1489 250.54);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.3703 0.0119 285.81);
+  --secondary-foreground: oklch(0.9581 0 0);
+  --muted: oklch(0.3226 0.007 286);
+  --muted-foreground: oklch(0.7724 0.0113 286.13);
+  --accent: oklch(0.3847 0.0919 245.31);
+  --accent-foreground: oklch(0.9581 0 0);
+  --destructive: oklch(0.7377 0.1377 32.5);
+  --border: oklch(0.3968 0.0117 285.86);
+  --input: oklch(0.5658 0.0153 285.9);
+  --ring: oklch(0.6657 0.1806 254.62);
+  --chart-1: oklch(0.6657 0.1806 254.62);
+  --chart-2: oklch(0.6813 0.1341 309.13);
+  --chart-3: oklch(0.7604 0.1152 177.18);
+  --chart-4: oklch(0.7104 0.0825 43.17);
+  --chart-5: oklch(0.7377 0.1377 32.5);
+  --sidebar: oklch(0.2649 0 0);
+  --sidebar-foreground: oklch(0.9581 0 0);
+  --sidebar-primary: oklch(0.5374 0.1489 250.54);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.3847 0.0919 245.31);
+  --sidebar-accent-foreground: oklch(0.9581 0 0);
+  --sidebar-border: oklch(0.3968 0.0117 285.86);
+  --sidebar-ring: oklch(0.6657 0.1806 254.62);
+}
+
+/* 大きな角丸は --radius に加算して作られるため、0 にしても残る。枠になる部品だけ四角に揃える。 */
+[data-theme-preset="dotnet"]
+:is(
+  [data-slot="badge"],
+  [data-slot^="card"],
+  [data-slot="empty"],
+  [data-slot="dialog-content"],
+  [data-slot="command"]
+) {
+  border-radius: 0;
+}

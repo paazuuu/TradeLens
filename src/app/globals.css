@@ -4,6 +4,7 @@
 
 /* Theme preset styles: these override CSS variables based on the selected data-theme-preset */
 @import "../styles/presets/brutalist.css";
+@import "../styles/presets/dotnet.css";
 @import "../styles/presets/soft-pop.css";
 @import "../styles/presets/tangerine.css";
 
@@ -174,6 +175,14 @@ These serve as the fallback; there is no separate default.css file. */
     box-shadow: var(--shadow-2xl);
   }
 
+  /* OS の画面用フォント。Windows では Segoe UI と Yu Gothic UI（中国語は Microsoft YaHei UI）になる。 */
+  html[data-font="system"] body {
+    --font-sans:
+      "Segoe UI", "Yu Gothic UI", "Meiryo UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", system-ui;
+  }
+  html[data-font="system"]:lang(zh) body {
+    --font-sans: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", system-ui;
+  }
   html[data-font="inter"] body {
     --font-sans: var(--font-inter);
   }
@@ -228,6 +237,11 @@ These serve as the fallback; there is no separate default.css file. */
   html[data-font="playfairDisplay"] body {
     --font-sans: var(--font-playfair-display);
   }
+}
+
+/* Recharts 3 で軸のクラス名が変わり、chart 部品の指定が届かない。文字色をテーマに合わせる。 */
+[data-slot="chart"] :is(.recharts-cartesian-axis-tick-value, .recharts-label) {
+  fill: var(--muted-foreground);
 }
 
 html {
