@@ -10,7 +10,7 @@ export const generateMetadata = () => pageMetadata((m) => m.pageHeaders.watchlis
 
 export default function Page() {
   return (
-    <div className="@container/main flex flex-col gap-4 md:gap-6">
+    <div className="@container/main flex flex-col gap-3">
       <PageHeader section="watchlists" />
       <Content />
     </div>

@@ -34,7 +34,7 @@ export function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button aria-label={m.language.label} size="icon" variant="ghost">
+        <Button aria-label={m.language.label} size="icon-sm" variant="ghost">
           <Languages />
         </Button>
       </DropdownMenuTrigger>

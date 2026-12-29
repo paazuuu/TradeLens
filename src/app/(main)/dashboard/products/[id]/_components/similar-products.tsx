@@ -2,58 +2,62 @@
 
 import Link from "next/link";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { SimilarProduct } from "@/lib/api/types";
 import { formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
+import { DataGrid } from "../../../_components/data-grid";
+import { DirectionLabel } from "../../../_components/direction-label";
+import { Panel } from "../../../_components/panel";
+
 /** 類似・代替候補（Phase 2、UI-005 内）。 */
 export function SimilarProducts({ items }: { items: SimilarProduct[] }) {
   const { m } = useI18n();
+  const c = m.opportunities.columns;
+
+  if (items.length === 0) {
+    return (
+      <Panel title={m.similar.title}>
+        <p className="text-muted-foreground">{m.similar.empty}</p>
+      </Panel>
+    );
+  }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{m.similar.title}</CardTitle>
-        <CardDescription>{m.similar.description}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {items.length === 0 ? (
-          <p className="text-muted-foreground text-sm">{m.similar.empty}</p>
-        ) : (
-          <ul className="flex flex-col divide-y">
-            {items.map((item) => (
-              <li key={item.id}>
-                <Link
-                  className="-mx-2 flex items-center justify-between gap-3 rounded-md px-2 py-2.5 hover:bg-muted/50"
-                  href={`/dashboard/products/${item.id}`}
-                >
-                  <div className="flex min-w-0 flex-col">
-                    <span className="truncate font-medium text-sm">{item.name}</span>
-                    <span className="text-muted-foreground text-xs">
-                      {item.subCategory} ・ {item.brand} ・ {m.labels.directionShort[item.bestDirection]}
-                    </span>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3 text-right">
-                    <div className="flex flex-col">
-                      <span className="text-muted-foreground text-xs">{m.similar.similarity}</span>
-                      <span className="font-medium text-sm tabular-nums">{item.similarity}%</span>
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-muted-foreground text-xs">{m.productDetail.opportunityScore}</span>
-                      <span className="font-medium text-sm tabular-nums">{item.score}</span>
-                    </div>
-                    <div className="hidden flex-col sm:flex">
-                      <span className="text-muted-foreground text-xs">{m.productDetail.estimatedProfit}</span>
-                      <span className="font-medium text-sm tabular-nums">{formatJpy(item.estimatedProfit)}</span>
-                    </div>
-                  </div>
+    <Panel description={m.similar.description} flush title={m.similar.title}>
+      <DataGrid>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{c.product}</TableHead>
+            <TableHead>{m.markets.subCategory}</TableHead>
+            <TableHead>{m.analytics.brandColumn}</TableHead>
+            <TableHead className="text-right">{m.similar.similarity}</TableHead>
+            <TableHead className="text-right">{c.score}</TableHead>
+            <TableHead>{c.direction}</TableHead>
+            <TableHead className="text-right">{c.profit}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {items.map((item) => (
+            <TableRow key={item.id}>
+              <TableCell className="font-medium max-sm:min-w-36 max-sm:whitespace-normal">
+                <Link className="hover:underline" href={`/dashboard/products/${item.id}`}>
+                  {item.name}
                 </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </CardContent>
-    </Card>
+              </TableCell>
+              <TableCell>{item.subCategory}</TableCell>
+              <TableCell>{item.brand}</TableCell>
+              <TableCell className="text-right tabular-nums">{item.similarity}%</TableCell>
+              <TableCell className="text-right font-semibold tabular-nums">{item.score}</TableCell>
+              <TableCell>
+                <DirectionLabel direction={item.bestDirection} label={m.labels.directionShort[item.bestDirection]} />
+              </TableCell>
+              <TableCell className="text-right tabular-nums">{formatJpy(item.estimatedProfit)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </DataGrid>
+    </Panel>
   );
 }

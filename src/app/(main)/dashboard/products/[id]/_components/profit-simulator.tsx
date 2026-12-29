@@ -5,14 +5,14 @@ import * as React from "react";
 import { RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import type { ProductDetail } from "@/lib/api/types";
 import { formatCny, formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 import { cn } from "@/lib/utils";
+
+import { Panel } from "../../../_components/panel";
 
 type SimKey =
   | "sellPrice"
@@ -133,51 +133,46 @@ export function ProfitSimulator({ detail }: { detail: ProductDetail }) {
   ];
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{m.simulator.title}</CardTitle>
-        <CardDescription>{m.simulator.description}</CardDescription>
-        <CardAction>
-          <Button onClick={() => setInputs(initialInputs(detail))} size="sm" variant="ghost">
-            <RotateCcw data-icon="inline-start" />
-            {m.simulator.reset}
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <FieldGroup className="grid grid-cols-2 gap-3">
-          {fields.map((field) => (
-            <Field key={field.key}>
-              <FieldLabel className="font-normal text-muted-foreground text-xs" htmlFor={`sim-${field.key}`}>
-                {field.label}
-              </FieldLabel>
-              <Input
-                className="tabular-nums"
-                id={`sim-${field.key}`}
-                inputMode="decimal"
-                min={0}
-                onChange={(event) => setInputs((prev) => ({ ...prev, [field.key]: event.target.value }))}
-                step="any"
-                type="number"
-                value={inputs[field.key]}
-              />
-              {field.hint ? <FieldDescription className="text-xs">{field.hint}</FieldDescription> : null}
-            </Field>
-          ))}
-        </FieldGroup>
+    <Panel
+      action={
+        <Button onClick={() => setInputs(initialInputs(detail))} size="sm" variant="outline">
+          <RotateCcw data-icon="inline-start" />
+          {m.simulator.reset}
+        </Button>
+      }
+      contentClassName="flex flex-col gap-3"
+      title={m.simulator.title}
+    >
+      <FieldGroup className="grid grid-cols-2 gap-3">
+        {fields.map((field) => (
+          <Field key={field.key}>
+            <FieldLabel className="font-normal text-muted-foreground text-xs" htmlFor={`sim-${field.key}`}>
+              {field.label}
+            </FieldLabel>
+            <Input
+              className="tabular-nums"
+              id={`sim-${field.key}`}
+              inputMode="decimal"
+              min={0}
+              onChange={(event) => setInputs((prev) => ({ ...prev, [field.key]: event.target.value }))}
+              step="any"
+              type="number"
+              value={inputs[field.key]}
+            />
+            {field.hint ? <FieldDescription className="text-xs">{field.hint}</FieldDescription> : null}
+          </Field>
+        ))}
+      </FieldGroup>
 
-        <Separator />
-
-        <div aria-live="polite" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-          {results.map((result) => (
-            <div className="flex flex-col gap-1" key={result.label}>
-              <span className="text-muted-foreground text-xs">{result.label}</span>
-              <span className={cn("font-semibold text-xl tabular-nums", result.className)}>{result.value}</span>
-              {result.hint ? <span className="text-muted-foreground text-xs tabular-nums">{result.hint}</span> : null}
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+      <div aria-live="polite" className="-mx-3 -mb-3 grid grid-cols-2 gap-3 border-t p-3 xl:grid-cols-4">
+        {results.map((result) => (
+          <div className="flex flex-col" key={result.label}>
+            <span className="text-muted-foreground text-xs">{result.label}</span>
+            <span className={cn("font-semibold text-lg tabular-nums", result.className)}>{result.value}</span>
+            {result.hint ? <span className="text-muted-foreground text-xs tabular-nums">{result.hint}</span> : null}
+          </div>
+        ))}
+      </div>
+    </Panel>
   );
 }

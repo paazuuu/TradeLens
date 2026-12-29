@@ -39,24 +39,24 @@ export function AppSidebar({
 
   return (
     <Sidebar {...props} variant={variant} collapsible={collapsible}>
-      <SidebarHeader>
+      <SidebarHeader className="border-b p-1">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
               <Link prefetch={false} href="/dashboard/default">
                 <ScanSearch />
-                <span className="font-semibold text-base">{APP_CONFIG.name}</span>
+                <span className="font-semibold text-sm">{APP_CONFIG.name}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="gap-0">
         <NavMain />
       </SidebarContent>
       {/* デモにはアカウント機能がない。 */}
       {isDemo ? null : (
-        <SidebarFooter>
+        <SidebarFooter className="border-t p-1">
           <NavUser user={user} />
         </SidebarFooter>
       )}

@@ -5,7 +5,6 @@ import * as React from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -16,6 +15,8 @@ import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
 import { DEFAULT_MIN_MARGIN, DEFAULT_MIN_SCORE, userSettingsSchema } from "@/lib/research";
 import { saveSettings } from "@/server/actions";
+
+import { Panel } from "../../_components/panel";
 
 type SettingKey = keyof UserSettings;
 type Draft = Record<SettingKey, string>;
@@ -100,7 +101,7 @@ export function SettingsForm({ view }: { view: SettingsView }) {
 
   return (
     <form
-      className="flex max-w-3xl flex-col gap-4 md:gap-6"
+      className="flex max-w-3xl flex-col gap-3"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -108,32 +109,26 @@ export function SettingsForm({ view }: { view: SettingsView }) {
       }}
     >
       {groups.map((group) => (
-        <Card key={group.title}>
-          <CardHeader>
-            <CardTitle className="text-base">{group.title}</CardTitle>
-            <CardDescription>{group.description}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <FieldGroup className="grid grid-cols-1 sm:grid-cols-2">
-              {group.fields.map((field) => (
-                <Field data-invalid={invalid.has(field.key)} key={field.key}>
-                  <FieldLabel htmlFor={field.key}>{field.label}</FieldLabel>
-                  <Input
-                    aria-invalid={invalid.has(field.key)}
-                    id={field.key}
-                    inputMode="decimal"
-                    onChange={(event) => setDraft((prev) => ({ ...prev, [field.key]: event.target.value }))}
-                    step="any"
-                    type="number"
-                    value={draft[field.key]}
-                  />
-                  {field.hint ? <FieldDescription>{field.hint}</FieldDescription> : null}
-                  {invalid.has(field.key) ? <FieldError>{s.invalidValue}</FieldError> : null}
-                </Field>
-              ))}
-            </FieldGroup>
-          </CardContent>
-        </Card>
+        <Panel description={group.description} key={group.title} title={group.title}>
+          <FieldGroup className="grid grid-cols-1 sm:grid-cols-2">
+            {group.fields.map((field) => (
+              <Field data-invalid={invalid.has(field.key)} key={field.key}>
+                <FieldLabel htmlFor={field.key}>{field.label}</FieldLabel>
+                <Input
+                  aria-invalid={invalid.has(field.key)}
+                  id={field.key}
+                  inputMode="decimal"
+                  onChange={(event) => setDraft((prev) => ({ ...prev, [field.key]: event.target.value }))}
+                  step="any"
+                  type="number"
+                  value={draft[field.key]}
+                />
+                {field.hint ? <FieldDescription>{field.hint}</FieldDescription> : null}
+                {invalid.has(field.key) ? <FieldError>{s.invalidValue}</FieldError> : null}
+              </Field>
+            ))}
+          </FieldGroup>
+        </Panel>
       ))}
 
       <div className="flex justify-end gap-2">

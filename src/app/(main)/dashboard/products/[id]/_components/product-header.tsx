@@ -2,69 +2,50 @@
 
 import Link from "next/link";
 
-import { ArrowLeft } from "lucide-react";
-
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import type { ProductDetail } from "@/lib/api/types";
+import { formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
+
+import { PageTitle } from "../../../_components/page-header";
+import { StatStrip } from "../../../_components/stat-strip";
 
 export function ProductHeader({ detail }: { detail: ProductDetail }) {
   const { m } = useI18n();
+  const p = m.productDetail;
+  const c = m.opportunities.columns;
+  const { estimatedProfit, marginRate } = detail.economics;
 
-  const scores = [
-    { label: m.productDetail.opportunityScore, value: detail.score },
-    { label: m.productDetail.matchScore, value: detail.matchConfidence ?? "—" },
-  ];
+  const facts = [
+    detail.category === detail.subCategory ? detail.category : `${detail.category} / ${detail.subCategory}`,
+    detail.brand,
+    detail.model ? `${p.model} ${detail.model}` : null,
+    detail.isDemo ? m.demo.badge : null,
+  ].filter((fact) => fact !== null);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <Button asChild size="sm" variant="ghost">
-          <Link href="/dashboard/opportunities">
-            <ArrowLeft />
-            {m.productDetail.backToRanking}
+    <div className="flex flex-col gap-3">
+      <PageTitle
+        action={
+          <Link className="text-sm underline underline-offset-4" href="/dashboard/opportunities">
+            {p.backToRanking}
           </Link>
-        </Button>
-      </div>
-
-      <Card>
-        <CardContent className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div className="flex flex-col gap-2">
-            <span className="text-muted-foreground text-sm">
-              {detail.category === detail.subCategory ? detail.category : `${detail.category} ・ ${detail.subCategory}`}
-            </span>
-            <h1 className="font-semibold text-2xl tracking-tight">{detail.name}</h1>
-            <div className="flex flex-wrap items-center gap-2 text-muted-foreground text-sm">
-              <span>{detail.brand}</span>
-              {detail.model ? (
-                <span>
-                  {m.productDetail.model}: {detail.model}
-                </span>
-              ) : null}
-            </div>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {detail.isDemo ? <Badge variant="outline">{m.demo.badge}</Badge> : null}
-              <Badge variant="secondary">{m.labels.direction[detail.bestDirection]}</Badge>
-              <Badge variant="outline">{m.labels.season[detail.seasonality]}</Badge>
-              <Badge variant="outline">
-                {m.opportunities.columns.risk}: {m.labels.risk[detail.risk]}
-              </Badge>
-              <Badge variant="outline">{m.labels.matchType[detail.matchType]}</Badge>
-            </div>
-          </div>
-
-          <div className="flex gap-3">
-            {scores.map((score) => (
-              <div className="flex min-w-24 flex-col items-center rounded-lg border p-3" key={score.label}>
-                <span className="font-semibold text-2xl tabular-nums leading-none">{score.value}</span>
-                <span className="pt-1 text-center text-muted-foreground text-xs">{score.label}</span>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+        }
+        description={facts.join(" ・ ")}
+        title={detail.name}
+      />
+      <StatStrip
+        className="sm:grid-cols-4 xl:grid-cols-8"
+        stats={[
+          { label: p.opportunityScore, value: detail.score },
+          { label: c.direction, value: m.labels.directionShort[detail.bestDirection] },
+          { label: p.estimatedProfit, value: formatJpy(estimatedProfit) },
+          { label: p.margin, value: formatPercent(marginRate) },
+          { label: c.priceGap, value: formatPercent(detail.priceGapRate) },
+          { label: p.matchScore, value: detail.matchConfidence ?? "—", hint: m.labels.matchType[detail.matchType] },
+          { label: c.season, value: m.labels.season[detail.seasonality] },
+          { label: c.risk, value: m.labels.risk[detail.risk] },
+        ]}
+      />
     </div>
   );
 }

@@ -3,8 +3,6 @@
 import { ChartLine } from "lucide-react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   type ChartConfig,
   ChartContainer,
@@ -17,6 +15,7 @@ import type { PriceHistory } from "@/lib/api/types";
 import { formatCny, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
+import { Panel } from "../../../_components/panel";
 import { StateMessage } from "../../../_components/state-message";
 import { ChartValue } from "./chart-value";
 import { MARKET_COLORS } from "./market-colors";
@@ -43,69 +42,64 @@ export function PriceHistoryChart({ history }: { history: PriceHistory }) {
   } satisfies ChartConfig;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{f.historyTitle}</CardTitle>
-        <CardDescription>
+    <Panel
+      action={history.synthetic ? m.demo.badge : null}
+      description={
+        <>
           {f.historyDescription(rows.length)}
           {history.synthetic ? ` ${m.demo.syntheticSeries}` : null}
-        </CardDescription>
-        {history.synthetic ? (
-          <CardAction>
-            <Badge variant="outline">{m.demo.badge}</Badge>
-          </CardAction>
-        ) : null}
-      </CardHeader>
-      <CardContent>
-        {rows.length === 0 ? (
-          <StateMessage icon={ChartLine} title={f.historyEmpty} />
-        ) : (
-          <ChartContainer className="h-64 w-full" config={config}>
-            <LineChart accessibilityLayer data={rows} margin={{ top: 8, right: 12 }}>
-              <CartesianGrid vertical={false} />
-              <XAxis
-                axisLine={false}
-                dataKey="date"
-                tickFormatter={(date: string) => m.seasonal.monthLabel(Number(date.slice(5, 7)))}
-                tickLine={false}
-                tickMargin={8}
-              />
-              <YAxis axisLine={false} tickFormatter={formatJpy} tickLine={false} width={64} />
-              <ChartTooltip
-                content={
-                  <ChartTooltipContent
-                    formatter={(value, name, item) => {
-                      const cny = name === "china" ? item.payload.chinaCny : null;
-                      const yen = formatJpy(Number(value));
-                      return (
-                        <ChartValue
-                          color={item.color}
-                          label={config[name as keyof typeof config].label}
-                          value={cny === null ? yen : `${formatCny(cny)}（≈${yen}）`}
-                        />
-                      );
-                    }}
-                  />
-                }
-              />
-              <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
-              {/* 観測が 1 か月だけでも見えるよう、点が少ないうちは点を描く。 */}
-              {(["japan", "china"] as const).map((key) => (
-                <Line
-                  isAnimationActive={false}
-                  connectNulls
-                  dataKey={key}
-                  dot={rows.length < 3}
-                  key={key}
-                  stroke={`var(--color-${key})`}
-                  strokeWidth={2}
-                  type="linear"
+        </>
+      }
+      title={f.historyTitle}
+    >
+      {rows.length === 0 ? (
+        <StateMessage icon={ChartLine} title={f.historyEmpty} />
+      ) : (
+        <ChartContainer className="h-64 w-full" config={config}>
+          <LineChart accessibilityLayer data={rows} margin={{ top: 8, right: 12 }}>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              axisLine={false}
+              dataKey="date"
+              tickFormatter={(date: string) => m.seasonal.monthLabel(Number(date.slice(5, 7)))}
+              tickLine={false}
+              tickMargin={8}
+            />
+            <YAxis axisLine={false} tickFormatter={formatJpy} tickLine={false} width={64} />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  formatter={(value, name, item) => {
+                    const cny = name === "china" ? item.payload.chinaCny : null;
+                    const yen = formatJpy(Number(value));
+                    return (
+                      <ChartValue
+                        color={item.color}
+                        label={config[name as keyof typeof config].label}
+                        value={cny === null ? yen : `${formatCny(cny)}（≈${yen}）`}
+                      />
+                    );
+                  }}
                 />
-              ))}
-            </LineChart>
-          </ChartContainer>
-        )}
-      </CardContent>
-    </Card>
+              }
+            />
+            <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
+            {/* 観測が 1 か月だけでも見えるよう、点が少ないうちは点を描く。 */}
+            {(["japan", "china"] as const).map((key) => (
+              <Line
+                isAnimationActive={false}
+                connectNulls
+                dataKey={key}
+                dot={rows.length < 3}
+                key={key}
+                stroke={`var(--color-${key})`}
+                strokeWidth={2}
+                type="linear"
+              />
+            ))}
+          </LineChart>
+        </ChartContainer>
+      )}
+    </Panel>
   );
 }

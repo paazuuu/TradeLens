@@ -6,14 +6,16 @@ import { type ColumnFiltersState, type PaginationState, type SortingState, useTa
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { Opportunity, TradeDirection } from "@/lib/api/types";
 import { dataTableFeatures } from "@/lib/data-table-features";
 import { useI18n } from "@/lib/i18n/use-i18n";
+import { cn } from "@/lib/utils";
 
-import { getOpportunityColumns } from "./columns";
+import { DataGrid } from "../../_components/data-grid";
+import { Panel } from "../../_components/panel";
+import { getOpportunityColumns, NUMERIC_COLUMNS } from "./columns";
 
 type SortDirection = false | "asc" | "desc";
 
@@ -66,84 +68,11 @@ export function OpportunityRanking({ data, title }: { data: Opportunity[]; title
   const visibleCount = table.getFilteredRowModel().rows.length;
 
   return (
-    <Card>
-      <CardHeader className="gap-2">
-        <CardTitle className="text-base">{titles[title]}</CardTitle>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <ToggleGroup
-            className="bg-muted p-0.75 text-muted-foreground **:data-[slot=toggle-group-item]:rounded-md **:data-[slot=toggle-group-item]:border **:data-[slot=toggle-group-item]:border-transparent **:data-[slot=toggle-group-item]:text-foreground/60 **:data-[slot=toggle-group-item]:hover:text-foreground [&_[data-slot=toggle-group-item][data-state=on]]:bg-background [&_[data-slot=toggle-group-item][data-state=on]]:text-foreground [&_[data-slot=toggle-group-item][data-state=on]]:shadow-sm dark:[&_[data-slot=toggle-group-item][data-state=on]]:border-input dark:[&_[data-slot=toggle-group-item][data-state=on]]:bg-input/30"
-            onValueChange={(value) => {
-              if (!value) return;
-              table.getColumn("bestDirection")?.setFilterValue(value === "All" ? undefined : value);
-              table.setPageIndex(0);
-            }}
-            size="sm"
-            spacing={1}
-            type="single"
-            value={activeDirection}
-          >
-            {directionFilters.map((filter) => (
-              <ToggleGroupItem key={filter.value} value={filter.value}>
-                {filter.label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </div>
-      </CardHeader>
-
-      <CardContent className="flex flex-col gap-4 px-0">
-        <div className="overflow-x-auto">
-          <Table className="**:data-[slot='table-cell']:px-4 **:data-[slot='table-head']:px-4">
-            <TableHeader className="border-t **:data-[slot='table-head']:h-11 **:data-[slot='table-head']:font-normal **:data-[slot='table-head']:text-foreground **:data-[slot='table-head']:text-sm">
-              {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead
-                      aria-sort={header.column.getCanSort() ? ariaSort(header.column.getIsSorted()) : undefined}
-                      colSpan={header.colSpan}
-                      key={header.id}
-                    >
-                      {header.column.getCanSort() ? (
-                        <button
-                          className="flex cursor-pointer items-center gap-1 hover:text-muted-foreground"
-                          onClick={header.column.getToggleSortingHandler()}
-                          type="button"
-                        >
-                          <table.FlexRender header={header} />
-                          <SortIcon direction={header.column.getIsSorted()} />
-                        </button>
-                      ) : (
-                        <table.FlexRender header={header} />
-                      )}
-                    </TableHead>
-                  ))}
-                </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody className="**:data-[slot='table-row']:border-border/50 **:data-[slot='table-cell']:py-3">
-              {table.getRowModel().rows.length ? (
-                table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id}>
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        <table.FlexRender cell={cell} />
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
-                    {m.opportunities.empty}
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 px-4">
-          <p className="text-muted-foreground text-sm">{m.opportunities.showingCount(visibleCount)}</p>
+    <Panel
+      flush
+      footer={
+        <div className="flex w-full items-center justify-between gap-2">
+          <p className="text-muted-foreground text-xs">{m.opportunities.showingCount(visibleCount)}</p>
           {table.getPageCount() > 1 ? (
             <div className="flex items-center gap-2">
               <Button
@@ -154,7 +83,7 @@ export function OpportunityRanking({ data, title }: { data: Opportunity[]; title
               >
                 {m.opportunities.previousPage}
               </Button>
-              <span className="text-muted-foreground text-sm tabular-nums">
+              <span className="text-muted-foreground text-xs tabular-nums">
                 {pagination.pageIndex + 1} / {table.getPageCount()}
               </span>
               <Button disabled={!table.getCanNextPage()} onClick={() => table.nextPage()} size="sm" variant="outline">
@@ -163,7 +92,92 @@ export function OpportunityRanking({ data, title }: { data: Opportunity[]; title
             </div>
           ) : null}
         </div>
-      </CardContent>
-    </Card>
+      }
+      title={titles[title]}
+    >
+      <div className="border-b px-3 py-2">
+        <ToggleGroup
+          aria-label={m.opportunities.columns.direction}
+          className="**:data-[state=on]:bg-accent **:data-[state=on]:text-accent-foreground"
+          onValueChange={(value) => {
+            if (!value) return;
+            table.getColumn("bestDirection")?.setFilterValue(value === "All" ? undefined : value);
+            table.setPageIndex(0);
+          }}
+          size="sm"
+          spacing={0}
+          type="single"
+          value={activeDirection}
+          variant="outline"
+        >
+          {directionFilters.map((filter) => (
+            <ToggleGroupItem key={filter.value} value={filter.value}>
+              {filter.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </div>
+
+      <DataGrid>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <TableRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => {
+                const isNumeric = NUMERIC_COLUMNS.has(header.column.id);
+                return (
+                  <TableHead
+                    aria-sort={header.column.getCanSort() ? ariaSort(header.column.getIsSorted()) : undefined}
+                    className={cn(isNumeric && "text-right")}
+                    colSpan={header.colSpan}
+                    key={header.id}
+                  >
+                    {header.column.getCanSort() ? (
+                      <button
+                        className={cn(
+                          "flex h-full w-full cursor-pointer items-center gap-1 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          isNumeric && "justify-end",
+                        )}
+                        onClick={header.column.getToggleSortingHandler()}
+                        type="button"
+                      >
+                        <table.FlexRender header={header} />
+                        <SortIcon direction={header.column.getIsSorted()} />
+                      </button>
+                    ) : (
+                      <table.FlexRender header={header} />
+                    )}
+                  </TableHead>
+                );
+              })}
+            </TableRow>
+          ))}
+        </TableHeader>
+        <TableBody>
+          {table.getRowModel().rows.length ? (
+            table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell
+                    className={cn(
+                      NUMERIC_COLUMNS.has(cell.column.id) && "text-right tabular-nums",
+                      cell.column.id === "name" && "max-sm:min-w-36 max-sm:whitespace-normal",
+                    )}
+                    key={cell.id}
+                  >
+                    <table.FlexRender cell={cell} />
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : (
+            <TableRow>
+              <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
+                {m.opportunities.empty}
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </DataGrid>
+    </Panel>
   );
 }

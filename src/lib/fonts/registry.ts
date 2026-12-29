@@ -105,7 +105,14 @@ const playfairDisplay = Playfair_Display({
   variable: "--font-playfair-display",
 });
 
+/** OS に入っているフォント。読み込みは不要で、書体の並びは globals.css で決める。 */
+const systemFont = { variable: "" };
+
 export const fontRegistry = {
+  system: {
+    label: "System UI",
+    font: systemFont,
+  },
   geist: {
     label: "Geist",
     font: geist,
@@ -186,6 +193,7 @@ export const fontKeys = Object.keys(fontRegistry) as FontKey[];
 
 export const fontVars = Object.values(fontRegistry)
   .map(({ font }) => font.variable)
+  .filter(Boolean)
   .join(" ");
 
 export const fontOptions = fontKeys.map((key) => ({

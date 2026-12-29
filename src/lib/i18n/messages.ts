@@ -24,7 +24,6 @@ import type { ActionError } from "@/server/actions";
 export interface Messages {
   common: {
     all: string;
-    viewDetail: string;
     high: string;
     medium: string;
     low: string;
@@ -74,6 +73,12 @@ export interface Messages {
     description: (date: string) => string;
     badge: string;
     syntheticSeries: string;
+  };
+  statusBar: {
+    demo: string;
+    connected: string;
+    disconnected: string;
+    products: (count: number) => string;
   };
   preferences: {
     title: string;
@@ -237,6 +242,7 @@ export interface Messages {
     topDemand: string;
     topSeasonal: string;
     viewAll: string;
+    topReason: string;
     demandIndex: string;
   };
   opportunities: {
@@ -251,9 +257,7 @@ export interface Messages {
       avgScore: string;
       avgScoreHint: string;
       avgMargin: string;
-      avgMarginHint: (avgProfit: string) => string;
-      bidirectional: string;
-      bidirectionalHint: string;
+      avgProfit: string;
     };
     columns: {
       product: string;
@@ -272,7 +276,6 @@ export interface Messages {
   };
   research: {
     formTitle: string;
-    formDescription: string;
     categoryLabel: string;
     categoryPlaceholder: string;
     directionLegend: string;
@@ -308,8 +311,9 @@ export interface Messages {
     opportunityScore: string;
     japanMarket: string;
     chinaMarket: string;
+    marketsTitle: string;
+    item: string;
     salesPrice: string;
-    yenEquivalent: string;
     priceSource: string;
     competitors: string;
     demand: string;
@@ -397,29 +401,31 @@ export interface Messages {
     jpStrength: string;
     cnStrength: string;
     gap: string;
+    advantage: string;
     bias: { jp: string; cn: string; balanced: string };
   };
   simulator: {
     title: string;
-    description: string;
     reset: string;
   };
   markets: {
     japanAvgPrice: string;
     chinaAvgPrice: string;
+    avgPrice: string;
     avgCompetitors: string;
     avgDemand: string;
-    japanChinaHint: (japan: string, china: string) => string;
+    japanSlashChina: string;
     comparisonTitle: string;
     subCategory: string;
     products: string;
     bidirectional: string;
   };
   seasonal: {
-    urgency: Record<"hot" | "soon" | "watch" | "later", string>;
     peak: string;
+    listTitle: string;
+    untilPeak: string;
+    days: (days: number) => string;
     recommendedBuy: string;
-    currentScore: string;
     daysToPeak: (days: number) => string;
     monthLabel: (month: number) => string;
     empty: string;
@@ -433,7 +439,6 @@ export interface Messages {
     avgScore: string;
     profit: string;
     brandTitle: string;
-    brandDescription: string;
     brandColumn: string;
     products: string;
     avgMargin: string;
@@ -443,6 +448,7 @@ export interface Messages {
     direction: string;
   };
   labels: {
+    market: Record<"JP" | "CN", string>;
     directionShort: Record<TradeDirection, string>;
     direction: Record<TradeDirection, string>;
     season: Record<Season, string>;
@@ -455,7 +461,6 @@ export interface Messages {
 const ja: Messages = {
   common: {
     all: "すべて",
-    viewDetail: "詳細を見る",
     high: "高",
     medium: "中",
     low: "低",
@@ -519,6 +524,12 @@ const ja: Messages = {
     description: (date) => `商品・価格・レビューはすべて架空のデータです（${date} 時点の計算）。`,
     badge: "架空のデータ",
     syntheticSeries: "実績ではなく、デモ用に生成した系列です。",
+  },
+  statusBar: {
+    demo: "デモ版",
+    connected: "サーバーに接続済み",
+    disconnected: "商品データを取得できません",
+    products: (count) => `商品 ${count} 件`,
   },
   preferences: {
     title: "表示設定",
@@ -745,12 +756,13 @@ const ja: Messages = {
       seasonal: "季節商品",
       avgMargin: "有望商品の利益率",
     },
-    topOpportunities: "今おすすめの商機",
-    topPriceGap: "価格差 Top",
-    topMargin: "利益率 Top",
-    topDemand: "需要指数 Top",
-    topSeasonal: "季節先取り Top",
+    topOpportunities: "スコアの高い商品",
+    topPriceGap: "価格差の大きい商品",
+    topMargin: "利益率の高い商品",
+    topDemand: "需要指数の高い商品",
+    topSeasonal: "ピークが近い季節商品",
     viewAll: "すべて見る",
+    topReason: "主な理由",
     demandIndex: "需要指数",
   },
   opportunities: {
@@ -765,9 +777,7 @@ const ja: Messages = {
       avgScore: "平均商機スコア",
       avgScoreHint: "有望方向側の平均",
       avgMargin: "平均利益率",
-      avgMarginHint: (avgProfit) => `平均推定利益 ${avgProfit}`,
-      bidirectional: "双方向カバー",
-      bidirectionalHint: "日→中 / 中→日",
+      avgProfit: "平均推定利益",
     },
     columns: {
       product: "商品",
@@ -786,7 +796,6 @@ const ja: Messages = {
   },
   research: {
     formTitle: "条件を指定",
-    formDescription: "登録済みの商品を、カテゴリーと条件で絞り込みます。",
     categoryLabel: "カテゴリー",
     categoryPlaceholder: "例: キャンプ用品、ランタン",
     directionLegend: "売買の方向",
@@ -823,8 +832,9 @@ const ja: Messages = {
     opportunityScore: "商機スコア",
     japanMarket: "日本市場",
     chinaMarket: "中国市場",
+    marketsTitle: "日中の市場",
+    item: "項目",
     salesPrice: "販売価格",
-    yenEquivalent: "円換算",
     priceSource: "価格の出典",
     competitors: "競合数",
     demand: "需要指数",
@@ -922,29 +932,31 @@ const ja: Messages = {
     jpStrength: "日本強度",
     cnStrength: "中国強度",
     gap: "差",
+    advantage: "優勢な市場",
     bias: { jp: "日本優勢", cn: "中国優勢", balanced: "拮抗" },
   },
   simulator: {
     title: "利益シミュレーター",
-    description: "数値を調整すると、推定利益・利益率・ROI・損益分岐価格がリアルタイムで再計算されます。",
     reset: "初期値に戻す",
   },
   markets: {
     japanAvgPrice: "日本 平均価格",
     chinaAvgPrice: "中国 平均価格",
+    avgPrice: "平均価格",
     avgCompetitors: "平均競合数",
     avgDemand: "平均需要指数",
-    japanChinaHint: (japan, china) => `日本 ${japan} ・ 中国 ${china}`,
+    japanSlashChina: "日本 / 中国",
     comparisonTitle: "カテゴリー別 日中比較",
     subCategory: "カテゴリー",
     products: "商品数",
     bidirectional: "双方向",
   },
   seasonal: {
-    urgency: { hot: "30日以内", soon: "60日以内", watch: "90日以内", later: "90日超" },
     peak: "ピーク時期",
+    listTitle: "ピークが近い順",
+    untilPeak: "ピークまで",
+    days: (days) => `${days}日`,
     recommendedBuy: "推奨仕入れ時期",
-    currentScore: "現在スコア",
     daysToPeak: (days) => `ピークまで ${days}日`,
     monthLabel: (month) => `${month}月`,
     empty: "季節商品はありません。",
@@ -958,7 +970,6 @@ const ja: Messages = {
     avgScore: "平均スコア",
     profit: "推定利益",
     brandTitle: "ブランド・競合分析",
-    brandDescription: "ブランド単位で平均スコア・利益率・推定利益合計・競合水準・OEM 比率を集計します。",
     brandColumn: "ブランド",
     products: "商品数",
     avgMargin: "平均利益率",
@@ -968,6 +979,7 @@ const ja: Messages = {
     direction: "優勢方向",
   },
   labels: {
+    market: { JP: "日本", CN: "中国" },
     directionShort: { JP_TO_CN: "日→中", CN_TO_JP: "中→日" },
     direction: { JP_TO_CN: "日本 → 中国", CN_TO_JP: "中国 → 日本" },
     season: { Spring: "春", Summer: "夏", Autumn: "秋", Winter: "冬", AllYear: "通年" },
@@ -993,7 +1005,7 @@ const ja: Messages = {
 };
 
 const zh: Messages = {
-  common: { all: "全部", viewDetail: "查看详情", high: "高", medium: "中", low: "低", saved: "已保存。" },
+  common: { all: "全部", high: "高", medium: "中", low: "低", saved: "已保存。" },
   nav: {
     groups: { research: "调研", workspace: "工作区" },
     items: {
@@ -1051,6 +1063,12 @@ const zh: Messages = {
     description: (date) => `商品、价格与评价均为虚构数据（计算日期 ${date}）。`,
     badge: "虚构数据",
     syntheticSeries: "并非实际记录，而是为演示生成的数据。",
+  },
+  statusBar: {
+    demo: "演示版",
+    connected: "已连接服务器",
+    disconnected: "无法获取商品数据",
+    products: (count) => `商品 ${count} 件`,
   },
   preferences: {
     title: "显示设置",
@@ -1258,12 +1276,13 @@ const zh: Messages = {
       seasonal: "季节商品",
       avgMargin: "优质商品利润率",
     },
-    topOpportunities: "今日推荐商机",
-    topPriceGap: "价差 Top",
-    topMargin: "利润率 Top",
-    topDemand: "需求指数 Top",
-    topSeasonal: "季节前瞻 Top",
+    topOpportunities: "得分较高的商品",
+    topPriceGap: "价差较大的商品",
+    topMargin: "利润率较高的商品",
+    topDemand: "需求指数较高的商品",
+    topSeasonal: "临近高峰的季节商品",
     viewAll: "查看全部",
+    topReason: "主要理由",
     demandIndex: "需求指数",
   },
   opportunities: {
@@ -1278,9 +1297,7 @@ const zh: Messages = {
       avgScore: "平均商机得分",
       avgScoreHint: "优势方向的平均值",
       avgMargin: "平均利润率",
-      avgMarginHint: (avgProfit) => `平均预估利润 ${avgProfit}`,
-      bidirectional: "双向覆盖",
-      bidirectionalHint: "日→中 / 中→日",
+      avgProfit: "平均预估利润",
     },
     columns: {
       product: "商品",
@@ -1299,7 +1316,6 @@ const zh: Messages = {
   },
   research: {
     formTitle: "指定条件",
-    formDescription: "按品类与条件筛选已登记的商品。",
     categoryLabel: "品类",
     categoryPlaceholder: "例如：キャンプ用品、ランタン",
     directionLegend: "贸易方向",
@@ -1335,8 +1351,9 @@ const zh: Messages = {
     opportunityScore: "商机得分",
     japanMarket: "日本市场",
     chinaMarket: "中国市场",
+    marketsTitle: "日中市场",
+    item: "项目",
     salesPrice: "销售价格",
-    yenEquivalent: "换算为日元",
     priceSource: "价格来源",
     competitors: "竞争卖家",
     demand: "需求指数",
@@ -1431,29 +1448,31 @@ const zh: Messages = {
     jpStrength: "日本强度",
     cnStrength: "中国强度",
     gap: "差值",
+    advantage: "优势市场",
     bias: { jp: "日本占优", cn: "中国占优", balanced: "相当" },
   },
   simulator: {
     title: "利润模拟器",
-    description: "调整数值后，预估利润、利润率、ROI 与盈亏平衡价会实时重新计算。",
     reset: "恢复初始值",
   },
   markets: {
     japanAvgPrice: "日本 平均价格",
     chinaAvgPrice: "中国 平均价格",
+    avgPrice: "平均价格",
     avgCompetitors: "平均竞争数",
     avgDemand: "平均需求指数",
-    japanChinaHint: (japan, china) => `日本 ${japan} ・ 中国 ${china}`,
+    japanSlashChina: "日本 / 中国",
     comparisonTitle: "分品类 日中对比",
     subCategory: "品类",
     products: "商品数",
     bidirectional: "双向",
   },
   seasonal: {
-    urgency: { hot: "30天内", soon: "60天内", watch: "90天内", later: "90天以上" },
     peak: "需求高峰",
+    listTitle: "按高峰临近排序",
+    untilPeak: "距高峰",
+    days: (days) => `${days}天`,
     recommendedBuy: "建议采购时期",
-    currentScore: "当前得分",
     daysToPeak: (days) => `距高峰 ${days}天`,
     monthLabel: (month) => `${month}月`,
     empty: "暂无季节商品。",
@@ -1467,7 +1486,6 @@ const zh: Messages = {
     avgScore: "平均得分",
     profit: "预估利润",
     brandTitle: "品牌・竞争分析",
-    brandDescription: "按品牌汇总平均得分、利润率、预估利润合计、竞争水平与 OEM 比例。",
     brandColumn: "品牌",
     products: "商品数",
     avgMargin: "平均利润率",
@@ -1477,6 +1495,7 @@ const zh: Messages = {
     direction: "优势方向",
   },
   labels: {
+    market: { JP: "日本", CN: "中国" },
     directionShort: { JP_TO_CN: "日→中", CN_TO_JP: "中→日" },
     direction: { JP_TO_CN: "日本 → 中国", CN_TO_JP: "中国 → 日本" },
     season: { Spring: "春", Summer: "夏", Autumn: "秋", Winter: "冬", AllYear: "全年" },

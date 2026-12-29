@@ -3,13 +3,12 @@
 import { ChartLine } from "lucide-react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import type { ForecastSeries, PriceHistory, ProductForecast } from "@/lib/api/types";
 import { formatCny, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
+import { Panel } from "../../../_components/panel";
 import { StateMessage } from "../../../_components/state-message";
 import { ChartValue } from "./chart-value";
 import { MARKET_COLORS } from "./market-colors";
@@ -55,74 +54,67 @@ function ForecastCard({ title, market, actual, series, synthetic, flatWithin, fo
   } satisfies ChartConfig;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">
-          {title}（{f.marketLabel[market]}）
-        </CardTitle>
-        <CardDescription>
+    <Panel
+      action={synthetic ? m.demo.badge : null}
+      description={
+        <>
           {trend} ・ {f.fit(series.fit)}
           <br />
           {f.method}
-        </CardDescription>
-        {synthetic ? (
-          <CardAction>
-            <Badge variant="outline">{m.demo.badge}</Badge>
-          </CardAction>
-        ) : null}
-      </CardHeader>
-      <CardContent>
-        <ChartContainer className="h-56 w-full" config={config}>
-          <LineChart accessibilityLayer data={rows} margin={{ top: 20, right: 12 }}>
-            <CartesianGrid vertical={false} />
-            <XAxis
-              axisLine={false}
-              dataKey="date"
-              tickFormatter={(date: string) => m.seasonal.monthLabel(Number(date.slice(5, 7)))}
-              tickLine={false}
-              tickMargin={8}
-            />
-            <YAxis axisLine={false} domain={["auto", "auto"]} tickFormatter={formatValue} tickLine={false} width={64} />
-            <ChartTooltip
-              content={
-                <ChartTooltipContent
-                  formatter={(value, name, item) => (
-                    <ChartValue
-                      color={item.color}
-                      label={config[name as keyof typeof config].label}
-                      value={formatValue(Number(value))}
-                    />
-                  )}
-                />
-              }
-            />
-            <ReferenceLine
-              label={{ value: `${f.forecastLabel} →`, position: "insideTopLeft", dy: -20, fontSize: 11 }}
-              stroke="var(--border)"
-              x={lastDate}
-            />
-            <Line
-              isAnimationActive={false}
-              connectNulls
-              dataKey="actual"
-              dot={false}
-              stroke="var(--color-actual)"
-              strokeWidth={2}
-              type="linear"
-            />
-            <Line
-              isAnimationActive={false}
-              dataKey="forecast"
-              dot={false}
-              stroke="var(--color-forecast)"
-              strokeDasharray="5 4"
-              strokeWidth={2}
-              type="linear"
-            />
-          </LineChart>
-        </ChartContainer>
-      </CardContent>
-    </Card>
+        </>
+      }
+      title={`${title}（${f.marketLabel[market]}）`}
+    >
+      <ChartContainer className="h-56 w-full" config={config}>
+        <LineChart accessibilityLayer data={rows} margin={{ top: 20, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            axisLine={false}
+            dataKey="date"
+            tickFormatter={(date: string) => m.seasonal.monthLabel(Number(date.slice(5, 7)))}
+            tickLine={false}
+            tickMargin={8}
+          />
+          <YAxis axisLine={false} domain={["auto", "auto"]} tickFormatter={formatValue} tickLine={false} width={64} />
+          <ChartTooltip
+            content={
+              <ChartTooltipContent
+                formatter={(value, name, item) => (
+                  <ChartValue
+                    color={item.color}
+                    label={config[name as keyof typeof config].label}
+                    value={formatValue(Number(value))}
+                  />
+                )}
+              />
+            }
+          />
+          <ReferenceLine
+            label={{ value: `${f.forecastLabel} →`, position: "insideTopLeft", dy: -20, fontSize: 11 }}
+            stroke="var(--border)"
+            x={lastDate}
+          />
+          <Line
+            isAnimationActive={false}
+            connectNulls
+            dataKey="actual"
+            dot={false}
+            stroke="var(--color-actual)"
+            strokeWidth={2}
+            type="linear"
+          />
+          <Line
+            isAnimationActive={false}
+            dataKey="forecast"
+            dot={false}
+            stroke="var(--color-forecast)"
+            strokeDasharray="5 4"
+            strokeWidth={2}
+            type="linear"
+          />
+        </LineChart>
+      </ChartContainer>
+    </Panel>
   );
 }
 
@@ -136,23 +128,18 @@ export function PriceForecast({ history, forecast }: { history: PriceHistory; fo
 
   if (!priceForecast && !demandForecast) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{f.priceForecast}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <StateMessage
-            description={f.notEnoughDescription(forecast.availableMonths, forecast.requiredMonths)}
-            icon={ChartLine}
-            title={f.notEnough}
-          />
-        </CardContent>
-      </Card>
+      <Panel title={f.priceForecast}>
+        <StateMessage
+          description={f.notEnoughDescription(forecast.availableMonths, forecast.requiredMonths)}
+          icon={ChartLine}
+          title={f.notEnough}
+        />
+      </Panel>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
       {priceForecast ? (
         <ForecastCard
           actual={observations.map((point) => ({
