@@ -15,3 +15,12 @@ Seasonal Opportunity, Product Match, Profit Simulator 等）を追加・改変�
 商品画像・商品説明・価格データ・ブランド情報・販売サイトデータ等、UIテンプレートの
 MITライセンスとは別に、各データソースの利用規約・ライセンスを個別に確認する必要が
 あります（詳細: `docs/development_plan.md` セクション97参照）。
+
+## 開発用のスキル（`.claude/skills/`）
+
+画面づくりの指針として、次のスキルを同梱しています。アプリの動作には使いません。
+
+- プロジェクト: ibelick/skills（`baseline-ui`・`improve-ui`・`fixing-accessibility`・`fixing-motion-performance`）
+- 作者: Julien Thibeaut
+- リポジトリ: https://github.com/ibelick/skills （コミット `301548b`）
+- ライセンス: MIT License（`.claude/skills/LICENSE-ibelick-skills` 参照）

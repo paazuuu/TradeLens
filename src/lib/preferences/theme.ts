@@ -28,6 +28,14 @@ export const THEME_PRESET_OPTIONS = [
     },
   },
   {
+    label: ".NET Desktop",
+    value: "dotnet",
+    primary: {
+      light: "oklch(0.5328 0.1442 248.22)",
+      dark: "oklch(0.5374 0.1489 250.54)",
+    },
+  },
+  {
     label: "Soft Pop",
     value: "soft-pop",
     primary: {
