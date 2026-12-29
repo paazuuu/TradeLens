@@ -27,7 +27,7 @@ export function ThemeSwitcher() {
 
   return (
     <Button
-      size="icon"
+      size="icon-sm"
       variant="ghost"
       onClick={cycleTheme}
       aria-label={m.preferences.switchTheme(m.preferences[themeMode])}

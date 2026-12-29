@@ -21,15 +21,20 @@ export function NavMain() {
   const { setOpenMobile } = useSidebar();
 
   return sidebarItems.map((group) => (
-    <SidebarGroup key={group.id}>
-      <SidebarGroupLabel>{m.nav.groups[group.id]}</SidebarGroupLabel>
+    <SidebarGroup className="px-0 py-1 group-data-[collapsible=icon]:px-2" key={group.id}>
+      <SidebarGroupLabel className="h-7 px-3">{m.nav.groups[group.id]}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {group.items.map((item) => {
             const isActive = path === item.url || path.startsWith(`${item.url}/`);
             return (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton asChild isActive={isActive} tooltip={m.nav.items[item.id]}>
+                <SidebarMenuButton
+                  asChild
+                  className="px-3 data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground md:h-7"
+                  isActive={isActive}
+                  tooltip={m.nav.items[item.id]}
+                >
                   <Link
                     aria-current={isActive ? "page" : undefined}
                     href={item.url}

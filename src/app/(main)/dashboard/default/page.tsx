@@ -12,7 +12,7 @@ export default async function Page() {
   const dashboard = await getDashboard();
 
   return (
-    <div className="@container/main flex flex-col gap-4 md:gap-6">
+    <div className="@container/main flex flex-col gap-3">
       <PageHeader section="dashboard" />
       <CrossBorderKpis kpis={dashboard.kpis} />
       <TopOpportunities items={dashboard.topOpportunities} />

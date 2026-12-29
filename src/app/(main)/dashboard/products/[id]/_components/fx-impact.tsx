@@ -1,13 +1,15 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { ProductDetail } from "@/lib/api/types";
 import { describeRate } from "@/lib/exchange-rate";
 import { formatJpy, formatPercent } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/use-i18n";
 import { cn } from "@/lib/utils";
+
+import { DataGrid } from "../../../_components/data-grid";
+import { Panel } from "../../../_components/panel";
 
 /** 損益が逆転するレートを、今の損益と商流の向きに合わせて言葉にする。 */
 function breakEvenText({ bestDirection, breakEvenExchangeRate, economics }: ProductDetail, fx: Messages["fx"]): string {
@@ -25,43 +27,34 @@ export function FxImpact({ detail }: { detail: ProductDetail }) {
   if (detail.fxScenarios.length === 0) return null;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{fx.title}</CardTitle>
-        <CardDescription>
-          {fx.current}: {describeRate(detail.exchangeRate, m)}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{fx.change}</TableHead>
-              <TableHead className="text-right">{fx.oneYuan}</TableHead>
-              <TableHead className="text-right">{m.productDetail.estimatedProfit}</TableHead>
-              <TableHead className="text-right">{m.productDetail.margin}</TableHead>
+    <Panel
+      description={`${fx.current}: ${describeRate(detail.exchangeRate, m)}`}
+      flush
+      footer={<p className="text-pretty">{breakEvenText(detail, fx)}</p>}
+      title={fx.title}
+    >
+      <DataGrid>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{fx.change}</TableHead>
+            <TableHead className="text-right">{fx.oneYuan}</TableHead>
+            <TableHead className="text-right">{m.productDetail.estimatedProfit}</TableHead>
+            <TableHead className="text-right">{m.productDetail.margin}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {detail.fxScenarios.map((scenario) => (
+            <TableRow className={cn(scenario.changeRate === 0 && "bg-muted font-medium")} key={scenario.changeRate}>
+              <TableCell>{fx.changeLabel(Math.round(scenario.changeRate * 100))}</TableCell>
+              <TableCell className="text-right tabular-nums">{fx.yen(scenario.exchangeRate)}</TableCell>
+              <TableCell className={cn("text-right tabular-nums", scenario.estimatedProfit < 0 && "text-destructive")}>
+                {formatJpy(scenario.estimatedProfit)}
+              </TableCell>
+              <TableCell className="text-right tabular-nums">{formatPercent(scenario.marginRate)}</TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {detail.fxScenarios.map((scenario) => (
-              <TableRow
-                className={cn(scenario.changeRate === 0 && "bg-muted/50 font-medium")}
-                key={scenario.changeRate}
-              >
-                <TableCell>{fx.changeLabel(Math.round(scenario.changeRate * 100))}</TableCell>
-                <TableCell className="text-right tabular-nums">{fx.yen(scenario.exchangeRate)}</TableCell>
-                <TableCell
-                  className={cn("text-right tabular-nums", scenario.estimatedProfit < 0 && "text-destructive")}
-                >
-                  {formatJpy(scenario.estimatedProfit)}
-                </TableCell>
-                <TableCell className="text-right tabular-nums">{formatPercent(scenario.marginRate)}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        <p className="text-muted-foreground text-sm">{breakEvenText(detail, fx)}</p>
-      </CardContent>
-    </Card>
+          ))}
+        </TableBody>
+      </DataGrid>
+    </Panel>
   );
 }

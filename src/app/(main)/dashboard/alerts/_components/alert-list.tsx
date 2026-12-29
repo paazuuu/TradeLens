@@ -9,7 +9,6 @@ import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import type { Alert } from "@/lib/api/types";
 import { formatDate, formatJpy } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
@@ -17,6 +16,7 @@ import { useI18n } from "@/lib/i18n/use-i18n";
 import { cn } from "@/lib/utils";
 import { markAlertRead } from "@/server/actions";
 
+import { Panel } from "../../_components/panel";
 import { StateMessage } from "../../_components/state-message";
 
 function alertHeading(alert: Alert, m: Messages): string {
@@ -58,36 +58,34 @@ export function AlertList({ alerts, canMarkRead }: { alerts: Alert[]; canMarkRea
   }
 
   return (
-    <Card>
-      <CardContent>
-        <ul className="flex flex-col divide-y">
-          {alerts.map((alert) => {
-            const Icon = alert.kind === "season" ? SunSnow : Target;
-            return (
-              <li className="flex items-start gap-3 py-4 first:pt-0 last:pb-0" key={alert.id}>
-                <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                <div className={cn("flex min-w-0 flex-1 flex-col gap-1", alert.readAt && "text-muted-foreground")}>
-                  <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span>{alertHeading(alert, m)}</span>
-                    {alert.readAt ? null : <Badge>{m.alerts.unread}</Badge>}
-                  </div>
-                  <Link className="font-medium hover:underline" href={`/dashboard/products/${alert.productId}`}>
-                    {alert.productName}
-                  </Link>
-                  <p className="text-muted-foreground text-sm tabular-nums">{alertFacts(alert, m).join(" ・ ")}</p>
-                  <p className="text-muted-foreground text-xs">{m.alerts.notified(formatDate(alert.createdAt))}</p>
+    <Panel flush>
+      <ul className="flex flex-col divide-y">
+        {alerts.map((alert) => {
+          const Icon = alert.kind === "season" ? SunSnow : Target;
+          return (
+            <li className="flex items-start gap-3 px-3 py-2" key={alert.id}>
+              <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <div className={cn("flex min-w-0 flex-1 flex-col", alert.readAt && "text-muted-foreground")}>
+                <div className="flex flex-wrap items-center gap-2 text-sm">
+                  <span>{alertHeading(alert, m)}</span>
+                  {alert.readAt ? null : <Badge>{m.alerts.unread}</Badge>}
                 </div>
-                {canMarkRead && !alert.readAt ? (
-                  <Button disabled={isPending} onClick={() => markRead(alert.id)} size="sm" variant="ghost">
-                    <Check data-icon="inline-start" />
-                    {m.alerts.markRead}
-                  </Button>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
-      </CardContent>
-    </Card>
+                <Link className="font-medium hover:underline" href={`/dashboard/products/${alert.productId}`}>
+                  {alert.productName}
+                </Link>
+                <p className="text-muted-foreground text-sm tabular-nums">{alertFacts(alert, m).join(" ・ ")}</p>
+                <p className="text-muted-foreground text-xs">{m.alerts.notified(formatDate(alert.createdAt))}</p>
+              </div>
+              {canMarkRead && !alert.readAt ? (
+                <Button disabled={isPending} onClick={() => markRead(alert.id)} size="sm" variant="outline">
+                  <Check data-icon="inline-start" />
+                  {m.alerts.markRead}
+                </Button>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+    </Panel>
   );
 }

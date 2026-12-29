@@ -1,67 +1,82 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { MarketComparisonRow } from "@/lib/api/types";
 import { formatCount, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
 import { ChinaPrice } from "../../_components/china-price";
+import { DataGrid } from "../../_components/data-grid";
+import { DirectionLabel } from "../../_components/direction-label";
+import { Panel } from "../../_components/panel";
 
 export function MarketComparisonTable({ rows }: { rows: MarketComparisonRow[] }) {
   const { m } = useI18n();
+  const japan = m.labels.market.JP;
+  const china = m.labels.market.CN;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{m.markets.comparisonTitle}</CardTitle>
-      </CardHeader>
-      <CardContent className="px-0">
-        <div className="overflow-x-auto">
-          <Table className="**:data-[slot='table-cell']:px-4 **:data-[slot='table-head']:px-4">
-            <TableHeader className="border-t **:data-[slot='table-head']:h-11 **:data-[slot='table-head']:font-normal **:data-[slot='table-head']:text-foreground **:data-[slot='table-head']:text-sm">
-              <TableRow>
-                <TableHead>{m.markets.subCategory}</TableHead>
-                <TableHead className="text-right">{m.markets.products}</TableHead>
-                <TableHead className="text-right">🇯🇵 {m.opportunities.columns.japanPrice}</TableHead>
-                <TableHead className="text-right">🇨🇳 {m.opportunities.columns.chinaPrice}</TableHead>
-                <TableHead className="text-right">{m.productDetail.competitors}</TableHead>
-                <TableHead className="text-right">{m.productDetail.demand}</TableHead>
-                <TableHead>{m.opportunities.columns.direction}</TableHead>
-                <TableHead className="text-right">{m.analytics.avgScore}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody className="**:data-[slot='table-row']:border-border/50 **:data-[slot='table-cell']:py-3">
-              {rows.map((row) => (
-                <TableRow key={row.subCategory}>
-                  <TableCell className="font-medium">{row.subCategory}</TableCell>
-                  <TableCell className="text-right tabular-nums">{row.productCount}</TableCell>
-                  <TableCell className="text-right tabular-nums">{formatJpy(row.japan.avgPrice)}</TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    <ChinaPrice cny={row.china.avgPriceCny} yen={row.china.avgPrice} />
-                  </TableCell>
-                  <TableCell className="text-right text-muted-foreground text-xs tabular-nums">
-                    {m.markets.japanChinaHint(
-                      formatCount(row.japan.avgCompetitors),
-                      formatCount(row.china.avgCompetitors),
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right text-muted-foreground text-xs tabular-nums">
-                    {m.markets.japanChinaHint(formatCount(row.japan.avgDemand), formatCount(row.china.avgDemand))}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant="outline">
-                      {row.dominantDirection ? m.labels.directionShort[row.dominantDirection] : m.markets.bidirectional}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">{row.avgScore}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      </CardContent>
-    </Card>
+    <Panel flush title={m.markets.comparisonTitle}>
+      <DataGrid>
+        <TableHeader>
+          <TableRow>
+            <TableHead rowSpan={2}>{m.markets.subCategory}</TableHead>
+            <TableHead className="text-right" rowSpan={2}>
+              {m.markets.products}
+            </TableHead>
+            <TableHead className="text-right" rowSpan={2}>
+              {m.analytics.avgScore}
+            </TableHead>
+            <TableHead rowSpan={2}>{m.opportunities.columns.direction}</TableHead>
+            <TableHead className="border-b text-center" colSpan={2} scope="colgroup">
+              {m.markets.avgPrice}
+            </TableHead>
+            <TableHead className="border-b text-center" colSpan={2} scope="colgroup">
+              {m.productDetail.competitors}
+            </TableHead>
+            <TableHead className="border-b text-center" colSpan={2} scope="colgroup">
+              {m.productDetail.demand}
+            </TableHead>
+          </TableRow>
+          <TableRow>
+            {["price", "competitors", "demand"].flatMap((group) => [
+              <TableHead className="text-right" key={`${group}-jp`}>
+                {japan}
+              </TableHead>,
+              <TableHead className="text-right" key={`${group}-cn`}>
+                {china}
+              </TableHead>,
+            ])}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.subCategory}>
+              <TableCell className="font-medium">{row.subCategory}</TableCell>
+              <TableCell className="text-right tabular-nums">{row.productCount}</TableCell>
+              <TableCell className="text-right font-semibold tabular-nums">{row.avgScore}</TableCell>
+              <TableCell>
+                {row.dominantDirection ? (
+                  <DirectionLabel
+                    direction={row.dominantDirection}
+                    label={m.labels.directionShort[row.dominantDirection]}
+                  />
+                ) : (
+                  m.markets.bidirectional
+                )}
+              </TableCell>
+              <TableCell className="text-right tabular-nums">{formatJpy(row.japan.avgPrice)}</TableCell>
+              <TableCell className="text-right tabular-nums">
+                <ChinaPrice cny={row.china.avgPriceCny} yen={row.china.avgPrice} />
+              </TableCell>
+              <TableCell className="text-right tabular-nums">{formatCount(row.japan.avgCompetitors)}</TableCell>
+              <TableCell className="text-right tabular-nums">{formatCount(row.china.avgCompetitors)}</TableCell>
+              <TableCell className="text-right tabular-nums">{formatCount(row.japan.avgDemand)}</TableCell>
+              <TableCell className="text-right tabular-nums">{formatCount(row.china.avgDemand)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </DataGrid>
+    </Panel>
   );
 }

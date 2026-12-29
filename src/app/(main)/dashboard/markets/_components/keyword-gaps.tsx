@@ -1,22 +1,25 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { KeywordGap } from "@/lib/api/types";
 import { useI18n } from "@/lib/i18n/use-i18n";
+import { cn } from "@/lib/utils";
 
-function biasClass(bias: KeywordGap["bias"]): string {
-  if (bias === "jp") return "border-blue-700/25 text-blue-700 dark:border-blue-300/25 dark:text-blue-300";
-  if (bias === "cn") return "border-rose-700/25 text-rose-700 dark:border-rose-300/25 dark:text-rose-300";
-  return "text-muted-foreground";
-}
+import { DataGrid } from "../../_components/data-grid";
+import { Panel } from "../../_components/panel";
+
+const BIAS_CLASS: Record<KeywordGap["bias"], string> = {
+  jp: "text-blue-700 dark:text-blue-300",
+  cn: "text-rose-700 dark:text-rose-300",
+  balanced: "text-muted-foreground",
+};
 
 /** 強度を細いバーで示す（幅は 0-100%）。 */
-function StrengthBar({ value, color }: { value: number; color: string }) {
+function StrengthBar({ value, className }: { value: number; className: string }) {
   return (
-    <div className="flex items-center justify-end gap-2">
-      <div className="h-1.5 w-16 overflow-hidden rounded-full bg-muted">
-        <div className={color} style={{ width: `${value}%`, height: "100%" }} />
+    <div className="flex items-center gap-2">
+      <div className="h-2 min-w-16 flex-1 bg-muted">
+        <div className={cn("h-full", className)} style={{ width: `${value}%` }} />
       </div>
       <span className="w-7 text-right tabular-nums">{value}</span>
     </div>
@@ -29,45 +32,35 @@ export function KeywordGaps({ gaps }: { gaps: KeywordGap[] }) {
   const k = m.keywords;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{k.title}</CardTitle>
-        <CardDescription>{k.description}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{k.keyword}</TableHead>
-                <TableHead className="text-right">{k.products}</TableHead>
-                <TableHead className="text-right">{k.jpStrength}</TableHead>
-                <TableHead className="text-right">{k.cnStrength}</TableHead>
-                <TableHead className="text-right">{k.gap}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {gaps.map((gap) => (
-                <TableRow key={gap.keyword}>
-                  <TableCell className="font-medium">{gap.keyword}</TableCell>
-                  <TableCell className="text-right tabular-nums">{gap.productCount}</TableCell>
-                  <TableCell>
-                    <StrengthBar color="bg-blue-600 dark:bg-blue-500" value={gap.jpStrength} />
-                  </TableCell>
-                  <TableCell>
-                    <StrengthBar color="bg-rose-600 dark:bg-rose-500" value={gap.cnStrength} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <span className={`rounded-full border px-2 py-0.5 text-xs tabular-nums ${biasClass(gap.bias)}`}>
-                      {gap.gap > 0 ? `+${gap.gap}` : gap.gap} ・ {k.bias[gap.bias]}
-                    </span>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-      </CardContent>
-    </Card>
+    <Panel description={k.description} flush title={k.title}>
+      <DataGrid>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{k.keyword}</TableHead>
+            <TableHead className="text-right">{k.products}</TableHead>
+            <TableHead className="w-1/4">{k.jpStrength}</TableHead>
+            <TableHead className="w-1/4">{k.cnStrength}</TableHead>
+            <TableHead className="text-right">{k.gap}</TableHead>
+            <TableHead>{k.advantage}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {gaps.map((gap) => (
+            <TableRow key={gap.keyword}>
+              <TableCell className="font-medium">{gap.keyword}</TableCell>
+              <TableCell className="text-right tabular-nums">{gap.productCount}</TableCell>
+              <TableCell>
+                <StrengthBar className="bg-blue-600 dark:bg-blue-500" value={gap.jpStrength} />
+              </TableCell>
+              <TableCell>
+                <StrengthBar className="bg-rose-600 dark:bg-rose-500" value={gap.cnStrength} />
+              </TableCell>
+              <TableCell className="text-right tabular-nums">{gap.gap > 0 ? `+${gap.gap}` : gap.gap}</TableCell>
+              <TableCell className={BIAS_CLASS[gap.bias]}>{k.bias[gap.bias]}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </DataGrid>
+    </Panel>
   );
 }

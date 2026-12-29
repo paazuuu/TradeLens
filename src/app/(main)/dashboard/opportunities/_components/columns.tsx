@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { Badge } from "@/components/ui/badge";
 import type { Opportunity, RiskLevel } from "@/lib/api/types";
 import type { DataTableFeatures } from "@/lib/data-table-features";
 import { formatJpy, formatPercent } from "@/lib/format";
@@ -10,31 +9,24 @@ import type { Messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
 
 import { ChinaPrice } from "../../_components/china-price";
-import { DirectionBadge } from "../../_components/direction-badge";
+import { DirectionLabel } from "../../_components/direction-label";
 
-function RiskBadge({ risk, label }: { risk: RiskLevel; label: string }) {
-  if (risk === "Low") {
-    return (
-      <Badge
-        className="border-green-700/25 text-green-700 dark:border-green-300/25 dark:text-green-300"
-        variant="outline"
-      >
-        {label}
-      </Badge>
-    );
-  }
-  if (risk === "High") {
-    return <Badge variant="destructive">{label}</Badge>;
-  }
-  return (
-    <Badge
-      className="border-yellow-700/25 text-yellow-700 dark:border-yellow-300/25 dark:text-yellow-300"
-      variant="outline"
-    >
-      {label}
-    </Badge>
-  );
-}
+const RISK_CLASS: Record<RiskLevel, string> = {
+  Low: "text-green-700 dark:text-green-300",
+  Medium: "text-yellow-700 dark:text-yellow-300",
+  High: "font-semibold text-destructive",
+};
+
+/** 右寄せにする数値の列。 */
+export const NUMERIC_COLUMNS: ReadonlySet<string> = new Set([
+  "rank",
+  "score",
+  "japanPrice",
+  "chinaPrice",
+  "priceGapRate",
+  "estimatedProfit",
+  "marginRate",
+]);
 
 /** 有望とみなすスコア。バックエンドの PROMISING_SCORE と同じ。 */
 const PROMISING_SCORE = 60;
@@ -46,11 +38,12 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
   return [
     {
       id: "rank",
-      header: () => <div className="w-10 text-muted-foreground">#</div>,
-      cell: ({ row, table }) => {
-        const rank = table.getSortedRowModel().rows.findIndex((r) => r.id === row.id) + 1;
-        return <div className="w-10 text-muted-foreground tabular-nums">{rank}</div>;
-      },
+      header: "#",
+      cell: ({ row, table }) => (
+        <span className="text-muted-foreground">
+          {table.getSortedRowModel().rows.findIndex((r) => r.id === row.id) + 1}
+        </span>
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -58,8 +51,8 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
       accessorKey: "name",
       header: c.product,
       cell: ({ row }) => (
-        <Link className="flex flex-col gap-0.5 hover:underline" href={`/dashboard/products/${row.original.id}`}>
-          <span className="font-medium leading-none">{row.original.name}</span>
+        <Link className="flex flex-col hover:underline" href={`/dashboard/products/${row.original.id}`}>
+          <span className="font-medium">{row.original.name}</span>
           <span className="text-muted-foreground text-xs">
             {row.original.brand} ・ {row.original.subCategory}
             {row.original.isDemo ? ` ・ ${m.demo.badge}` : null}
@@ -70,25 +63,20 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
     },
     {
       accessorKey: "score",
-      header: () => <div className="w-16 text-right">{c.score}</div>,
+      header: c.score,
       cell: ({ row }) => (
-        <div className="w-16 text-right">
-          <span
-            className={cn(
-              "font-semibold tabular-nums",
-              row.original.score >= PROMISING_SCORE && "text-green-700 dark:text-green-300",
-            )}
-          >
-            {row.original.score}
-          </span>
-        </div>
+        <span
+          className={cn("font-semibold", row.original.score >= PROMISING_SCORE && "text-green-700 dark:text-green-300")}
+        >
+          {row.original.score}
+        </span>
       ),
     },
     {
       accessorKey: "bestDirection",
       header: c.direction,
       cell: ({ row }) => (
-        <DirectionBadge
+        <DirectionLabel
           direction={row.original.bestDirection}
           label={m.labels.directionShort[row.original.bestDirection]}
         />
@@ -96,56 +84,46 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
       filterFn: (row, _columnId, value) => value === "All" || row.original.bestDirection === value,
     },
     {
-      accessorKey: "japanPrice",
-      header: () => <div className="w-24 text-right">{c.japanPrice}</div>,
-      cell: ({ row }) => <div className="w-24 text-right tabular-nums">{formatJpy(row.original.japanPrice)}</div>,
-    },
-    {
-      accessorKey: "chinaPrice",
-      header: () => <div className="w-24 text-right">{c.chinaPrice}</div>,
-      cell: ({ row }) => (
-        <div className="w-24 text-right tabular-nums">
-          <ChinaPrice cny={row.original.chinaPriceCny} yen={row.original.chinaPrice} />
-        </div>
-      ),
-    },
-    {
-      accessorKey: "priceGapRate",
-      header: () => <div className="w-20 text-right">{c.priceGap}</div>,
-      cell: ({ row }) => <div className="w-20 text-right tabular-nums">{formatPercent(row.original.priceGapRate)}</div>,
-    },
-    {
       accessorKey: "estimatedProfit",
-      header: () => <div className="w-24 text-right">{c.profit}</div>,
-      cell: ({ row }) => (
-        <div className="w-24 text-right font-medium tabular-nums">{formatJpy(row.original.estimatedProfit)}</div>
-      ),
+      header: c.profit,
+      cell: ({ row }) => formatJpy(row.original.estimatedProfit),
     },
     {
       accessorKey: "marginRate",
-      header: () => <div className="w-20 text-right">{c.margin}</div>,
-      cell: ({ row }) => <div className="w-20 text-right tabular-nums">{formatPercent(row.original.marginRate)}</div>,
+      header: c.margin,
+      cell: ({ row }) => formatPercent(row.original.marginRate),
+    },
+    {
+      accessorKey: "japanPrice",
+      header: c.japanPrice,
+      cell: ({ row }) => formatJpy(row.original.japanPrice),
+    },
+    {
+      accessorKey: "chinaPrice",
+      header: c.chinaPrice,
+      cell: ({ row }) => <ChinaPrice cny={row.original.chinaPriceCny} yen={row.original.chinaPrice} />,
+    },
+    {
+      accessorKey: "priceGapRate",
+      header: c.priceGap,
+      cell: ({ row }) => formatPercent(row.original.priceGapRate),
     },
     {
       accessorKey: "seasonality",
-      header: () => <div className="w-16">{c.season}</div>,
-      cell: ({ row }) => <div className="w-16 text-muted-foreground">{m.labels.season[row.original.seasonality]}</div>,
+      header: c.season,
+      cell: ({ row }) => m.labels.season[row.original.seasonality],
     },
     {
       accessorKey: "risk",
-      header: () => <div className="w-16">{c.risk}</div>,
-      cell: ({ row }) => (
-        <div className="w-16">
-          <RiskBadge risk={row.original.risk} label={m.labels.risk[row.original.risk]} />
-        </div>
-      ),
+      header: c.risk,
+      cell: ({ row }) => <span className={RISK_CLASS[row.original.risk]}>{m.labels.risk[row.original.risk]}</span>,
     },
     {
       accessorKey: "matchConfidence",
-      header: () => <div className="w-28">{c.match}</div>,
+      header: c.match,
       cell: ({ row }) => (
-        <div className="flex w-28 flex-col gap-0.5">
-          <span className="text-xs leading-none">{m.labels.matchType[row.original.matchType]}</span>
+        <div className="flex flex-col">
+          <span>{m.labels.matchType[row.original.matchType]}</span>
           {row.original.matchConfidence === null ? null : (
             <span className="text-muted-foreground text-xs tabular-nums">
               {c.confidence(row.original.matchConfidence)}

@@ -12,7 +12,7 @@ export default async function Page() {
   const { markets, keywords } = await getMarkets();
 
   return (
-    <div className="@container/main flex flex-col gap-4 md:gap-6">
+    <div className="@container/main flex flex-col gap-3">
       <PageHeader section="markets" />
       <MarketOverview exchangeRate={markets.exchangeRate} overview={markets.overview} />
       <MarketComparisonTable rows={markets.comparison} />

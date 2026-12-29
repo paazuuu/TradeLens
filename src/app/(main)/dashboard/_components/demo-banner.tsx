@@ -12,8 +12,8 @@ export function DemoBanner({ generatedAt }: { generatedAt?: string }) {
   const { m } = useI18n();
 
   return (
-    <aside className="flex items-start gap-2 border-b bg-muted px-4 py-2 text-sm lg:px-6">
-      <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0" />
+    <aside className="flex items-start gap-2 border-b bg-card px-3 py-1.5 text-xs">
+      <FlaskConical aria-hidden className="size-4 shrink-0" />
       <p className="text-muted-foreground">
         {generatedAt ? (
           <>

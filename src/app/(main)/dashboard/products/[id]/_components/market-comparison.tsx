@@ -1,89 +1,85 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { ReactNode } from "react";
+
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { MarketSnapshot, ProductDetail } from "@/lib/api/types";
-import { formatCny, formatCount, formatDate, formatJpy, formatPercent } from "@/lib/format";
+import { formatCount, formatDate, formatJpy } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
-function MarketCard({
-  market,
-  snapshot,
-  isSellSide,
-}: {
-  market: "JP" | "CN";
-  snapshot: MarketSnapshot;
-  isSellSide: boolean;
-}) {
-  const { m } = useI18n();
-  const p = m.productDetail;
-  const rows = [
-    // 現地通貨を主に見せ、円は換算した目安として添える。
-    ...(snapshot.originalCny
-      ? [
-          { label: p.salesPrice, value: formatCny(snapshot.originalCny) },
-          { label: p.yenEquivalent, value: `≈${formatJpy(snapshot.price)}` },
-        ]
-      : [{ label: p.salesPrice, value: formatJpy(snapshot.price) }]),
-    { label: p.competitors, value: formatCount(snapshot.competitors) },
-    { label: p.demand, value: snapshot.demandIndex === null ? "—" : `${snapshot.demandIndex}/100` },
-    { label: p.reviews, value: formatCount(snapshot.reviewCount) },
-  ];
+import { ChinaPrice } from "../../../_components/china-price";
+import { DataGrid } from "../../../_components/data-grid";
+import { Panel } from "../../../_components/panel";
 
+function Source({ snapshot }: { snapshot: MarketSnapshot }) {
+  if (!snapshot.source) return "—";
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">{market === "JP" ? p.japanMarket : p.chinaMarket}</CardTitle>
-        <CardAction>
-          <Badge variant={isSellSide ? "default" : "outline"}>{isSellSide ? p.sellSide : p.buySide}</Badge>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {rows.map((row) => (
-          <div className="flex items-center justify-between text-sm" key={row.label}>
-            <span className="text-muted-foreground">{row.label}</span>
-            <span className="font-medium tabular-nums">{row.value}</span>
-          </div>
-        ))}
-        {snapshot.source ? (
-          <div className="flex items-center justify-between gap-4 border-t pt-3 text-muted-foreground text-sm">
-            <span className="shrink-0">{p.priceSource}</span>
-            <span className="min-w-0 break-words text-right">
-              {snapshot.sourceUrl ? (
-                <a
-                  className="underline underline-offset-4 hover:text-foreground"
-                  href={snapshot.sourceUrl}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  {snapshot.source}
-                </a>
-              ) : (
-                snapshot.source
-              )}
-              {snapshot.checkedAt ? ` ・ ${formatDate(snapshot.checkedAt)}` : null}
-            </span>
-          </div>
-        ) : null}
-      </CardContent>
-    </Card>
+    <span className="flex flex-col items-end">
+      {snapshot.sourceUrl ? (
+        <a
+          className="break-words underline underline-offset-4"
+          href={snapshot.sourceUrl}
+          rel="noreferrer"
+          target="_blank"
+        >
+          {snapshot.source}
+        </a>
+      ) : (
+        <span className="break-words">{snapshot.source}</span>
+      )}
+      {snapshot.checkedAt ? (
+        <span className="text-muted-foreground text-xs tabular-nums">{formatDate(snapshot.checkedAt)}</span>
+      ) : null}
+    </span>
   );
 }
 
+/** 日中の数値を同じ行に並べて比べる。 */
 export function MarketComparison({ detail }: { detail: ProductDetail }) {
   const { m } = useI18n();
+  const p = m.productDetail;
+  const { japan, china } = detail;
   const sellsInJapan = detail.bestDirection === "CN_TO_JP";
+  const demand = (index: number | null) => (index === null ? "—" : `${index}/100`);
+
+  const rows: { label: string; japan: ReactNode; china: ReactNode }[] = [
+    {
+      label: p.salesPrice,
+      japan: formatJpy(japan.price),
+      china: <ChinaPrice cny={china.originalCny} yen={china.price} />,
+    },
+    { label: p.competitors, japan: formatCount(japan.competitors), china: formatCount(china.competitors) },
+    { label: p.demand, japan: demand(japan.demandIndex), china: demand(china.demandIndex) },
+    { label: p.reviews, japan: formatCount(japan.reviewCount), china: formatCount(china.reviewCount) },
+    ...(japan.source || china.source
+      ? [{ label: p.priceSource, japan: <Source snapshot={japan} />, china: <Source snapshot={china} /> }]
+      : []),
+  ];
 
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-muted-foreground text-sm">
-        {m.opportunities.columns.priceGap}{" "}
-        <span className="font-medium text-foreground tabular-nums">{formatPercent(detail.priceGapRate)}</span>
-      </p>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-        <MarketCard isSellSide={sellsInJapan} market="JP" snapshot={detail.japan} />
-        <MarketCard isSellSide={!sellsInJapan} market="CN" snapshot={detail.china} />
-      </div>
-    </div>
+    <Panel flush title={p.marketsTitle}>
+      <DataGrid className="table-fixed">
+        <TableHeader>
+          <TableRow>
+            <TableHead className="w-1/4">{p.item}</TableHead>
+            <TableHead className="text-right">
+              {p.japanMarket}（{sellsInJapan ? p.sellSide : p.buySide}）
+            </TableHead>
+            <TableHead className="text-right">
+              {p.chinaMarket}（{sellsInJapan ? p.buySide : p.sellSide}）
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.label}>
+              <TableCell className="whitespace-normal text-muted-foreground">{row.label}</TableCell>
+              <TableCell className="whitespace-normal text-right tabular-nums">{row.japan}</TableCell>
+              <TableCell className="whitespace-normal text-right tabular-nums">{row.china}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </DataGrid>
+    </Panel>
   );
 }

@@ -34,22 +34,22 @@ export default async function Page({ params }: PageProps) {
   const { detail, history, forecast, oem, similar, reviews } = product;
 
   return (
-    <div className="@container/main flex flex-col gap-4 md:gap-6">
+    <div className="@container/main flex flex-col gap-3">
       <ProductHeader detail={detail} />
-      <MarketComparison detail={detail} />
-      <div className="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-2">
-        <ProfitSimulator detail={detail} key={detail.id} />
-        <div className="flex flex-col gap-4 md:gap-6">
+      <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-3">
+          <MarketComparison detail={detail} />
           <FxImpact detail={detail} />
           <Rationale detail={detail} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <ProfitSimulator detail={detail} key={detail.id} />
+          <OemAnalysis analysis={oem} />
         </div>
       </div>
       <PriceHistoryChart history={history} />
       <PriceForecast forecast={forecast} history={history} />
-      <div className="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-2">
-        <OemAnalysis analysis={oem} />
-        <ReviewAnalysis analysis={reviews} />
-      </div>
+      <ReviewAnalysis analysis={reviews} />
       <SimilarProducts items={similar} />
     </div>
   );
