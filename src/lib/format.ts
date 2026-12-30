@@ -5,6 +5,11 @@ export function formatJpy(value: number): string {
   return jpyFormatter.format(value);
 }
 
+/** 予測との差のように、向きが大事な金額。プラスも「+￥1,200」と示す。 */
+export function formatJpyDifference(value: number): string {
+  return value > 0 ? `+${formatJpy(value)}` : formatJpy(value);
+}
+
 const cnyFormatter = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
 
 /** 人民元の金額を「18.5元」形式にする。 */

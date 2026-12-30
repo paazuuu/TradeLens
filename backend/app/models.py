@@ -7,9 +7,9 @@ AI 生成値と取得値を区別できるようにする（原則: セクショ
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
-from sqlalchemy import JSON, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, BigInteger, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -160,6 +160,31 @@ class Watchlist(Base, TimestampMixin):
     kind: Mapped[str] = mapped_column(String(16), nullable=False)  # category / product
     value: Mapped[str] = mapped_column(String(400), nullable=False)  # カテゴリー名 / product_id
     monitor_frequency: Mapped[str] = mapped_column(String(16), nullable=False, default="weekly")
+
+
+class Trade(Base, TimestampMixin):
+    """実際の仕入れと販売。planned_* は記録した時点の予測で、後から計算し直さない。"""
+
+    __tablename__ = "trades"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    product_id: Mapped[str] = mapped_column(ForeignKey("products.id"), nullable=False)
+    direction: Mapped[str] = mapped_column(String(16), nullable=False)
+    purchased_on: Mapped[date] = mapped_column(Date, nullable=False)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit_cost: Mapped[float] = mapped_column(Float, nullable=False)  # 仕入れた国の通貨
+    exchange_rate: Mapped[float] = mapped_column(Float, nullable=False)  # 1 元あたりの円
+    sold_quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    sales_total: Mapped[float] = mapped_column(Float, nullable=False)  # 売った国の通貨
+    costs_total: Mapped[int | None] = mapped_column(BigInteger)  # 円。None は未入力
+    closed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    note: Mapped[str] = mapped_column(String(500), nullable=False)
+    planned_sell_price: Mapped[int] = mapped_column(Integer, nullable=False)
+    planned_purchase_price: Mapped[int] = mapped_column(Integer, nullable=False)
+    planned_costs: Mapped[int] = mapped_column(Integer, nullable=False)
+    planned_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    planned_verdict: Mapped[str] = mapped_column(String(16), nullable=False)
 
 
 class UserSetting(Base):

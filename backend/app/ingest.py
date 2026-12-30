@@ -12,7 +12,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from .catalog import DEMO_SOURCE
-from .models import Alert, Category, ExchangeRate, MarketPrice, PriceHistory, Product, Watchlist
+from .models import Alert, Category, ExchangeRate, MarketPrice, PriceHistory, Product, Trade, Watchlist
 from .repository import UNKNOWN_CONFIDENCE, current_exchange_rate
 from .schemas import ExchangeRateSource, IngestResponse, MarketPriceInput, ProductImport
 
@@ -126,12 +126,13 @@ def import_products(
 
 
 def delete_demo_products(session: Session) -> int:
-    """架空のデモ商品を、履歴・アラート・ウォッチリストの登録ごと削除する。"""
+    """架空のデモ商品を、履歴・アラート・ウォッチリストの登録・実績の記録ごと削除する。"""
     demo_ids = list(session.scalars(select(Product.id).where(Product.source == DEMO_SOURCE)))
     if not demo_ids:
         return 0
     session.execute(delete(Alert).where(Alert.product_id.in_(demo_ids)))
     session.execute(delete(Watchlist).where(Watchlist.kind == "product", Watchlist.value.in_(demo_ids)))
+    session.execute(delete(Trade).where(Trade.product_id.in_(demo_ids)))
     session.execute(delete(PriceHistory).where(PriceHistory.product_id.in_(demo_ids)))
     session.execute(delete(MarketPrice).where(MarketPrice.product_id.in_(demo_ids)))
     session.execute(delete(Product).where(Product.id.in_(demo_ids)))

@@ -53,6 +53,14 @@ export type Alert = Schemas["AlertOut"];
 export type UserSettings = Required<Schemas["UserSettingsIn"]>;
 export type SettingsDefaults = Schemas["SettingsDefaults"];
 export type ExchangeRateInfo = Schemas["ExchangeRateInfo"];
+/** 入力の既定値がある項目も、応答では必ず埋まっている。 */
+export type Trade = Required<Schemas["TradeOut"]>;
+export type TradeReport = Omit<Schemas["TradeReport"], "trades"> & { trades: Trade[] };
+export type TradeSummary = Schemas["TradeSummary"];
+export type TradeStatus = Schemas["TradeStatus"];
+export type TradeCause = Schemas["TradeCause"];
+export type TradeInput = Required<Schemas["TradeInput"]>;
+export type TradeCreate = Required<Schemas["TradeCreate"]>;
 export type CsvImportResult = Schemas["CsvImportResult"];
 export type CsvErrorCode = Schemas["CsvErrorCode"];
 export type SettingsView = { settings: UserSettings; defaults: SettingsDefaults };

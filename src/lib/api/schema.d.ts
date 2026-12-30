@@ -91,6 +91,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/trades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Trades */
+        get: operations["list_trades"];
+        put?: never;
+        /** Add Trade */
+        post: operations["add_trade"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trades/{trade_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Update Trade
+         * @description 商品と向きは変えられない。予測が別のものになるため、削除して記録し直す。
+         */
+        put: operations["update_trade"];
+        post?: never;
+        /** Delete Trade */
+        delete: operations["delete_trade"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/opportunities": {
         parameters: {
             query?: never;
@@ -1644,10 +1683,232 @@ export interface components {
             buyCheck: components["schemas"]["BuyCheck"];
         };
         /**
+         * TradeCause
+         * @description 予測との差が生まれた場所。
+         * @enum {string}
+         */
+        TradeCause: "purchasePrice" | "sellPrice" | "costs" | "unsold";
+        /** TradeCreate */
+        TradeCreate: {
+            /**
+             * Purchasedon
+             * Format: date
+             */
+            purchasedOn: string;
+            /** Quantity */
+            quantity: number;
+            /** Unitcost */
+            unitCost: number;
+            /** Exchangerate */
+            exchangeRate: number;
+            /**
+             * Soldquantity
+             * @default 0
+             */
+            soldQuantity: number;
+            /**
+             * Salestotal
+             * @default 0
+             */
+            salesTotal: number;
+            /** Coststotal */
+            costsTotal?: number | null;
+            /**
+             * Closed
+             * @default false
+             */
+            closed: boolean;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Productid */
+            productId: string;
+            direction: components["schemas"]["TradeDirection"];
+        };
+        /**
          * TradeDirection
          * @enum {string}
          */
         TradeDirection: "JP_TO_CN" | "CN_TO_JP";
+        /**
+         * TradeEffects
+         * @description 予測との差の内訳（円）。項目は TradeCause と同じ。
+         */
+        TradeEffects: {
+            /** Purchaseprice */
+            purchasePrice: number;
+            /** Sellprice */
+            sellPrice: number;
+            /** Costs */
+            costs: number;
+            /** Unsold */
+            unsold: number;
+        };
+        /**
+         * TradeInput
+         * @description 1 回の仕入れ。仕入単価は仕入れた国の通貨、売上は売った国の通貨、費用は円。
+         */
+        TradeInput: {
+            /**
+             * Purchasedon
+             * Format: date
+             */
+            purchasedOn: string;
+            /** Quantity */
+            quantity: number;
+            /** Unitcost */
+            unitCost: number;
+            /** Exchangerate */
+            exchangeRate: number;
+            /**
+             * Soldquantity
+             * @default 0
+             */
+            soldQuantity: number;
+            /**
+             * Salestotal
+             * @default 0
+             */
+            salesTotal: number;
+            /** Coststotal */
+            costsTotal?: number | null;
+            /**
+             * Closed
+             * @default false
+             */
+            closed: boolean;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** TradeOut */
+        TradeOut: {
+            /**
+             * Purchasedon
+             * Format: date
+             */
+            purchasedOn: string;
+            /** Quantity */
+            quantity: number;
+            /** Unitcost */
+            unitCost: number;
+            /** Exchangerate */
+            exchangeRate: number;
+            /**
+             * Soldquantity
+             * @default 0
+             */
+            soldQuantity: number;
+            /**
+             * Salestotal
+             * @default 0
+             */
+            salesTotal: number;
+            /** Coststotal */
+            costsTotal?: number | null;
+            /**
+             * Closed
+             * @default false
+             */
+            closed: boolean;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Id */
+            id: number;
+            /** Productid */
+            productId: string;
+            /** Productname */
+            productName: string;
+            direction: components["schemas"]["TradeDirection"];
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            plan: components["schemas"]["TradePlan"];
+            status: components["schemas"]["TradeStatus"];
+            /** Balance */
+            balance: number;
+            result: components["schemas"]["TradeResult"] | null;
+        };
+        /**
+         * TradePlan
+         * @description 記録した時点の、1 個あたりの予測（円）。後から価格や計算条件が変わっても書き換えない。
+         */
+        TradePlan: {
+            /** Sellprice */
+            sellPrice: number;
+            /** Purchaseprice */
+            purchasePrice: number;
+            /** Costs */
+            costs: number;
+            /** Profit */
+            profit: number;
+            /** Score */
+            score: number;
+            verdict: components["schemas"]["BuyVerdict"];
+        };
+        /** TradeReport */
+        TradeReport: {
+            /** Trades */
+            trades: components["schemas"]["TradeOut"][];
+            summary: components["schemas"]["TradeSummary"];
+            exchangeRate: components["schemas"]["ExchangeRateInfo"];
+        };
+        /**
+         * TradeResult
+         * @description 売り終えた仕入れの損益（円）。effects の合計は difference と一致する。
+         */
+        TradeResult: {
+            /** Profit */
+            profit: number;
+            /** Plannedprofit */
+            plannedProfit: number;
+            /** Difference */
+            difference: number;
+            effects: components["schemas"]["TradeEffects"];
+            mainCause: components["schemas"]["TradeCause"] | null;
+        };
+        /**
+         * TradeStatus
+         * @enum {string}
+         */
+        TradeStatus: "selling" | "costsMissing" | "finished";
+        /**
+         * TradeSummary
+         * @description 売り終えて費用もわかっている仕入れの集計。ずれは予測を 0 とした比率。
+         */
+        TradeSummary: {
+            /** Finished */
+            finished: number;
+            /** Selling */
+            selling: number;
+            /** Costsmissing */
+            costsMissing: number;
+            /** Profit */
+            profit: number;
+            /** Plannedprofit */
+            plannedProfit: number;
+            /** Unrecovered */
+            unrecovered: number;
+            /** Purchasepricegap */
+            purchasePriceGap: number | null;
+            /** Sellpricegap */
+            sellPriceGap: number | null;
+            /** Costsgap */
+            costsGap: number | null;
+            /** Unsoldrate */
+            unsoldRate: number | null;
+            /** Byverdict */
+            byVerdict: components["schemas"]["VerdictResult"][];
+        };
         /** UserOut */
         UserOut: {
             /** Id */
@@ -1695,6 +1956,21 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /**
+         * VerdictResult
+         * @description 仕入れの判定ごとの結果。判定が当たっているかを見る。
+         */
+        VerdictResult: {
+            verdict: components["schemas"]["BuyVerdict"];
+            /** Trades */
+            trades: number;
+            /** Profitable */
+            profitable: number;
+            /** Plannedprofit */
+            plannedProfit: number;
+            /** Profit */
+            profit: number;
         };
         /** WatchlistCreate */
         WatchlistCreate: {
@@ -1901,6 +2177,123 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SettingsOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_trades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeReport"];
+                };
+            };
+        };
+    };
+    add_trade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TradeCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_trade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                trade_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TradeInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_trade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                trade_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

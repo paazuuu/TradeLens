@@ -6,6 +6,7 @@ import {
   Globe2,
   LayoutDashboard,
   type LucideIcon,
+  NotebookPen,
   PackageSearch,
   Search,
   SlidersHorizontal,
@@ -21,6 +22,7 @@ export type NavItemId =
   | "seasonal"
   | "markets"
   | "analytics"
+  | "trades"
   | "watchlists"
   | "alerts"
   | "import"
@@ -54,6 +56,7 @@ export const sidebarItems: NavGroup[] = [
   {
     id: "workspace",
     items: [
+      { id: "trades", url: "/dashboard/trades", icon: NotebookPen },
       { id: "watchlists", url: "/dashboard/watchlists", icon: Bell },
       { id: "alerts", url: "/dashboard/alerts", icon: BellRing },
       { id: "import", url: "/dashboard/import", icon: FileUp },

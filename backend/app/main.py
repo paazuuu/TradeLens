@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.routing import APIRoute
 
 from . import scheduler
-from .api import agents, auth, catalog, ops, workspace
+from .api import agents, auth, catalog, ops, trades, workspace
 from .api.deps import require_access
 from .config import config
 from .db import SessionLocal, init_db
@@ -47,7 +47,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-for module in (workspace, catalog, agents):
+for module in (workspace, trades, catalog, agents):
     app.include_router(module.router, dependencies=[Depends(require_access)])
 # 認証は入口なので常に開いておき、運用 API は OPS_TOKEN で守る。
 for module in (auth, ops):

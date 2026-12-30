@@ -50,7 +50,7 @@ export function TopOpportunities({ items }: { items: TopOpportunity[] }) {
               </TableCell>
               <TableCell className="text-right font-semibold tabular-nums">{item.score}</TableCell>
               <TableCell>
-                <BuyVerdictLabel check={item.buyCheck} showConcern />
+                <BuyVerdictLabel {...item.buyCheck} />
               </TableCell>
               <TableCell>
                 <DirectionLabel direction={item.bestDirection} label={m.labels.directionShort[item.bestDirection]} />

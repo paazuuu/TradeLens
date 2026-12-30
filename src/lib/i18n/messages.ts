@@ -16,10 +16,13 @@ import type {
   ReasonCode,
   RiskLevel,
   Season,
+  TradeCause,
   TradeDirection,
+  TradeStatus,
 } from "@/lib/api/types";
 import type { CsvColumn } from "@/lib/csv-import";
 import type { Locale } from "@/lib/preferences/locale";
+import type { TradeField } from "@/lib/trades";
 import type { NavItemId } from "@/navigation/sidebar/sidebar-items";
 import type { ActionError } from "@/server/actions";
 
@@ -128,10 +131,88 @@ export interface Messages {
     markets: { title: string; description: string };
     seasonal: { title: string; description: string };
     analytics: { title: string; description: string };
+    trades: { title: string; description: string };
     watchlists: { title: string; description: string };
     alerts: { title: string; description: string };
     import: { title: string; description: string };
     settings: { title: string; description: string };
+  };
+  trades: {
+    add: string;
+    edit: string;
+    remove: string;
+    actions: string;
+    addTitle: string;
+    editTitle: string;
+    addDescription: string;
+    editDescription: string;
+    purchaseGroup: string;
+    salesGroup: string;
+    product: string;
+    selectProduct: string;
+    direction: string;
+    purchasedOn: string;
+    quantity: string;
+    unitCost: (currency: string) => string;
+    exchangeRate: string;
+    exchangeRateHint: string;
+    soldQuantity: string;
+    salesTotal: (currency: string) => string;
+    salesTotalHint: string;
+    costsTotal: string;
+    costsTotalHint: string;
+    plannedCosts: (value: string) => string;
+    closed: string;
+    note: string;
+    save: string;
+    cancel: string;
+    invalid: Record<TradeField, string>;
+    currency: { JPY: string; CNY: string };
+    status: Record<TradeStatus, string>;
+    causes: Record<TradeCause, string>;
+    listTitle: string;
+    columns: {
+      purchasedOn: string;
+      product: string;
+      status: string;
+      sold: string;
+      unitCost: string;
+      sales: string;
+      costs: string;
+      profit: string;
+      planned: string;
+      difference: string;
+    };
+    soFar: string;
+    beforeCosts: string;
+    plannedHint: (score: number, verdict: string) => string;
+    notEntered: string;
+    summary: {
+      profit: string;
+      planned: string;
+      difference: string;
+      unrecovered: string;
+      finishedCount: (count: number) => string;
+      sellingCount: (count: number) => string;
+    };
+    costsMissingNotice: (count: number) => string;
+    gapTitle: string;
+    gapDescription: string;
+    gapColumns: { item: string; gap: string; meaning: string };
+    /** above / below は、予測より大きい・小さいときの説明。 */
+    gapMeanings: Record<Exclude<TradeCause, "unsold">, { above: string; below: string }> & {
+      asPlanned: string;
+      unsold: string;
+    };
+    fewRecords: (count: number, enough: number) => string;
+    openSettings: string;
+    verdictTitle: string;
+    verdictColumns: { verdict: string; trades: string; profitable: string; planned: string; profit: string };
+    empty: string;
+    emptyDescription: string;
+    removeTitle: string;
+    removeDescription: (product: string, date: string) => string;
+    demoNotice: string;
   };
   watchlists: {
     categoriesTitle: string;
@@ -491,6 +572,7 @@ const ja: Messages = {
       seasonal: "季節商機",
       markets: "市場比較",
       analytics: "分析",
+      trades: "実績",
       watchlists: "ウォッチリスト",
       alerts: "アラート",
       import: "データ取り込み",
@@ -606,6 +688,7 @@ const ja: Messages = {
     markets: { title: "市場比較", description: "日本と中国の価格・競合・需要をカテゴリーごとに比べます。" },
     seasonal: { title: "季節商機", description: "季節商品の需要ピークと、仕入れを始める目安の月です。" },
     analytics: { title: "分析", description: "売買の方向・カテゴリー・利益率・ブランドごとの傾向です。" },
+    trades: { title: "実績", description: "仕入れと販売の結果を記録し、予測がどれだけ当たったかを確かめます。" },
     watchlists: {
       title: "ウォッチリスト",
       description: "登録したカテゴリーと商品を定期的に評価し、条件に合えばアラートで知らせます。",
@@ -622,6 +705,99 @@ const ja: Messages = {
       title: "計算条件",
       description: "為替・送料・手数料などの前提です。あなたの画面のすべての利益とスコアに反映されます。",
     },
+  },
+  trades: {
+    add: "仕入れを記録",
+    edit: "編集",
+    remove: "削除",
+    actions: "操作",
+    addTitle: "仕入れを記録",
+    editTitle: "記録を編集",
+    addDescription: "保存した時点の予測も一緒に残し、売り終えたあとで実際の損益と比べます。",
+    editDescription: "売れた数と金額、かかった費用を書き足してください。",
+    purchaseGroup: "仕入れ",
+    salesGroup: "販売（売れてから入力）",
+    product: "商品",
+    selectProduct: "商品を選択",
+    direction: "方向",
+    purchasedOn: "仕入れ日",
+    quantity: "仕入れた数",
+    unitCost: (currency) => `1 個の仕入単価（${currency}）`,
+    exchangeRate: "為替レート（1 元あたりの円）",
+    exchangeRateHint: "カードの明細などで実際のレートがわかれば、直してください。",
+    soldQuantity: "売れた数（返品を除く）",
+    salesTotal: (currency) => `売上の合計（${currency}）`,
+    salesTotalHint: "手数料を引かれる前の金額です。返金した分は除きます。",
+    costsTotal: "費用の合計（円）",
+    costsTotalHint: "送料・関税・販売手数料・梱包など、仕入れ代金以外のすべてです。まだわからなければ空欄にします。",
+    plannedCosts: (value) => `予測では ${value} です。`,
+    closed: "販売を終えた（売れ残りはもう売らない）",
+    note: "メモ",
+    save: "保存",
+    cancel: "キャンセル",
+    invalid: {
+      productId: "商品を選んでください。",
+      direction: "方向を選んでください。",
+      purchasedOn: "日付を入力してください。",
+      quantity: "1 以上の整数を入力してください。",
+      unitCost: "0 より大きい金額を入力してください。",
+      exchangeRate: "0 より大きい数値を入力してください。",
+      soldQuantity: "0 から仕入れた数までの整数を入力してください。",
+      salesTotal: "売れた数と売上は、両方とも入力してください。",
+      costsTotal: "0 以上の整数か、空欄にしてください。",
+      closed: "入力内容を確認してください。",
+      note: "500 文字以内で入力してください。",
+    },
+    currency: { JPY: "円", CNY: "元" },
+    status: { selling: "販売中", costsMissing: "費用が未入力", finished: "販売終了" },
+    causes: { purchasePrice: "仕入値", sellPrice: "売値", costs: "費用", unsold: "売れ残り" },
+    listTitle: "仕入れの記録",
+    columns: {
+      purchasedOn: "仕入れ日",
+      product: "商品",
+      status: "状態",
+      sold: "販売 / 仕入",
+      unitCost: "仕入単価",
+      sales: "売上",
+      costs: "費用",
+      profit: "損益",
+      planned: "予測",
+      difference: "予測との差",
+    },
+    soFar: "途中",
+    beforeCosts: "費用を引く前",
+    plannedHint: (score, verdict) => `${score}点・${verdict}`,
+    notEntered: "未入力",
+    summary: {
+      profit: "実際の損益",
+      planned: "予測の損益",
+      difference: "予測との差",
+      unrecovered: "未回収の仕入れ",
+      finishedCount: (count) => `販売終了 ${count} 件`,
+      sellingCount: (count) => `販売中 ${count} 件`,
+    },
+    costsMissingNotice: (count) => `費用が未入力の ${count} 件は、損益の集計に入れていません。`,
+    gapTitle: "予測とのずれ",
+    gapDescription: "売り終えた仕入れの合計を、記録した時点の予測と比べています。",
+    gapColumns: { item: "項目", gap: "ずれ", meaning: "内容" },
+    gapMeanings: {
+      sellPrice: { above: "予測より高く売れた", below: "予測より安く売れた" },
+      purchasePrice: { above: "予測より高く仕入れた", below: "予測より安く仕入れた" },
+      costs: { above: "予測より費用がかかった", below: "予測より費用がかからなかった" },
+      asPlanned: "予測どおり",
+      unsold: "仕入れた数のうち売れなかった割合",
+    },
+    fewRecords: (count, enough) =>
+      `まだ ${count} 件なので、傾向とは言えません。${enough} 件ほど集まってから判断してください。`,
+    openSettings: "計算条件を見直す",
+    verdictTitle: "仕入れ判定ごとの結果",
+    verdictColumns: { verdict: "判定", trades: "件数", profitable: "黒字", planned: "予測", profit: "実際" },
+    empty: "まだ記録がありません",
+    emptyDescription: "仕入れたら記録しておくと、売り終えたあとに予測が当たっていたかを確認できます。",
+    removeTitle: "この記録を削除しますか？",
+    removeDescription: (product, date) =>
+      `${date} に仕入れた「${product}」の記録です。残していた予測も消え、元に戻せません。`,
+    demoNotice: "架空の見本です。デモ版では記録を追加できません。",
   },
   watchlists: {
     categoriesTitle: "監視カテゴリー",
@@ -680,7 +856,8 @@ const ja: Messages = {
     readyDescription: "登録済みの商品と同じものは、新しい内容に置き換わります。",
     previewLimited: (count) => `先頭の ${count} 件を表示しています。`,
     removeDemo: "架空のデモ商品を削除する",
-    removeDemoHint: "デモ商品のアラートとウォッチリスト登録も消えます。全員の画面に反映され、元に戻せません。",
+    removeDemoHint:
+      "デモ商品のアラート、ウォッチリスト登録、実績の記録も消えます。全員の画面に反映され、元に戻せません。",
     import: (count) => `${count} 件を取り込む`,
     done: (count) => `${count} 件を取り込みました`,
     demoRemoved: (count) => `架空のデモ商品 ${count} 件を削除しました。`,
@@ -1068,6 +1245,7 @@ const zh: Messages = {
       seasonal: "季节商机",
       markets: "市场对比",
       analytics: "数据分析",
+      trades: "实际业绩",
       watchlists: "关注列表",
       alerts: "提醒",
       import: "数据导入",
@@ -1176,10 +1354,102 @@ const zh: Messages = {
     markets: { title: "市场对比", description: "按品类比较日本与中国的价格、竞争与需求。" },
     seasonal: { title: "季节商机", description: "季节商品的需求高峰，以及建议开始采购的月份。" },
     analytics: { title: "数据分析", description: "按贸易方向、品类、利润率与品牌查看趋势。" },
+    trades: { title: "实际业绩", description: "记录采购和销售的结果，确认预测的准确程度。" },
     watchlists: { title: "关注列表", description: "定期评估已登记的品类与商品，符合条件时通过提醒通知。" },
     alerts: { title: "提醒", description: "关注的商品满足条件，或季节高峰临近时的通知。" },
     import: { title: "数据导入", description: "通过 CSV 批量登记您自行调查的价格和供应商报价。" },
     settings: { title: "计算条件", description: "汇率、运费与手续费等前提，会应用到您页面上的所有利润与得分。" },
+  },
+  trades: {
+    add: "登记采购",
+    edit: "编辑",
+    remove: "删除",
+    actions: "操作",
+    addTitle: "登记采购",
+    editTitle: "编辑记录",
+    addDescription: "保存时会一并留存当时的预测，售完后可与实际盈亏对比。",
+    editDescription: "请补充售出数量、销售额和实际费用。",
+    purchaseGroup: "采购",
+    salesGroup: "销售（售出后填写）",
+    product: "商品",
+    selectProduct: "选择商品",
+    direction: "方向",
+    purchasedOn: "采购日期",
+    quantity: "采购数量",
+    unitCost: (currency) => `采购单价（${currency}）`,
+    exchangeRate: "汇率（1 元兑日元）",
+    exchangeRateHint: "如果从信用卡账单等知道实际汇率，请修改。",
+    soldQuantity: "售出数量（不含退货）",
+    salesTotal: (currency) => `销售总额（${currency}）`,
+    salesTotalHint: "扣除手续费之前的金额，不含已退款部分。",
+    costsTotal: "费用合计（日元）",
+    costsTotalHint: "运费、关税、销售手续费、包装等货款以外的全部费用。尚不清楚时请留空。",
+    plannedCosts: (value) => `预测为 ${value}。`,
+    closed: "已结束销售（剩余库存不再出售）",
+    note: "备注",
+    save: "保存",
+    cancel: "取消",
+    invalid: {
+      productId: "请选择商品。",
+      direction: "请选择方向。",
+      purchasedOn: "请输入日期。",
+      quantity: "请输入 1 以上的整数。",
+      unitCost: "请输入大于 0 的金额。",
+      exchangeRate: "请输入大于 0 的数值。",
+      soldQuantity: "请输入 0 到采购数量之间的整数。",
+      salesTotal: "售出数量和销售额需要同时填写。",
+      costsTotal: "请输入 0 以上的整数，或留空。",
+      closed: "请检查输入内容。",
+      note: "请控制在 500 字以内。",
+    },
+    currency: { JPY: "日元", CNY: "元" },
+    status: { selling: "销售中", costsMissing: "费用未填写", finished: "已结束" },
+    causes: { purchasePrice: "采购价", sellPrice: "售价", costs: "费用", unsold: "未售出" },
+    listTitle: "采购记录",
+    columns: {
+      purchasedOn: "采购日期",
+      product: "商品",
+      status: "状态",
+      sold: "售出 / 采购",
+      unitCost: "采购单价",
+      sales: "销售额",
+      costs: "费用",
+      profit: "盈亏",
+      planned: "预测",
+      difference: "与预测之差",
+    },
+    soFar: "进行中",
+    beforeCosts: "未扣费用",
+    plannedHint: (score, verdict) => `${score}分・${verdict}`,
+    notEntered: "未填写",
+    summary: {
+      profit: "实际盈亏",
+      planned: "预测盈亏",
+      difference: "与预测之差",
+      unrecovered: "尚未收回的采购款",
+      finishedCount: (count) => `已结束 ${count} 笔`,
+      sellingCount: (count) => `销售中 ${count} 笔`,
+    },
+    costsMissingNotice: (count) => `有 ${count} 笔尚未填写费用，未计入盈亏汇总。`,
+    gapTitle: "与预测的偏差",
+    gapDescription: "将已结束的采购合计，与登记时的预测对比。",
+    gapColumns: { item: "项目", gap: "偏差", meaning: "说明" },
+    gapMeanings: {
+      sellPrice: { above: "售价高于预测", below: "售价低于预测" },
+      purchasePrice: { above: "采购价高于预测", below: "采购价低于预测" },
+      costs: { above: "费用高于预测", below: "费用低于预测" },
+      asPlanned: "与预测一致",
+      unsold: "采购数量中未售出的比例",
+    },
+    fewRecords: (count, enough) => `目前只有 ${count} 笔，还不能视为趋势。建议积累到 ${enough} 笔左右再判断。`,
+    openSettings: "调整计算条件",
+    verdictTitle: "各采购判定的结果",
+    verdictColumns: { verdict: "判定", trades: "笔数", profitable: "盈利", planned: "预测", profit: "实际" },
+    empty: "还没有记录",
+    emptyDescription: "采购后登记下来，售完后就能确认预测是否准确。",
+    removeTitle: "要删除这条记录吗？",
+    removeDescription: (product, date) => `这是 ${date} 采购「${product}」的记录。留存的预测也会一并删除，且无法恢复。`,
+    demoNotice: "这是虚构的示例。演示版无法添加记录。",
   },
   watchlists: {
     categoriesTitle: "监控品类",
@@ -1237,7 +1507,7 @@ const zh: Messages = {
     readyDescription: "与已登记商品相同的，将替换为新内容。",
     previewLimited: (count) => `仅显示前 ${count} 件。`,
     removeDemo: "删除虚构的演示商品",
-    removeDemoHint: "演示商品的提醒和关注登记也会一并删除。对所有用户生效，且无法恢复。",
+    removeDemoHint: "演示商品的提醒、关注登记和业绩记录也会一并删除。对所有用户生效，且无法恢复。",
     import: (count) => `导入 ${count} 件`,
     done: (count) => `已导入 ${count} 件`,
     demoRemoved: (count) => `已删除 ${count} 件虚构的演示商品。`,

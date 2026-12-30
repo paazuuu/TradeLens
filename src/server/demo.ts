@@ -18,6 +18,7 @@ import type {
   ResearchOptions,
   ResearchRun,
   SeasonalOpportunity,
+  TradeReport,
   WatchItem,
   WatchKind,
 } from "@/lib/api/types";
@@ -34,6 +35,7 @@ interface DemoData {
   analytics: Analytics;
   brands: BrandStat[];
   alerts: Alert[];
+  trades: TradeReport;
   categoryTrees: Record<string, CategoryTree>;
 }
 

@@ -8,6 +8,7 @@ import { z } from "zod";
 import type { AuthToken, CategoryTree, CsvImportResult, ResearchRun } from "@/lib/api/types";
 import { MAX_CSV_BYTES } from "@/lib/csv-import";
 import { researchOptionsSchema, userSettingsSchema } from "@/lib/research";
+import { newTradeSchema, tradeSchema } from "@/lib/trades";
 
 import { ApiError, api, isDemoMode, SESSION_COOKIE } from "./api";
 import { addDemoWatch, removeDemoWatch, runDemoResearch } from "./demo";
@@ -152,6 +153,24 @@ export async function saveSettings(input: unknown): Promise<ActionResult> {
     await api("/settings", { method: "PUT", body: userSettingsSchema.parse(input) });
     // 計算条件は全画面の数値に効く。
     revalidatePath("/dashboard", "layout");
+    return undefined;
+  });
+}
+
+/** 実績の保存。id があれば上書きし、なければ新しく記録する。デモには保存先がない。 */
+export async function saveTrade(input: unknown, tradeId?: number): Promise<ActionResult> {
+  return run(async () => {
+    if (tradeId === undefined) await api("/trades", { method: "POST", body: newTradeSchema.parse(input) });
+    else await api(`/trades/${idSchema.parse(tradeId)}`, { method: "PUT", body: tradeSchema.parse(input) });
+    revalidatePath("/dashboard/trades");
+    return undefined;
+  });
+}
+
+export async function deleteTrade(input: number): Promise<ActionResult> {
+  return run(async () => {
+    await api(`/trades/${idSchema.parse(input)}`, { method: "DELETE" });
+    revalidatePath("/dashboard/trades");
     return undefined;
   });
 }
