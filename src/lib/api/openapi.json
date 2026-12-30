@@ -1765,6 +1765,41 @@
         "title": "BrandStat",
         "description": "ブランド別の集計（Phase 2）。"
       },
+      "BuyCheck": {
+        "properties": {
+          "verdict": {
+            "$ref": "#/components/schemas/BuyVerdict"
+          },
+          "concerns": {
+            "items": {
+              "$ref": "#/components/schemas/ConcernCode"
+            },
+            "type": "array",
+            "title": "Concerns"
+          },
+          "stressedProfit": {
+            "type": "integer",
+            "title": "Stressedprofit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verdict",
+          "concerns",
+          "stressedProfit"
+        ],
+        "title": "BuyCheck"
+      },
+      "BuyVerdict": {
+        "type": "string",
+        "enum": [
+          "skip",
+          "verify",
+          "clear"
+        ],
+        "title": "BuyVerdict",
+        "description": "仕入れの判定。skip = 見送り、verify = 確かめてから、clear = 自動で見つかる懸念なし。"
+      },
       "CategoryTree": {
         "properties": {
           "category": {
@@ -1794,6 +1829,18 @@
           "source"
         ],
         "title": "CategoryTree"
+      },
+      "ConcernCode": {
+        "type": "string",
+        "enum": [
+          "loss",
+          "highRisk",
+          "notSameProduct",
+          "thinBuffer",
+          "demandUnknown",
+          "stalePrice"
+        ],
+        "title": "ConcernCode"
       },
       "CostBreakdown": {
         "properties": {
@@ -1979,6 +2026,10 @@
             "type": "integer",
             "title": "Promising"
           },
+          "promisingToVerify": {
+            "type": "integer",
+            "title": "Promisingtoverify"
+          },
           "jpToCn": {
             "type": "integer",
             "title": "Jptocn"
@@ -2000,6 +2051,7 @@
         "required": [
           "totalProducts",
           "promising",
+          "promisingToVerify",
           "jpToCn",
           "cnToJp",
           "seasonal",
@@ -3175,6 +3227,9 @@
             ],
             "title": "Matchconfidence"
           },
+          "buyCheck": {
+            "$ref": "#/components/schemas/BuyCheck"
+          },
           "isDemo": {
             "type": "boolean",
             "title": "Isdemo"
@@ -3199,6 +3254,7 @@
           "score",
           "matchType",
           "matchConfidence",
+          "buyCheck",
           "isDemo"
         ],
         "title": "Opportunity"
@@ -3392,6 +3448,12 @@
             "type": "array",
             "title": "Reasons"
           },
+          "buyCheck": {
+            "$ref": "#/components/schemas/BuyCheck"
+          },
+          "purchaseLimits": {
+            "$ref": "#/components/schemas/PurchaseLimits"
+          },
           "isDemo": {
             "type": "boolean",
             "title": "Isdemo"
@@ -3435,6 +3497,8 @@
           "fxScenarios",
           "breakEvenExchangeRate",
           "reasons",
+          "buyCheck",
+          "purchaseLimits",
           "isDemo",
           "source",
           "retrievedAt"
@@ -3637,6 +3701,63 @@
         ],
         "title": "ProfitByProduct"
       },
+      "PurchaseLimits": {
+        "properties": {
+          "breakEven": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breakeven"
+          },
+          "breakEvenCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breakevencny"
+          },
+          "safe": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safe"
+          },
+          "safeCny": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safecny"
+          }
+        },
+        "type": "object",
+        "required": [
+          "breakEven",
+          "breakEvenCny",
+          "safe",
+          "safeCny"
+        ],
+        "title": "PurchaseLimits",
+        "description": "仕入価格の上限。元の金額は、中国で仕入れ、元の価格がわかる商品だけ。"
+      },
       "ReasonCode": {
         "type": "string",
         "enum": [
@@ -3645,8 +3766,7 @@
           "lowCompetition",
           "highDemand",
           "seasonalPeak",
-          "stableSupply",
-          "highRisk"
+          "stableSupply"
         ],
         "title": "ReasonCode"
       },
@@ -4292,6 +4412,9 @@
                 "type": "null"
               }
             ]
+          },
+          "buyCheck": {
+            "$ref": "#/components/schemas/BuyCheck"
           }
         },
         "type": "object",
@@ -4302,7 +4425,8 @@
           "bestDirection",
           "score",
           "estimatedProfit",
-          "marginRate"
+          "marginRate",
+          "buyCheck"
         ],
         "title": "TopOpportunity"
       },

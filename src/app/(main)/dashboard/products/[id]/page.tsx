@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 
 import { getProduct } from "@/server/data";
 
+import { BuyCheck } from "./_components/buy-check";
 import { FxImpact } from "./_components/fx-impact";
 import { MarketComparison } from "./_components/market-comparison";
 import { OemAnalysis } from "./_components/oem-analysis";
@@ -36,6 +37,7 @@ export default async function Page({ params }: PageProps) {
   return (
     <div className="@container/main flex flex-col gap-3">
       <ProductHeader detail={detail} />
+      <BuyCheck detail={detail} />
       <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-3">
           <MarketComparison detail={detail} />

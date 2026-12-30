@@ -13,6 +13,9 @@ export type RiskLevel = Schemas["RiskLevel"];
 export type MatchType = Schemas["MatchType"];
 export type ReasonCode = Schemas["ReasonCode"];
 export type SizeTier = Schemas["SizeTier"];
+export type BuyVerdict = Schemas["BuyVerdict"];
+export type ConcernCode = Schemas["ConcernCode"];
+export type BuyCheck = Schemas["BuyCheck"];
 
 export type User = Schemas["UserOut"];
 export type AuthPolicy = Schemas["AuthPolicy"];

@@ -1,8 +1,7 @@
 "use client";
 
-import { CircleCheck, TriangleAlert } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import type { ProductDetail } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
@@ -10,12 +9,10 @@ import { useI18n } from "@/lib/i18n/use-i18n";
 
 import { Panel } from "../../../_components/panel";
 
-/** 有望と判定した理由・注意点・データの出どころ。 */
+/** 有望と判定した理由と、データの出どころ。 */
 export function Rationale({ detail }: { detail: ProductDetail }) {
   const { m } = useI18n();
   const p = m.productDetail;
-  const strengths = detail.reasons.filter((reason) => reason !== "highRisk");
-  const isRisky = detail.reasons.includes("highRisk");
 
   const facts = [
     { label: p.dataSource, value: detail.isDemo ? p.demoSource : detail.source },
@@ -24,9 +21,9 @@ export function Rationale({ detail }: { detail: ProductDetail }) {
 
   return (
     <Panel contentClassName="flex flex-col gap-3" description={p.reasonsDescription} title={p.reasonsTitle}>
-      {strengths.length > 0 ? (
+      {detail.reasons.length > 0 ? (
         <ul className="flex flex-col gap-1">
-          {strengths.map((reason) => (
+          {detail.reasons.map((reason) => (
             <li className="flex items-center gap-2 text-sm" key={reason}>
               <CircleCheck aria-hidden className="size-4 shrink-0 text-green-700 dark:text-green-300" />
               {m.reasons[reason]}
@@ -36,14 +33,6 @@ export function Rationale({ detail }: { detail: ProductDetail }) {
       ) : (
         <p className="text-muted-foreground text-sm">{p.noReasons}</p>
       )}
-
-      {isRisky ? (
-        <Alert variant="destructive">
-          <TriangleAlert />
-          <AlertTitle>{p.cautionTitle}</AlertTitle>
-          <AlertDescription>{m.reasons.highRisk}</AlertDescription>
-        </Alert>
-      ) : null}
 
       <Separator />
 

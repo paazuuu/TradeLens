@@ -2,20 +2,18 @@ import Link from "next/link";
 
 import type { ColumnDef } from "@tanstack/react-table";
 
-import type { Opportunity, RiskLevel } from "@/lib/api/types";
+import type { BuyVerdict, Opportunity } from "@/lib/api/types";
 import type { DataTableFeatures } from "@/lib/data-table-features";
 import { formatJpy, formatPercent } from "@/lib/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { cn } from "@/lib/utils";
 
+import { BuyVerdictLabel } from "../../_components/buy-verdict";
 import { ChinaPrice } from "../../_components/china-price";
 import { DirectionLabel } from "../../_components/direction-label";
 
-const RISK_CLASS: Record<RiskLevel, string> = {
-  Low: "text-green-700 dark:text-green-300",
-  Medium: "text-yellow-700 dark:text-yellow-300",
-  High: "font-semibold text-destructive",
-};
+/** 並べ替えの順。すぐ動けるものを上にする。 */
+const VERDICT_ORDER: Record<BuyVerdict, number> = { clear: 2, verify: 1, skip: 0 };
 
 /** 右寄せにする数値の列。 */
 export const NUMERIC_COLUMNS: ReadonlySet<string> = new Set([
@@ -73,6 +71,12 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
       ),
     },
     {
+      id: "verdict",
+      accessorFn: (row) => VERDICT_ORDER[row.buyCheck.verdict],
+      header: m.buyCheck.column,
+      cell: ({ row }) => <BuyVerdictLabel check={row.original.buyCheck} showConcern />,
+    },
+    {
       accessorKey: "bestDirection",
       header: c.direction,
       cell: ({ row }) => (
@@ -112,11 +116,6 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
       accessorKey: "seasonality",
       header: c.season,
       cell: ({ row }) => m.labels.season[row.original.seasonality],
-    },
-    {
-      accessorKey: "risk",
-      header: c.risk,
-      cell: ({ row }) => <span className={RISK_CLASS[row.original.risk]}>{m.labels.risk[row.original.risk]}</span>,
     },
     {
       accessorKey: "matchConfidence",

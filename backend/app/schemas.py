@@ -65,7 +65,23 @@ class ReasonCode(StrEnum):
     HIGH_DEMAND = "highDemand"
     SEASONAL_PEAK = "seasonalPeak"
     STABLE_SUPPLY = "stableSupply"
+
+
+class BuyVerdict(StrEnum):
+    """仕入れの判定。skip = 見送り、verify = 確かめてから、clear = 自動で見つかる懸念なし。"""
+
+    SKIP = "skip"
+    VERIFY = "verify"
+    CLEAR = "clear"
+
+
+class ConcernCode(StrEnum):
+    LOSS = "loss"
     HIGH_RISK = "highRisk"
+    NOT_SAME_PRODUCT = "notSameProduct"
+    THIN_BUFFER = "thinBuffer"
+    DEMAND_UNKNOWN = "demandUnknown"
+    STALE_PRICE = "stalePrice"
 
 
 class MarketSnapshot(CamelModel):
@@ -106,6 +122,24 @@ class Economics(CamelModel):
     import_tax_rate: float
     platform_fee_rate: float
     other_rate: float
+
+
+class BuyCheck(CamelModel):
+    verdict: BuyVerdict
+    concerns: list[ConcernCode]
+    # 売価が下がり、為替も不利に動いたときの利益。
+    stressed_profit: int
+
+
+class PurchaseLimits(CamelModel):
+    """仕入価格の上限。元の金額は、中国で仕入れ、元の価格がわかる商品だけ。"""
+
+    # これを超えると赤字。
+    break_even: int | None
+    break_even_cny: float | None
+    # ここまでなら、売価と為替が不利に動いても赤字にならない。
+    safe: int | None
+    safe_cny: float | None
 
 
 ExchangeRateSource = Literal["ecb", "manual", "default", "user"]
@@ -150,6 +184,7 @@ class Opportunity(CamelModel):
     score: int
     match_type: MatchType
     match_confidence: int | None
+    buy_check: BuyCheck
     is_demo: bool
 
 
@@ -176,6 +211,8 @@ class ProductDetail(CamelModel):
     # 利益が 0 になるレート。中国から仕入れるなら上限、中国で売るなら下限にあたる。
     break_even_exchange_rate: float | None
     reasons: list[ReasonCode]
+    buy_check: BuyCheck
+    purchase_limits: PurchaseLimits
     is_demo: bool
     source: str
     retrieved_at: datetime | None
@@ -254,6 +291,8 @@ class MarketsResponse(CamelModel):
 class DashboardKpis(CamelModel):
     total_products: int
     promising: int
+    # 有望のうち、仕入れる前に確かめることが残る商品。
+    promising_to_verify: int
     jp_to_cn: int
     cn_to_jp: int
     seasonal: int
@@ -269,6 +308,7 @@ class TopOpportunity(CamelModel):
     estimated_profit: int
     margin_rate: float
     top_reason: ReasonCode | None = None
+    buy_check: BuyCheck
 
 
 class TopListItem(CamelModel):

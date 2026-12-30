@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T00:00:00+00:00",
+  "generatedAt": "2026-12-30T00:00:00+00:00",
   "opportunities": [
     {
       "id": "opp-001",
@@ -20,6 +20,11 @@
       "score": 67,
       "matchType": "OEM_CANDIDATE",
       "matchConfidence": 86,
+      "buyCheck": {
+        "verdict": "clear",
+        "concerns": [],
+        "stressedProfit": 598
+      },
       "isDemo": true
     },
     {
@@ -41,6 +46,13 @@
       "score": 62,
       "matchType": "EXACT",
       "matchConfidence": 96,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "highRisk"
+        ],
+        "stressedProfit": 1072
+      },
       "isDemo": true
     },
     {
@@ -62,6 +74,13 @@
       "score": 53,
       "matchType": "OEM_CANDIDATE",
       "matchConfidence": 74,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "thinBuffer"
+        ],
+        "stressedProfit": -18
+      },
       "isDemo": true
     },
     {
@@ -83,6 +102,14 @@
       "score": 53,
       "matchType": "BRAND_MATCH",
       "matchConfidence": 80,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "highRisk",
+          "thinBuffer"
+        ],
+        "stressedProfit": -199
+      },
       "isDemo": true
     },
     {
@@ -104,6 +131,13 @@
       "score": 53,
       "matchType": "SIMILAR",
       "matchConfidence": 70,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "notSameProduct"
+        ],
+        "stressedProfit": 291
+      },
       "isDemo": true
     },
     {
@@ -125,6 +159,13 @@
       "score": 48,
       "matchType": "OEM_CANDIDATE",
       "matchConfidence": 68,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "thinBuffer"
+        ],
+        "stressedProfit": -170
+      },
       "isDemo": true
     },
     {
@@ -146,6 +187,13 @@
       "score": 47,
       "matchType": "MODEL_MATCH",
       "matchConfidence": 91,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "thinBuffer"
+        ],
+        "stressedProfit": -417
+      },
       "isDemo": true
     },
     {
@@ -167,6 +215,13 @@
       "score": 47,
       "matchType": "EXACT",
       "matchConfidence": 94,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "thinBuffer"
+        ],
+        "stressedProfit": -355
+      },
       "isDemo": true
     },
     {
@@ -188,6 +243,15 @@
       "score": 41,
       "matchType": "SIMILAR",
       "matchConfidence": 61,
+      "buyCheck": {
+        "verdict": "verify",
+        "concerns": [
+          "highRisk",
+          "notSameProduct",
+          "thinBuffer"
+        ],
+        "stressedProfit": -1966
+      },
       "isDemo": true
     },
     {
@@ -209,6 +273,13 @@
       "score": 40,
       "matchType": "BRAND_MATCH",
       "matchConfidence": 78,
+      "buyCheck": {
+        "verdict": "skip",
+        "concerns": [
+          "loss"
+        ],
+        "stressedProfit": -1768
+      },
       "isDemo": true
     },
     {
@@ -230,6 +301,14 @@
       "score": 40,
       "matchType": "SIMILAR",
       "matchConfidence": 72,
+      "buyCheck": {
+        "verdict": "skip",
+        "concerns": [
+          "loss",
+          "notSameProduct"
+        ],
+        "stressedProfit": -834
+      },
       "isDemo": true
     },
     {
@@ -251,6 +330,13 @@
       "score": 36,
       "matchType": "MODEL_MATCH",
       "matchConfidence": 83,
+      "buyCheck": {
+        "verdict": "skip",
+        "concerns": [
+          "loss"
+        ],
+        "stressedProfit": -2873
+      },
       "isDemo": true
     }
   ],
@@ -354,9 +440,20 @@
           "lowCompetition",
           "highDemand"
         ],
+        "buyCheck": {
+          "verdict": "clear",
+          "concerns": [],
+          "stressedProfit": 598
+        },
+        "purchaseLimits": {
+          "breakEven": 2792,
+          "breakEvenCny": 132.95,
+          "safe": 2261,
+          "safeCny": 107.66
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-001",
@@ -781,12 +878,24 @@
         "reasons": [
           "lowCompetition",
           "highDemand",
-          "stableSupply",
-          "highRisk"
+          "stableSupply"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "highRisk"
+          ],
+          "stressedProfit": 1072
+        },
+        "purchaseLimits": {
+          "breakEven": 9849,
+          "breakEvenCny": null,
+          "safe": 8220,
+          "safeCny": null
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-005",
@@ -1208,9 +1317,22 @@
           "lowCompetition",
           "highDemand"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "thinBuffer"
+          ],
+          "stressedProfit": -18
+        },
+        "purchaseLimits": {
+          "breakEven": 1954,
+          "breakEvenCny": 93.04,
+          "safe": 1542,
+          "safeCny": 73.42
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-010",
@@ -1635,12 +1757,25 @@
         "breakEvenExchangeRate": 18.239,
         "reasons": [
           "lowCompetition",
-          "highDemand",
-          "highRisk"
+          "highDemand"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "highRisk",
+            "thinBuffer"
+          ],
+          "stressedProfit": -199
+        },
+        "purchaseLimits": {
+          "breakEven": 11651,
+          "breakEvenCny": null,
+          "safe": 9610,
+          "safeCny": null
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-011",
@@ -2061,9 +2196,22 @@
           "priceGap",
           "lowCompetition"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "notSameProduct"
+          ],
+          "stressedProfit": 291
+        },
+        "purchaseLimits": {
+          "breakEven": 7460,
+          "breakEvenCny": 355.23,
+          "safe": 6163,
+          "safeCny": 293.47
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-012",
@@ -2488,9 +2636,22 @@
         "reasons": [
           "priceGap"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "thinBuffer"
+          ],
+          "stressedProfit": -170
+        },
+        "purchaseLimits": {
+          "breakEven": 1116,
+          "breakEvenCny": 53.14,
+          "safe": 824,
+          "safeCny": 39.23
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-007",
@@ -2919,9 +3080,22 @@
           "highDemand",
           "stableSupply"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "thinBuffer"
+          ],
+          "stressedProfit": -417
+        },
+        "purchaseLimits": {
+          "breakEven": 3270,
+          "breakEvenCny": 155.71,
+          "safe": 2571,
+          "safeCny": 122.42
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-002",
@@ -3345,9 +3519,22 @@
           "highDemand",
           "stableSupply"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "thinBuffer"
+          ],
+          "stressedProfit": -355
+        },
+        "purchaseLimits": {
+          "breakEven": 3815,
+          "breakEvenCny": null,
+          "safe": 3061,
+          "safeCny": null
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-006",
@@ -3765,12 +3952,26 @@
         ],
         "breakEvenExchangeRate": 22.334,
         "reasons": [
-          "highDemand",
-          "highRisk"
+          "highDemand"
         ],
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "highRisk",
+            "notSameProduct",
+            "thinBuffer"
+          ],
+          "stressedProfit": -1966
+        },
+        "purchaseLimits": {
+          "breakEven": 16165,
+          "breakEvenCny": 769.76,
+          "safe": 13416,
+          "safeCny": 638.85
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-009",
@@ -4194,9 +4395,22 @@
           "priceGap",
           "highDemand"
         ],
+        "buyCheck": {
+          "verdict": "skip",
+          "concerns": [
+            "loss"
+          ],
+          "stressedProfit": -1768
+        },
+        "purchaseLimits": {
+          "breakEven": 6108,
+          "breakEvenCny": 290.85,
+          "safe": 4796,
+          "safeCny": 228.38
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-003",
@@ -4621,9 +4835,23 @@
           "priceGap",
           "lowCompetition"
         ],
+        "buyCheck": {
+          "verdict": "skip",
+          "concerns": [
+            "loss",
+            "notSameProduct"
+          ],
+          "stressedProfit": -834
+        },
+        "purchaseLimits": {
+          "breakEven": 2163,
+          "breakEvenCny": 103.0,
+          "safe": 1622,
+          "safeCny": 77.23
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-004",
@@ -5049,9 +5277,22 @@
         "reasons": [
           "stableSupply"
         ],
+        "buyCheck": {
+          "verdict": "skip",
+          "concerns": [
+            "loss"
+          ],
+          "stressedProfit": -2873
+        },
+        "purchaseLimits": {
+          "breakEven": 2840,
+          "breakEvenCny": 135.23,
+          "safe": 1994,
+          "safeCny": 94.95
+        },
         "isDemo": true,
         "source": "mock-catalog",
-        "retrievedAt": "2026-12-25T00:00:00Z"
+        "retrievedAt": "2026-12-30T00:00:00Z"
       },
       "history": {
         "productId": "opp-008",
@@ -5381,6 +5622,7 @@
     "kpis": {
       "totalProducts": 12,
       "promising": 2,
+      "promisingToVerify": 1,
       "jpToCn": 1,
       "cnToJp": 1,
       "seasonal": 7,
@@ -5395,7 +5637,12 @@
         "score": 67,
         "estimatedProfit": 1126,
         "marginRate": 0.22610441767068273,
-        "topReason": "priceGap"
+        "topReason": "priceGap",
+        "buyCheck": {
+          "verdict": "clear",
+          "concerns": [],
+          "stressedProfit": 598
+        }
       },
       {
         "id": "opp-005",
@@ -5405,7 +5652,14 @@
         "score": 62,
         "estimatedProfit": 2782,
         "marginRate": 0.20761194029850746,
-        "topReason": "lowCompetition"
+        "topReason": "lowCompetition",
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "highRisk"
+          ],
+          "stressedProfit": 1072
+        }
       },
       {
         "id": "opp-010",
@@ -5415,7 +5669,14 @@
         "score": 53,
         "estimatedProfit": 414,
         "marginRate": 0.10402010050251256,
-        "topReason": "priceGap"
+        "topReason": "priceGap",
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "thinBuffer"
+          ],
+          "stressedProfit": -18
+        }
       },
       {
         "id": "opp-011",
@@ -5425,7 +5686,15 @@
         "score": 53,
         "estimatedProfit": 1944,
         "marginRate": 0.11571428571428571,
-        "topReason": "lowCompetition"
+        "topReason": "lowCompetition",
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "highRisk",
+            "thinBuffer"
+          ],
+          "stressedProfit": -199
+        }
       },
       {
         "id": "opp-012",
@@ -5435,7 +5704,14 @@
         "score": 53,
         "estimatedProfit": 1639,
         "marginRate": 0.13889830508474577,
-        "topReason": "priceGap"
+        "topReason": "priceGap",
+        "buyCheck": {
+          "verdict": "verify",
+          "concerns": [
+            "notSameProduct"
+          ],
+          "stressedProfit": 291
+        }
       }
     ],
     "topPriceGap": [
@@ -5542,7 +5818,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 202,
+        "daysToPeak": 197,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 67,
@@ -5555,7 +5831,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 202,
+        "daysToPeak": 197,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 48,
@@ -5568,7 +5844,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 202,
+        "daysToPeak": 197,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 41,
@@ -5581,7 +5857,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Summer",
         "peakMonth": 7,
-        "daysToPeak": 202,
+        "daysToPeak": 197,
         "recommendedBuyMonth": 5,
         "urgency": "later",
         "currentScore": 40,
@@ -5594,7 +5870,7 @@
         "bestDirection": "CN_TO_JP",
         "season": "Autumn",
         "peakMonth": 10,
-        "daysToPeak": 294,
+        "daysToPeak": 289,
         "recommendedBuyMonth": 8,
         "urgency": "later",
         "currentScore": 53,
@@ -5926,7 +6202,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 202,
+      "daysToPeak": 197,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 67,
@@ -5939,7 +6215,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 202,
+      "daysToPeak": 197,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 48,
@@ -5952,7 +6228,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 202,
+      "daysToPeak": 197,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 41,
@@ -5965,7 +6241,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Summer",
       "peakMonth": 7,
-      "daysToPeak": 202,
+      "daysToPeak": 197,
       "recommendedBuyMonth": 5,
       "urgency": "later",
       "currentScore": 40,
@@ -5978,7 +6254,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Autumn",
       "peakMonth": 10,
-      "daysToPeak": 294,
+      "daysToPeak": 289,
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
@@ -5991,7 +6267,7 @@
       "bestDirection": "JP_TO_CN",
       "season": "Autumn",
       "peakMonth": 10,
-      "daysToPeak": 294,
+      "daysToPeak": 289,
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
@@ -6004,7 +6280,7 @@
       "bestDirection": "CN_TO_JP",
       "season": "Autumn",
       "peakMonth": 10,
-      "daysToPeak": 294,
+      "daysToPeak": 289,
       "recommendedBuyMonth": 8,
       "urgency": "later",
       "currentScore": 53,
@@ -6211,7 +6487,7 @@
       "kind": "opportunity",
       "productId": "opp-001",
       "productName": "折りたたみLEDランタン 充電式",
-      "createdAt": "2026-12-25T00:00:00Z",
+      "createdAt": "2026-12-30T00:00:00Z",
       "readAt": null,
       "direction": "CN_TO_JP",
       "score": 67,
@@ -6225,7 +6501,7 @@
       "kind": "opportunity",
       "productId": "opp-005",
       "productName": "日本製 高性能ガスバーナー CB缶対応",
-      "createdAt": "2026-12-25T00:00:00Z",
+      "createdAt": "2026-12-30T00:00:00Z",
       "readAt": null,
       "direction": "JP_TO_CN",
       "score": 62,

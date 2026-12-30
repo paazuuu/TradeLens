@@ -75,7 +75,7 @@ def _alerts(items: list[research.Evaluated], now: datetime) -> list[AlertOut]:
 
 def build_demo(now: datetime) -> dict[str, Any]:
     entries = [entry.model_copy(update={"retrieved_at": now}) for entry in PRODUCT_CATALOG]
-    items = research.evaluate_all(entries, COSTS)
+    items = research.evaluate_all(entries, COSTS, now)
     fx = ExchangeRateInfo(rate=DEMO_EXCHANGE_RATE, source="default", as_of=None)
 
     products = {}

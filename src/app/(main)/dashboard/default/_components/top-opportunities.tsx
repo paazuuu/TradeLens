@@ -7,6 +7,7 @@ import type { TopOpportunity } from "@/lib/api/types";
 import { formatJpy, formatPercent } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/use-i18n";
 
+import { BuyVerdictLabel } from "../../_components/buy-verdict";
 import { DataGrid } from "../../_components/data-grid";
 import { DirectionLabel } from "../../_components/direction-label";
 import { Panel } from "../../_components/panel";
@@ -31,6 +32,7 @@ export function TopOpportunities({ items }: { items: TopOpportunity[] }) {
             <TableHead className="w-10 text-right">#</TableHead>
             <TableHead>{c.product}</TableHead>
             <TableHead className="text-right">{c.score}</TableHead>
+            <TableHead>{m.buyCheck.column}</TableHead>
             <TableHead>{c.direction}</TableHead>
             <TableHead className="text-right">{c.profit}</TableHead>
             <TableHead className="text-right">{c.margin}</TableHead>
@@ -47,6 +49,9 @@ export function TopOpportunities({ items }: { items: TopOpportunity[] }) {
                 </Link>
               </TableCell>
               <TableCell className="text-right font-semibold tabular-nums">{item.score}</TableCell>
+              <TableCell>
+                <BuyVerdictLabel check={item.buyCheck} showConcern />
+              </TableCell>
               <TableCell>
                 <DirectionLabel direction={item.bestDirection} label={m.labels.directionShort[item.bestDirection]} />
               </TableCell>

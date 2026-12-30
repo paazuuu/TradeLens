@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from statistics import mean, median
 
-from . import fx_risk, opportunity_engine, seasonality
+from . import buy_check, fx_risk, opportunity_engine, seasonality
 from .catalog import CatalogEntry
 from .economics import CostParams, derive_reasons, price_gap_rate, sell_market
 from .forecast import (
@@ -23,6 +23,8 @@ from .opportunity_engine import DirectionScore
 from .repository import MarketHistory
 from .schemas import (
     AnalyticsResponse,
+    BuyCheck,
+    BuyVerdict,
     DashboardKpis,
     DashboardResponse,
     DirectionSplit,
@@ -63,6 +65,7 @@ class Evaluated:
 
     entry: CatalogEntry
     best: DirectionScore
+    check: BuyCheck
 
     @property
     def sell_market(self) -> MarketSnapshot:
@@ -90,13 +93,19 @@ class Evaluated:
             score=best.score,
             match_type=entry.match_type,
             match_confidence=entry.match_confidence,
+            buy_check=self.check,
             is_demo=entry.is_demo,
         )
 
 
-def evaluate_all(entries: Iterable[CatalogEntry], costs: CostParams) -> list[Evaluated]:
+def evaluate(entry: CatalogEntry, costs: CostParams, now: datetime) -> Evaluated:
+    best = opportunity_engine.evaluate(entry, costs).best
+    return Evaluated(entry, best, buy_check.check(entry, best.direction, costs, now))
+
+
+def evaluate_all(entries: Iterable[CatalogEntry], costs: CostParams, now: datetime) -> list[Evaluated]:
     """全商品をスコアの高い順に並べる。"""
-    items = [Evaluated(entry, opportunity_engine.evaluate(entry, costs).best) for entry in entries]
+    items = [evaluate(entry, costs, now) for entry in entries]
     return sorted(items, key=lambda item: item.best.score, reverse=True)
 
 
@@ -109,7 +118,7 @@ def reasons_for(item: Evaluated, now: datetime) -> list[ReasonCode]:
 
 
 def product_detail(entry: CatalogEntry, costs: CostParams, fx: ExchangeRateInfo, now: datetime) -> ProductDetail:
-    item = Evaluated(entry, opportunity_engine.evaluate(entry, costs).best)
+    item = evaluate(entry, costs, now)
     return ProductDetail(
         id=entry.id,
         name=entry.name,
@@ -132,6 +141,8 @@ def product_detail(entry: CatalogEntry, costs: CostParams, fx: ExchangeRateInfo,
         fx_scenarios=fx_risk.scenarios(entry, item.best.direction, costs, fx.rate),
         break_even_exchange_rate=fx_risk.break_even_rate(entry, item.best.direction, costs),
         reasons=reasons_for(item, now),
+        buy_check=item.check,
+        purchase_limits=buy_check.purchase_limits(entry, item.best.direction, costs, fx.rate),
         is_demo=entry.is_demo,
         source=entry.source,
         retrieved_at=entry.retrieved_at,
@@ -339,7 +350,7 @@ def dashboard(items: list[Evaluated], now: datetime) -> DashboardResponse:
 
     top_opportunities = []
     for item in items[:_TOP]:
-        reasons = [reason for reason in reasons_for(item, now) if reason != ReasonCode.HIGH_RISK]
+        reasons = reasons_for(item, now)
         top_opportunities.append(
             TopOpportunity(
                 id=item.entry.id,
@@ -350,6 +361,7 @@ def dashboard(items: list[Evaluated], now: datetime) -> DashboardResponse:
                 estimated_profit=item.best.economics.estimated_profit,
                 margin_rate=item.best.economics.margin_rate,
                 top_reason=reasons[0] if reasons else None,
+                buy_check=item.check,
             )
         )
 
@@ -357,6 +369,7 @@ def dashboard(items: list[Evaluated], now: datetime) -> DashboardResponse:
         kpis=DashboardKpis(
             total_products=len(items),
             promising=len(promising),
+            promising_to_verify=sum(item.check.verdict == BuyVerdict.VERIFY for item in promising),
             jp_to_cn=exports,
             cn_to_jp=len(promising) - exports,
             seasonal=len(seasonal_rows),
