@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n/use-i18n";
 import { PageTitle } from "../../../_components/page-header";
 import { StatStrip } from "../../../_components/stat-strip";
 
-export function ProductHeader({ detail }: { detail: ProductDetail }) {
+export function ProductHeader({ detail, canRecord }: { detail: ProductDetail; canRecord: boolean }) {
   const { m } = useI18n();
   const p = m.productDetail;
   const c = m.opportunities.columns;
@@ -26,9 +26,16 @@ export function ProductHeader({ detail }: { detail: ProductDetail }) {
     <div className="flex flex-col gap-3">
       <PageTitle
         action={
-          <Link className="text-sm underline underline-offset-4" href="/dashboard/opportunities">
-            {p.backToRanking}
-          </Link>
+          <span className="flex flex-wrap justify-end gap-x-4 text-sm">
+            {canRecord ? (
+              <Link className="underline underline-offset-4" href={`/dashboard/trades?product=${detail.id}`}>
+                {m.trades.add}
+              </Link>
+            ) : null}
+            <Link className="underline underline-offset-4" href="/dashboard/opportunities">
+              {p.backToRanking}
+            </Link>
+          </span>
         }
         description={facts.join(" ・ ")}
         title={detail.name}

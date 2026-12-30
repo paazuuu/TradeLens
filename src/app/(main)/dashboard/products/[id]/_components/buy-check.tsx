@@ -34,7 +34,7 @@ export function BuyCheck({ detail }: { detail: ProductDetail }) {
 
   return (
     <Panel
-      action={<BuyVerdictLabel check={buyCheck} />}
+      action={<BuyVerdictLabel verdict={buyCheck.verdict} />}
       flush
       footer={<p className="text-pretty">{b.note}</p>}
       title={b.title}

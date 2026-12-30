@@ -16,6 +16,7 @@ import type {
   ProductBundle,
   SeasonalOpportunity,
   SettingsView,
+  TradeReport,
   User,
   WatchItem,
 } from "@/lib/api/types";
@@ -104,6 +105,10 @@ export async function getWatchlist(): Promise<WatchItem[]> {
 
 export async function getAlerts(): Promise<Alert[]> {
   return isDemoMode ? demo.alerts : read("/alerts");
+}
+
+export async function getTrades(): Promise<TradeReport> {
+  return isDemoMode ? demo.trades : read("/trades");
 }
 
 /** 計算条件。デモには保存先も再計算する仕組みもないため、ログイン中だけ使う。 */

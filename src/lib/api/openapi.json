@@ -260,6 +260,172 @@
         ]
       }
     },
+    "/trades": {
+      "get": {
+        "tags": [
+          "trades"
+        ],
+        "summary": "List Trades",
+        "operationId": "list_trades",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeReport"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "trades"
+        ],
+        "summary": "Add Trade",
+        "operationId": "add_trade",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/trades/{trade_id}": {
+      "put": {
+        "tags": [
+          "trades"
+        ],
+        "summary": "Update Trade",
+        "description": "商品と向きは変えられない。予測が別のものになるため、削除して記録し直す。",
+        "operationId": "update_trade",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "trade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Trade Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "trades"
+        ],
+        "summary": "Delete Trade",
+        "operationId": "delete_trade",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "trade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Trade Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/opportunities": {
       "get": {
         "tags": [
@@ -4430,6 +4596,100 @@
         ],
         "title": "TopOpportunity"
       },
+      "TradeCause": {
+        "type": "string",
+        "enum": [
+          "purchasePrice",
+          "sellPrice",
+          "costs",
+          "unsold"
+        ],
+        "title": "TradeCause",
+        "description": "予測との差が生まれた場所。"
+      },
+      "TradeCreate": {
+        "properties": {
+          "purchasedOn": {
+            "type": "string",
+            "format": "date",
+            "title": "Purchasedon"
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Quantity"
+          },
+          "unitCost": {
+            "type": "number",
+            "maximum": 100000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Unitcost"
+          },
+          "exchangeRate": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Exchangerate"
+          },
+          "soldQuantity": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Soldquantity",
+            "default": 0
+          },
+          "salesTotal": {
+            "type": "number",
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Salestotal",
+            "default": 0
+          },
+          "costsTotal": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coststotal"
+          },
+          "closed": {
+            "type": "boolean",
+            "title": "Closed",
+            "default": false
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Note",
+            "default": ""
+          },
+          "productId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Productid"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TradeDirection"
+          }
+        },
+        "type": "object",
+        "required": [
+          "purchasedOn",
+          "quantity",
+          "unitCost",
+          "exchangeRate",
+          "productId",
+          "direction"
+        ],
+        "title": "TradeCreate"
+      },
       "TradeDirection": {
         "type": "string",
         "enum": [
@@ -4437,6 +4697,434 @@
           "CN_TO_JP"
         ],
         "title": "TradeDirection"
+      },
+      "TradeEffects": {
+        "properties": {
+          "purchasePrice": {
+            "type": "integer",
+            "title": "Purchaseprice"
+          },
+          "sellPrice": {
+            "type": "integer",
+            "title": "Sellprice"
+          },
+          "costs": {
+            "type": "integer",
+            "title": "Costs"
+          },
+          "unsold": {
+            "type": "integer",
+            "title": "Unsold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "purchasePrice",
+          "sellPrice",
+          "costs",
+          "unsold"
+        ],
+        "title": "TradeEffects",
+        "description": "予測との差の内訳（円）。項目は TradeCause と同じ。"
+      },
+      "TradeInput": {
+        "properties": {
+          "purchasedOn": {
+            "type": "string",
+            "format": "date",
+            "title": "Purchasedon"
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Quantity"
+          },
+          "unitCost": {
+            "type": "number",
+            "maximum": 100000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Unitcost"
+          },
+          "exchangeRate": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Exchangerate"
+          },
+          "soldQuantity": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Soldquantity",
+            "default": 0
+          },
+          "salesTotal": {
+            "type": "number",
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Salestotal",
+            "default": 0
+          },
+          "costsTotal": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coststotal"
+          },
+          "closed": {
+            "type": "boolean",
+            "title": "Closed",
+            "default": false
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "purchasedOn",
+          "quantity",
+          "unitCost",
+          "exchangeRate"
+        ],
+        "title": "TradeInput",
+        "description": "1 回の仕入れ。仕入単価は仕入れた国の通貨、売上は売った国の通貨、費用は円。"
+      },
+      "TradeOut": {
+        "properties": {
+          "purchasedOn": {
+            "type": "string",
+            "format": "date",
+            "title": "Purchasedon"
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Quantity"
+          },
+          "unitCost": {
+            "type": "number",
+            "maximum": 100000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Unitcost"
+          },
+          "exchangeRate": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Exchangerate"
+          },
+          "soldQuantity": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Soldquantity",
+            "default": 0
+          },
+          "salesTotal": {
+            "type": "number",
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Salestotal",
+            "default": 0
+          },
+          "costsTotal": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coststotal"
+          },
+          "closed": {
+            "type": "boolean",
+            "title": "Closed",
+            "default": false
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Note",
+            "default": ""
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "productId": {
+            "type": "string",
+            "title": "Productid"
+          },
+          "productName": {
+            "type": "string",
+            "title": "Productname"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TradeDirection"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/TradePlan"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TradeStatus"
+          },
+          "balance": {
+            "type": "integer",
+            "title": "Balance"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TradeResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "purchasedOn",
+          "quantity",
+          "unitCost",
+          "exchangeRate",
+          "id",
+          "productId",
+          "productName",
+          "direction",
+          "createdAt",
+          "plan",
+          "status",
+          "balance",
+          "result"
+        ],
+        "title": "TradeOut"
+      },
+      "TradePlan": {
+        "properties": {
+          "sellPrice": {
+            "type": "integer",
+            "title": "Sellprice"
+          },
+          "purchasePrice": {
+            "type": "integer",
+            "title": "Purchaseprice"
+          },
+          "costs": {
+            "type": "integer",
+            "title": "Costs"
+          },
+          "profit": {
+            "type": "integer",
+            "title": "Profit"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/BuyVerdict"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sellPrice",
+          "purchasePrice",
+          "costs",
+          "profit",
+          "score",
+          "verdict"
+        ],
+        "title": "TradePlan",
+        "description": "記録した時点の、1 個あたりの予測（円）。後から価格や計算条件が変わっても書き換えない。"
+      },
+      "TradeReport": {
+        "properties": {
+          "trades": {
+            "items": {
+              "$ref": "#/components/schemas/TradeOut"
+            },
+            "type": "array",
+            "title": "Trades"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TradeSummary"
+          },
+          "exchangeRate": {
+            "$ref": "#/components/schemas/ExchangeRateInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "trades",
+          "summary",
+          "exchangeRate"
+        ],
+        "title": "TradeReport"
+      },
+      "TradeResult": {
+        "properties": {
+          "profit": {
+            "type": "integer",
+            "title": "Profit"
+          },
+          "plannedProfit": {
+            "type": "integer",
+            "title": "Plannedprofit"
+          },
+          "difference": {
+            "type": "integer",
+            "title": "Difference"
+          },
+          "effects": {
+            "$ref": "#/components/schemas/TradeEffects"
+          },
+          "mainCause": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TradeCause"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "profit",
+          "plannedProfit",
+          "difference",
+          "effects",
+          "mainCause"
+        ],
+        "title": "TradeResult",
+        "description": "売り終えた仕入れの損益（円）。effects の合計は difference と一致する。"
+      },
+      "TradeStatus": {
+        "type": "string",
+        "enum": [
+          "selling",
+          "costsMissing",
+          "finished"
+        ],
+        "title": "TradeStatus"
+      },
+      "TradeSummary": {
+        "properties": {
+          "finished": {
+            "type": "integer",
+            "title": "Finished"
+          },
+          "selling": {
+            "type": "integer",
+            "title": "Selling"
+          },
+          "costsMissing": {
+            "type": "integer",
+            "title": "Costsmissing"
+          },
+          "profit": {
+            "type": "integer",
+            "title": "Profit"
+          },
+          "plannedProfit": {
+            "type": "integer",
+            "title": "Plannedprofit"
+          },
+          "unrecovered": {
+            "type": "integer",
+            "title": "Unrecovered"
+          },
+          "purchasePriceGap": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purchasepricegap"
+          },
+          "sellPriceGap": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sellpricegap"
+          },
+          "costsGap": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costsgap"
+          },
+          "unsoldRate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unsoldrate"
+          },
+          "byVerdict": {
+            "items": {
+              "$ref": "#/components/schemas/VerdictResult"
+            },
+            "type": "array",
+            "title": "Byverdict"
+          }
+        },
+        "type": "object",
+        "required": [
+          "finished",
+          "selling",
+          "costsMissing",
+          "profit",
+          "plannedProfit",
+          "unrecovered",
+          "purchasePriceGap",
+          "sellPriceGap",
+          "costsGap",
+          "unsoldRate",
+          "byVerdict"
+        ],
+        "title": "TradeSummary",
+        "description": "売り終えて費用もわかっている仕入れの集計。ずれは予測を 0 とした比率。"
       },
       "UserOut": {
         "properties": {
@@ -4592,6 +5280,39 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VerdictResult": {
+        "properties": {
+          "verdict": {
+            "$ref": "#/components/schemas/BuyVerdict"
+          },
+          "trades": {
+            "type": "integer",
+            "title": "Trades"
+          },
+          "profitable": {
+            "type": "integer",
+            "title": "Profitable"
+          },
+          "plannedProfit": {
+            "type": "integer",
+            "title": "Plannedprofit"
+          },
+          "profit": {
+            "type": "integer",
+            "title": "Profit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verdict",
+          "trades",
+          "profitable",
+          "plannedProfit",
+          "profit"
+        ],
+        "title": "VerdictResult",
+        "description": "仕入れの判定ごとの結果。判定が当たっているかを見る。"
       },
       "WatchlistCreate": {
         "properties": {

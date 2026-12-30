@@ -152,3 +152,28 @@ CREATE TABLE price_history (
 	PRIMARY KEY (id), 
 	FOREIGN KEY(product_id) REFERENCES products (id)
 );
+
+CREATE TABLE trades (
+	id SERIAL NOT NULL, 
+	user_id VARCHAR(64) NOT NULL, 
+	product_id VARCHAR(64) NOT NULL, 
+	direction VARCHAR(16) NOT NULL, 
+	purchased_on DATE NOT NULL, 
+	quantity INTEGER NOT NULL, 
+	unit_cost FLOAT NOT NULL, 
+	exchange_rate FLOAT NOT NULL, 
+	sold_quantity INTEGER NOT NULL, 
+	sales_total FLOAT NOT NULL, 
+	costs_total BIGINT, 
+	closed BOOLEAN NOT NULL, 
+	note VARCHAR(500) NOT NULL, 
+	planned_sell_price INTEGER NOT NULL, 
+	planned_purchase_price INTEGER NOT NULL, 
+	planned_costs INTEGER NOT NULL, 
+	planned_score INTEGER NOT NULL, 
+	planned_verdict VARCHAR(16) NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id), 
+	FOREIGN KEY(product_id) REFERENCES products (id)
+);

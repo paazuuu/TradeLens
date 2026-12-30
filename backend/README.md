@@ -15,7 +15,7 @@ FastAPI のバックエンド。計算・保存・データ取り込みを受け
 | 使える人 | パス |
 |---|---|
 | 誰でも | `/opportunities` `/products/{id}`（`/price-history` `/forecast` `/oem-analysis` `/similar` `/reviews`） `/markets` `/markets/keywords` `/seasonal` `/dashboard` `/analytics` `/analytics/brands` `/research` `/categories/decompose` `/discovery` `/matching` `/auth/*` `/health` |
-| ログイン中 | `/watchlists` `/alerts` `/settings` |
+| ログイン中 | `/watchlists` `/alerts` `/settings` `/trades` |
 | 運用者（`OPS_TOKEN`） | `/ingest/*` `/exchange-rates` `/exchange-rates/refresh` `/monitoring/run` |
 
 `OWNER_EMAIL` を設定すると、`/auth/*` と `/health` 以外の「誰でも」の API にも所有者のログインが必要になります。

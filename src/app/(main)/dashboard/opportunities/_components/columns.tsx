@@ -74,7 +74,7 @@ export function getOpportunityColumns(m: Messages): ColumnDef<DataTableFeatures,
       id: "verdict",
       accessorFn: (row) => VERDICT_ORDER[row.buyCheck.verdict],
       header: m.buyCheck.column,
-      cell: ({ row }) => <BuyVerdictLabel check={row.original.buyCheck} showConcern />,
+      cell: ({ row }) => <BuyVerdictLabel {...row.original.buyCheck} />,
     },
     {
       accessorKey: "bestDirection",

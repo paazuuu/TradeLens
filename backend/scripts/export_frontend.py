@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -20,14 +20,15 @@ from pydantic import BaseModel
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 
-from app import brands, demo, keywords, oem, research, similar  # noqa: E402
+from app import brands, demo, keywords, oem, research, similar, trade_results  # noqa: E402
 from app.agents.category_agent import decompose_category  # noqa: E402
-from app.catalog import DEMO_EXCHANGE_RATE, PRODUCT_CATALOG  # noqa: E402
+from app.catalog import DEMO_EXCHANGE_RATE, PRODUCT_CATALOG, CatalogEntry  # noqa: E402
 from app.economics import DEFAULT_COST_PARAMS as COSTS  # noqa: E402
 from app.economics import SEASON_SOON_DAYS  # noqa: E402
 from app.main import app  # noqa: E402
+from app.models import Trade  # noqa: E402
 from app.repository import MarketHistory  # noqa: E402
-from app.schemas import AlertOut, ExchangeRateInfo, TradeDirection  # noqa: E402
+from app.schemas import AlertOut, ExchangeRateInfo, TradeDirection, TradeReport  # noqa: E402
 
 OPENAPI_PATH = BACKEND.parent / "src/lib/api/openapi.json"
 DEMO_PATH = BACKEND.parent / "src/data/demo.json"
@@ -73,6 +74,46 @@ def _alerts(items: list[research.Evaluated], now: datetime) -> list[AlertOut]:
     ]
 
 
+# 商品、向き、何日前に仕入れたか、仕入数、仕入単価、売れた数、売上、費用、販売終了。金額はすべて架空。
+_DEMO_TRADES = (
+    ("opp-001", TradeDirection.CN_TO_JP, 12, 30, 80.0, 8, 39_040, None, False),
+    ("opp-005", TradeDirection.JP_TO_CN, 48, 6, 7_050.0, 6, 3_760.0, 19_800, False),
+    ("opp-010", TradeDirection.CN_TO_JP, 75, 20, 75.0, 20, 71_600, 37_500, False),
+    ("opp-001", TradeDirection.CN_TO_JP, 110, 20, 83.5, 20, 97_200, 44_800, False),
+    ("opp-007", TradeDirection.CN_TO_JP, 140, 12, 47.5, 9, 26_100, 19_000, True),
+)
+
+
+def _trades(entries: list[CatalogEntry], fx: ExchangeRateInfo, now: datetime) -> TradeReport:
+    by_id = {entry.id: entry for entry in entries}
+    trades = []
+    for index, row in enumerate(_DEMO_TRADES, start=1):
+        product_id, direction, days_ago, quantity, unit_cost, sold, sales, costs_total, closed = row
+        planned = trade_results.plan(by_id[product_id], direction, COSTS, now)
+        trade = Trade(
+            id=index,
+            product_id=product_id,
+            direction=direction.value,
+            purchased_on=(now - timedelta(days=days_ago)).date(),
+            quantity=quantity,
+            unit_cost=unit_cost,
+            exchange_rate=fx.rate,
+            sold_quantity=sold,
+            sales_total=sales,
+            costs_total=costs_total,
+            closed=closed,
+            note="",
+            created_at=now - timedelta(days=days_ago),
+            planned_sell_price=planned.sell_price,
+            planned_purchase_price=planned.purchase_price,
+            planned_costs=planned.costs,
+            planned_score=planned.score,
+            planned_verdict=planned.verdict.value,
+        )
+        trades.append(trade_results.describe(trade, by_id[product_id].name))
+    return TradeReport(trades=trades, summary=trade_results.summarize(trades), exchange_rate=fx)
+
+
 def build_demo(now: datetime) -> dict[str, Any]:
     entries = [entry.model_copy(update={"retrieved_at": now}) for entry in PRODUCT_CATALOG]
     items = research.evaluate_all(entries, COSTS, now)
@@ -104,6 +145,7 @@ def build_demo(now: datetime) -> dict[str, Any]:
             "analytics": research.analytics(items),
             "brands": brands.brand_analysis(entries, COSTS),
             "alerts": _alerts(items, now),
+            "trades": _trades(entries, fx, now),
             "categoryTrees": {
                 name: decompose_category(name, use_ai=False) for name in sorted({entry.category for entry in entries})
             },

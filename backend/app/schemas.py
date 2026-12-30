@@ -7,9 +7,9 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from enum import StrEnum
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.alias_generators import to_camel
 
 
@@ -532,6 +532,133 @@ class WatchlistItemOut(CamelModel):
     value: str
     # 商品なら商品名、カテゴリーなら value と同じ。
     label: str
+
+
+# ---- 実績（仕入れてから売り切るまでの記録）----
+
+
+class TradeStatus(StrEnum):
+    SELLING = "selling"
+    # 売り終えたが、費用がわからないため損益を確定できない。
+    COSTS_MISSING = "costsMissing"
+    FINISHED = "finished"
+
+
+class TradeCause(StrEnum):
+    """予測との差が生まれた場所。"""
+
+    PURCHASE_PRICE = "purchasePrice"
+    SELL_PRICE = "sellPrice"
+    COSTS = "costs"
+    UNSOLD = "unsold"
+
+
+class TradeInput(CamelModel):
+    """1 回の仕入れ。仕入単価は仕入れた国の通貨、売上は売った国の通貨、費用は円。"""
+
+    purchased_on: date = Field(ge=date(2000, 1, 1))
+    quantity: int = Field(ge=1, le=1_000_000)
+    unit_cost: float = Field(gt=0, le=100_000_000)
+    # 1 元あたりの円。元で払った、または受け取った金額をこれで円に直す。
+    exchange_rate: float = Field(gt=0, le=1000)
+    sold_quantity: int = Field(default=0, ge=0)
+    sales_total: float = Field(default=0, ge=0, le=100_000_000_000)
+    # 送料・税・手数料などの合計。None は「まだわからない」で、0 円とは区別する。
+    costs_total: int | None = Field(default=None, ge=0, le=10_000_000_000)
+    # 売れ残りがあっても、もう売らない。
+    closed: bool = False
+    note: str = Field(default="", max_length=500)
+
+    @model_validator(mode="after")
+    def _sales_match_quantity(self) -> Self:
+        if self.sold_quantity > self.quantity:
+            raise ValueError("sold_quantity must not exceed quantity")
+        if (self.sold_quantity > 0) != (self.sales_total > 0):
+            raise ValueError("sold_quantity and sales_total must be entered together")
+        return self
+
+
+class TradeCreate(TradeInput):
+    product_id: str = Field(min_length=1, max_length=64)
+    direction: TradeDirection
+
+
+class TradePlan(CamelModel):
+    """記録した時点の、1 個あたりの予測（円）。後から価格や計算条件が変わっても書き換えない。"""
+
+    sell_price: int
+    purchase_price: int
+    costs: int
+    profit: int
+    score: int
+    verdict: BuyVerdict
+
+
+class TradeEffects(CamelModel):
+    """予測との差の内訳（円）。項目は TradeCause と同じ。"""
+
+    purchase_price: int
+    sell_price: int
+    costs: int
+    unsold: int
+
+
+class TradeResult(CamelModel):
+    """売り終えた仕入れの損益（円）。effects の合計は difference と一致する。"""
+
+    profit: int
+    planned_profit: int
+    difference: int
+    effects: TradeEffects
+    # 差をいちばん大きくした要因。予測どおりなら None。
+    main_cause: TradeCause | None
+
+
+class TradeOut(TradeInput):
+    id: int
+    product_id: str
+    product_name: str
+    direction: TradeDirection
+    created_at: datetime
+    plan: TradePlan
+    status: TradeStatus
+    # 入力済みの売上から、仕入れと費用を引いた額（円）。売っている途中はマイナスから始まる。
+    balance: int
+    result: TradeResult | None
+
+
+class VerdictResult(CamelModel):
+    """仕入れの判定ごとの結果。判定が当たっているかを見る。"""
+
+    verdict: BuyVerdict
+    trades: int
+    profitable: int
+    planned_profit: int
+    profit: int
+
+
+class TradeSummary(CamelModel):
+    """売り終えて費用もわかっている仕入れの集計。ずれは予測を 0 とした比率。"""
+
+    finished: int
+    selling: int
+    costs_missing: int
+    profit: int
+    planned_profit: int
+    # 販売中の仕入れで、まだ売上で取り戻していない額。
+    unrecovered: int
+    purchase_price_gap: float | None
+    sell_price_gap: float | None
+    costs_gap: float | None
+    unsold_rate: float | None
+    by_verdict: list[VerdictResult]
+
+
+class TradeReport(CamelModel):
+    trades: list[TradeOut]
+    summary: TradeSummary
+    # 新しく記録するときの初期値。
+    exchange_rate: ExchangeRateInfo
 
 
 class RegisterRequest(CamelModel):

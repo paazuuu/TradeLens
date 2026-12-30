@@ -6511,6 +6511,229 @@
       "recommendedBuyMonth": null
     }
   ],
+  "trades": {
+    "trades": [
+      {
+        "purchasedOn": "2026-12-18",
+        "quantity": 30,
+        "unitCost": 80.0,
+        "exchangeRate": 21.0,
+        "soldQuantity": 8,
+        "salesTotal": 39040.0,
+        "costsTotal": null,
+        "closed": false,
+        "note": "",
+        "id": 1,
+        "productId": "opp-001",
+        "productName": "折りたたみLEDランタン 充電式",
+        "direction": "CN_TO_JP",
+        "createdAt": "2026-12-18T00:00:00Z",
+        "plan": {
+          "sellPrice": 4980,
+          "purchasePrice": 1720,
+          "costs": 2134,
+          "profit": 1126,
+          "score": 67,
+          "verdict": "clear"
+        },
+        "status": "selling",
+        "balance": -11360,
+        "result": null
+      },
+      {
+        "purchasedOn": "2026-11-12",
+        "quantity": 6,
+        "unitCost": 7050.0,
+        "exchangeRate": 21.0,
+        "soldQuantity": 6,
+        "salesTotal": 3760.0,
+        "costsTotal": 19800,
+        "closed": false,
+        "note": "",
+        "id": 2,
+        "productId": "opp-005",
+        "productName": "日本製 高性能ガスバーナー CB缶対応",
+        "direction": "JP_TO_CN",
+        "createdAt": "2026-11-12T00:00:00Z",
+        "plan": {
+          "sellPrice": 13400,
+          "purchasePrice": 7200,
+          "costs": 3418,
+          "profit": 2782,
+          "score": 62,
+          "verdict": "verify"
+        },
+        "status": "finished",
+        "balance": 16860,
+        "result": {
+          "profit": 16860,
+          "plannedProfit": 16692,
+          "difference": 168,
+          "effects": {
+            "purchasePrice": 900,
+            "sellPrice": -1440,
+            "costs": 708,
+            "unsold": 0
+          },
+          "mainCause": "purchasePrice"
+        }
+      },
+      {
+        "purchasedOn": "2026-10-16",
+        "quantity": 20,
+        "unitCost": 75.0,
+        "exchangeRate": 21.0,
+        "soldQuantity": 20,
+        "salesTotal": 71600.0,
+        "costsTotal": 37500,
+        "closed": false,
+        "note": "",
+        "id": 3,
+        "productId": "opp-010",
+        "productName": "ホットサンドメーカー 直火式 IH非対応",
+        "direction": "CN_TO_JP",
+        "createdAt": "2026-10-16T00:00:00Z",
+        "plan": {
+          "sellPrice": 3980,
+          "purchasePrice": 1560,
+          "costs": 2006,
+          "profit": 414,
+          "score": 53,
+          "verdict": "verify"
+        },
+        "status": "finished",
+        "balance": 2600,
+        "result": {
+          "profit": 2600,
+          "plannedProfit": 8280,
+          "difference": -5680,
+          "effects": {
+            "purchasePrice": -300,
+            "sellPrice": -8000,
+            "costs": 2620,
+            "unsold": 0
+          },
+          "mainCause": "sellPrice"
+        }
+      },
+      {
+        "purchasedOn": "2026-09-11",
+        "quantity": 20,
+        "unitCost": 83.5,
+        "exchangeRate": 21.0,
+        "soldQuantity": 20,
+        "salesTotal": 97200.0,
+        "costsTotal": 44800,
+        "closed": false,
+        "note": "",
+        "id": 4,
+        "productId": "opp-001",
+        "productName": "折りたたみLEDランタン 充電式",
+        "direction": "CN_TO_JP",
+        "createdAt": "2026-09-11T00:00:00Z",
+        "plan": {
+          "sellPrice": 4980,
+          "purchasePrice": 1720,
+          "costs": 2134,
+          "profit": 1126,
+          "score": 67,
+          "verdict": "clear"
+        },
+        "status": "finished",
+        "balance": 17330,
+        "result": {
+          "profit": 17330,
+          "plannedProfit": 22520,
+          "difference": -5190,
+          "effects": {
+            "purchasePrice": -670,
+            "sellPrice": -2400,
+            "costs": -2120,
+            "unsold": 0
+          },
+          "mainCause": "sellPrice"
+        }
+      },
+      {
+        "purchasedOn": "2026-08-12",
+        "quantity": 12,
+        "unitCost": 47.5,
+        "exchangeRate": 21.0,
+        "soldQuantity": 9,
+        "salesTotal": 26100.0,
+        "costsTotal": 19000,
+        "closed": true,
+        "note": "",
+        "id": 5,
+        "productId": "opp-007",
+        "productName": "USB充電式 コンパクトランタン ミニ",
+        "direction": "CN_TO_JP",
+        "createdAt": "2026-08-12T00:00:00Z",
+        "plan": {
+          "sellPrice": 2980,
+          "purchasePrice": 980,
+          "costs": 1857,
+          "profit": 143,
+          "score": 48,
+          "verdict": "verify"
+        },
+        "status": "finished",
+        "balance": -4870,
+        "result": {
+          "profit": -4870,
+          "plannedProfit": 1716,
+          "difference": -6586,
+          "effects": {
+            "purchasePrice": -210,
+            "sellPrice": -720,
+            "costs": 3284,
+            "unsold": -8940
+          },
+          "mainCause": "unsold"
+        }
+      }
+    ],
+    "summary": {
+      "finished": 4,
+      "selling": 1,
+      "costsMissing": 0,
+      "profit": 31920,
+      "plannedProfit": 49208,
+      "unrecovered": 11360,
+      "purchasePriceGap": 0.002322495023225013,
+      "sellPriceGap": -0.043851686334753115,
+      "costsGap": -0.03576660933817444,
+      "unsoldRate": 0.051724137931034475,
+      "byVerdict": [
+        {
+          "verdict": "skip",
+          "trades": 0,
+          "profitable": 0,
+          "plannedProfit": 0,
+          "profit": 0
+        },
+        {
+          "verdict": "verify",
+          "trades": 3,
+          "profitable": 2,
+          "plannedProfit": 26688,
+          "profit": 14590
+        },
+        {
+          "verdict": "clear",
+          "trades": 1,
+          "profitable": 1,
+          "plannedProfit": 22520,
+          "profit": 17330
+        }
+      ]
+    },
+    "exchangeRate": {
+      "rate": 21.0,
+      "source": "default",
+      "asOf": null
+    }
+  },
   "categoryTrees": {
     "キャンプ用品": {
       "category": "キャンプ用品",
