@@ -24,3 +24,11 @@ MITライセンスとは別に、各データソースの利用規約・ライ�
 - 作者: Julien Thibeaut
 - リポジトリ: https://github.com/ibelick/skills （コミット `301548b`）
 - ライセンス: MIT License（`.claude/skills/LICENSE-ibelick-skills` 参照）
+
+考え方の相談役として、次のスキルも同梱しています。こちらもアプリの動作には使いません。
+
+- プロジェクト: nuwa-skill（`huashu-nuwa`・`munger-perspective`）。`huashu-nuwa/.last-update-check` を加えて更新確認を切り、ほかは変更なし
+- 作者: Huashu (花叔)
+- リポジトリ: https://github.com/alchaincyf/nuwa-skill （取得元: https://github.com/paazuuu/nuwa-skill 、コミット `9ea3fb2`）
+- ライセンス: MIT License（各フォルダーの `LICENSE` 参照）
+- `munger-perspective` は公開された言行をもとに作られたもので、チャーリー・マンガー本人の発言や推薦ではありません
