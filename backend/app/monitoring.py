@@ -63,7 +63,9 @@ def run_monitoring(session: Session, now: datetime | None = None) -> MonitoringR
         categories = {row.value.casefold() for row in rows if row.kind == "category"}
         items = [
             item
-            for item in evaluate_all(repository.load_catalog(session, assumptions.exchange_rate), assumptions.costs)
+            for item in evaluate_all(
+                repository.load_catalog(session, assumptions.exchange_rate), assumptions.costs, now
+            )
             if item.entry.id in product_ids or item.entry.category.casefold() in categories
         ]
 

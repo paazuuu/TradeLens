@@ -8,6 +8,8 @@
  */
 
 import type {
+  BuyVerdict,
+  ConcernCode,
   CsvErrorCode,
   ExchangeRateInfo,
   MatchType,
@@ -231,6 +233,7 @@ export interface Messages {
     kpi: {
       totalProducts: string;
       promising: string;
+      toVerify: (count: number) => string;
       jpToCn: string;
       cnToJp: string;
       seasonal: string;
@@ -244,6 +247,19 @@ export interface Messages {
     viewAll: string;
     topReason: string;
     demandIndex: string;
+  };
+  buyCheck: {
+    title: string;
+    column: string;
+    verdict: Record<BuyVerdict, string>;
+    concerns: Record<ConcernCode, { label: string; action: string }>;
+    more: (count: number) => string;
+    noConcerns: string;
+    currentPrice: string;
+    breakEvenLimit: string;
+    safeLimit: string;
+    stressedProfit: string;
+    note: string;
   };
   opportunities: {
     rankingTitle: string;
@@ -335,7 +351,6 @@ export interface Messages {
     reasonsTitle: string;
     reasonsDescription: string;
     noReasons: string;
-    cautionTitle: string;
     dataTitle: string;
     dataSource: string;
     demoSource: string;
@@ -751,6 +766,7 @@ const ja: Messages = {
     kpi: {
       totalProducts: "登録商品数",
       promising: "有望商品数",
+      toVerify: (count) => `うち要確認 ${count}`,
       jpToCn: "日本 → 中国",
       cnToJp: "中国 → 日本",
       seasonal: "季節商品",
@@ -764,6 +780,44 @@ const ja: Messages = {
     viewAll: "すべて見る",
     topReason: "主な理由",
     demandIndex: "需要指数",
+  },
+  buyCheck: {
+    title: "仕入れ前の確認",
+    column: "仕入れ判定",
+    verdict: { skip: "見送り", verify: "要確認", clear: "懸念なし" },
+    concerns: {
+      loss: {
+        label: "利益が出ない",
+        action: "今の条件では赤字です。仕入価格を上限より下げられなければ見送ってください。",
+      },
+      highRisk: {
+        label: "規制・輸送",
+        action: "輸入と販売の許可、安全基準、輸送の可否を確かめるまで仕入れないでください。",
+      },
+      notSameProduct: {
+        label: "同じ商品か未確認",
+        action: "別の商品どうしの価格を比べている可能性があります。型番・仕様・写真を見比べてください。",
+      },
+      thinBuffer: {
+        label: "値下がりに弱い",
+        action: "売価が 10% 下がり、為替が 5% 不利に動くと赤字です。余裕を見た上限まで値下げを交渉してください。",
+      },
+      demandUnknown: {
+        label: "売れるか不明",
+        action: "販売先の需要もレビュー数もわかりません。実際に売れているかを調べてください。",
+      },
+      stalePrice: {
+        label: "価格が古い",
+        action: "登録から 30 日を過ぎた価格です。今の価格を調べて取り込み直してください。",
+      },
+    },
+    more: (count) => `ほか ${count}`,
+    noConcerns: "登録されたデータからは、見送る理由が見つかりませんでした。",
+    currentPrice: "今の仕入価格",
+    breakEvenLimit: "赤字にならない上限",
+    safeLimit: "余裕を見た上限",
+    stressedProfit: "条件が悪化したときの利益",
+    note: "「余裕を見た上限」と「悪化したとき」は、売価が 10% 下がり、為替が 5% 不利に動いた場合の計算です。返品・売れ残り・仕入れの最低数量は含みません。",
   },
   opportunities: {
     rankingTitle: "商機ランキング",
@@ -857,7 +911,6 @@ const ja: Messages = {
     reasonsDescription:
       "価格・競合・需要・季節の数値にルールを当てはめた結果です。販売の可否は各国の法令・規約で確認してください。",
     noReasons: "目立った強みは見つかりませんでした。",
-    cautionTitle: "注意点",
     dataTitle: "データの出どころ",
     dataSource: "取得元",
     demoSource: "デモ用の見本",
@@ -1000,7 +1053,6 @@ const ja: Messages = {
     highDemand: "販売先市場の需要指数が高い",
     seasonalPeak: "季節需要のピークが近い",
     stableSupply: "仕入れが安定しており調達しやすい",
-    highRisk: "規制・輸送リスクが高いため確認が必要",
   },
 };
 
@@ -1271,6 +1323,7 @@ const zh: Messages = {
     kpi: {
       totalProducts: "登记商品数",
       promising: "优质商品数",
+      toVerify: (count) => `其中 ${count} 个待确认`,
       jpToCn: "日本 → 中国",
       cnToJp: "中国 → 日本",
       seasonal: "季节商品",
@@ -1284,6 +1337,35 @@ const zh: Messages = {
     viewAll: "查看全部",
     topReason: "主要理由",
     demandIndex: "需求指数",
+  },
+  buyCheck: {
+    title: "采购前确认",
+    column: "采购判断",
+    verdict: { skip: "放弃", verify: "待确认", clear: "无疑虑" },
+    concerns: {
+      loss: { label: "没有利润", action: "按当前条件会亏损。采购价若无法降到上限以下，请放弃。" },
+      highRisk: {
+        label: "监管与运输",
+        action: "在确认进口与销售许可、安全标准和运输条件之前，请不要采购。",
+      },
+      notSameProduct: {
+        label: "是否同款未确认",
+        action: "可能是在比较不同商品的价格。请核对型号、规格和图片。",
+      },
+      thinBuffer: {
+        label: "难以承受降价",
+        action: "售价下跌 10% 且汇率不利变动 5% 时会亏损。请争取把采购价谈到留有余地的上限以内。",
+      },
+      demandUnknown: { label: "销量不明", action: "销售市场的需求和评论数都未知。请调查实际是否卖得出去。" },
+      stalePrice: { label: "价格过旧", action: "价格登记已超过 30 天。请查询最新价格后重新导入。" },
+    },
+    more: (count) => `另 ${count} 项`,
+    noConcerns: "从已登记的数据中，没有发现应当放弃的理由。",
+    currentPrice: "当前采购价",
+    breakEvenLimit: "不亏损的上限",
+    safeLimit: "留有余地的上限",
+    stressedProfit: "条件恶化时的利润",
+    note: "“留有余地的上限”和“条件恶化时”按售价下跌 10%、汇率不利变动 5% 计算，不含退货、滞销和最低采购量。",
   },
   opportunities: {
     rankingTitle: "商机排行",
@@ -1375,7 +1457,6 @@ const zh: Messages = {
     reasonsTitle: "判定为优质商品的理由",
     reasonsDescription: "根据价格、竞争、需求与季节数据按规则判定。能否销售请确认各国法规与平台规则。",
     noReasons: "未发现明显优势。",
-    cautionTitle: "注意事项",
     dataTitle: "数据来源",
     dataSource: "来源",
     demoSource: "演示用示例",
@@ -1516,7 +1597,6 @@ const zh: Messages = {
     highDemand: "销售市场的需求指数较高",
     seasonalPeak: "季节性需求高峰临近",
     stableSupply: "货源稳定，便于采购",
-    highRisk: "监管与运输风险较高，需要确认",
   },
 };
 

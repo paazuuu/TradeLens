@@ -36,7 +36,8 @@ router = APIRouter()
 
 
 def _evaluated(assumptions: UserAssumptions, session: DbSession) -> list[research.Evaluated]:
-    return research.evaluate_all(repository.load_catalog(session, assumptions.exchange_rate), assumptions.costs)
+    entries = repository.load_catalog(session, assumptions.exchange_rate)
+    return research.evaluate_all(entries, assumptions.costs, datetime.now(UTC))
 
 
 EvaluatedCatalog = Annotated[list[research.Evaluated], Depends(_evaluated)]

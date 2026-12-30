@@ -15,7 +15,11 @@ export function CrossBorderKpis({ kpis }: { kpis: DashboardKpis }) {
       className="sm:grid-cols-3 xl:grid-cols-6"
       stats={[
         { label: k.totalProducts, value: kpis.totalProducts.toLocaleString() },
-        { label: k.promising, value: kpis.promising.toLocaleString() },
+        {
+          label: k.promising,
+          value: kpis.promising.toLocaleString(),
+          hint: kpis.promisingToVerify > 0 ? k.toVerify(kpis.promisingToVerify) : undefined,
+        },
         { label: k.avgMargin, value: formatPercent(kpis.avgMargin) },
         { label: k.jpToCn, value: kpis.jpToCn.toLocaleString() },
         { label: k.cnToJp, value: kpis.cnToJp.toLocaleString() },

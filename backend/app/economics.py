@@ -17,7 +17,6 @@ from .schemas import (
     MarketSnapshot,
     MatchType,
     ReasonCode,
-    RiskLevel,
     SizeTier,
     TradeDirection,
 )
@@ -125,7 +124,7 @@ def favorable_gap_rate(entry: CatalogEntry, direction: TradeDirection) -> float:
 def derive_reasons(
     entry: CatalogEntry, direction: TradeDirection, economics: Economics, days_to_peak: int | None
 ) -> list[ReasonCode]:
-    """有望理由（およびリスク）。days_to_peak は通年商品なら None。"""
+    """有望理由。懸念は buy_check が扱う。days_to_peak は通年商品なら None。"""
     reasons: list[ReasonCode] = []
     market = sell_market(entry, direction)
 
@@ -141,7 +140,5 @@ def derive_reasons(
         reasons.append(ReasonCode.SEASONAL_PEAK)
     if entry.match_type in (MatchType.EXACT, MatchType.MODEL_MATCH):
         reasons.append(ReasonCode.STABLE_SUPPLY)
-    if entry.risk == RiskLevel.HIGH:
-        reasons.append(ReasonCode.HIGH_RISK)
 
     return reasons

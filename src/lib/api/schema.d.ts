@@ -690,6 +690,20 @@ export interface components {
             oemShare: number;
             dominantDirection: components["schemas"]["TradeDirection"] | null;
         };
+        /** BuyCheck */
+        BuyCheck: {
+            verdict: components["schemas"]["BuyVerdict"];
+            /** Concerns */
+            concerns: components["schemas"]["ConcernCode"][];
+            /** Stressedprofit */
+            stressedProfit: number;
+        };
+        /**
+         * BuyVerdict
+         * @description 仕入れの判定。skip = 見送り、verify = 確かめてから、clear = 自動で見つかる懸念なし。
+         * @enum {string}
+         */
+        BuyVerdict: "skip" | "verify" | "clear";
         /** CategoryTree */
         CategoryTree: {
             /** Category */
@@ -702,6 +716,11 @@ export interface components {
              */
             source: "ai" | "rule";
         };
+        /**
+         * ConcernCode
+         * @enum {string}
+         */
+        ConcernCode: "loss" | "highRisk" | "notSameProduct" | "thinBuffer" | "demandUnknown" | "stalePrice";
         /** CostBreakdown */
         CostBreakdown: {
             /** Purchaseprice */
@@ -772,6 +791,8 @@ export interface components {
             totalProducts: number;
             /** Promising */
             promising: number;
+            /** Promisingtoverify */
+            promisingToVerify: number;
             /** Jptocn */
             jpToCn: number;
             /** Cntojp */
@@ -1183,6 +1204,7 @@ export interface components {
             matchType: components["schemas"]["MatchType"];
             /** Matchconfidence */
             matchConfidence: number | null;
+            buyCheck: components["schemas"]["BuyCheck"];
             /** Isdemo */
             isDemo: boolean;
         };
@@ -1252,6 +1274,8 @@ export interface components {
             breakEvenExchangeRate: number | null;
             /** Reasons */
             reasons: components["schemas"]["ReasonCode"][];
+            buyCheck: components["schemas"]["BuyCheck"];
+            purchaseLimits: components["schemas"]["PurchaseLimits"];
             /** Isdemo */
             isDemo: boolean;
             /** Source */
@@ -1329,10 +1353,24 @@ export interface components {
             direction: components["schemas"]["TradeDirection"];
         };
         /**
+         * PurchaseLimits
+         * @description 仕入価格の上限。元の金額は、中国で仕入れ、元の価格がわかる商品だけ。
+         */
+        PurchaseLimits: {
+            /** Breakeven */
+            breakEven: number | null;
+            /** Breakevencny */
+            breakEvenCny: number | null;
+            /** Safe */
+            safe: number | null;
+            /** Safecny */
+            safeCny: number | null;
+        };
+        /**
          * ReasonCode
          * @enum {string}
          */
-        ReasonCode: "highMargin" | "priceGap" | "lowCompetition" | "highDemand" | "seasonalPeak" | "stableSupply" | "highRisk";
+        ReasonCode: "highMargin" | "priceGap" | "lowCompetition" | "highDemand" | "seasonalPeak" | "stableSupply";
         /** RegisterRequest */
         RegisterRequest: {
             /** Email */
@@ -1603,6 +1641,7 @@ export interface components {
             /** Marginrate */
             marginRate: number;
             topReason?: components["schemas"]["ReasonCode"] | null;
+            buyCheck: components["schemas"]["BuyCheck"];
         };
         /**
          * TradeDirection
